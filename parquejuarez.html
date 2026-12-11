@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parque Juárez · Vive San Miguel</title>
+<title data-i18n="page_title">Parque Juárez · Vive San Miguel</title>
 
 <!-- PWA Manifest & Theme -->
 <link rel="manifest" href="manifest.json">
@@ -110,6 +110,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 .nav-back {
   display: inline-flex;
@@ -129,6 +130,33 @@ nav {
 }
 .nav-back:hover { background: var(--stone); color: #fff; transform: translateY(-2px); }
 .nav-back svg { width: 14px; height: 14px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 3px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--stone-muted);
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 7px 13px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.lang-btn.active {
+  background: var(--cantera);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(140, 83, 62, 0.25);
+}
 .nav-socials { display: flex; gap: 8px; }
 .nav-social {
   width: 40px; height: 40px;
@@ -526,14 +554,18 @@ nav {
 
   <nav>
     <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="brand-logo-link">
-      <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" onerror="this.style.display='none'">
+      <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" data-i18n-alt="logo_alt" onerror="this.style.display='none'">
       <span>Vive San Miguel</span>
     </a>
     <div class="nav-actions">
       <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="nav-back">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Inicio
+        <span data-i18n="nav_home">Inicio</span>
       </a>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
       <div class="nav-socials">
         <a href="https://www.instagram.com/sanmiigueldeallende?igsh=MXd1dW5menJ0ajJ3dQ==" target="_blank" class="nav-social ig" title="Instagram">IG</a>
         <a href="https://www.tiktok.com/@vivesanmiguel.com?is_from_webapp=1&sender_device=pc" target="_blank" class="nav-social tk" title="TikTok">TikTok</a>
@@ -544,26 +576,26 @@ nav {
   <!-- HERO -->
   <header class="hero reveal">
     <div class="hero-text">
-      <div class="eyebrow">Naturaleza · Historia · Relax</div>
-      <h1>Parque Juárez</h1>
-      <p class="hero-sub">El pulmón verde de San Miguel de Allende. Un oasis de tranquilidad con enormes ahuehuetes, fuentes y senderos creado a principios del siglo XX.</p>
+      <div class="eyebrow" data-i18n="hero_eyebrow">Naturaleza · Historia · Relax</div>
+      <h1 data-i18n="hero_title">Parque Juárez</h1>
+      <p class="hero-sub" data-i18n="hero_sub">El pulmón verde de San Miguel de Allende. Un oasis de tranquilidad con enormes ahuehuetes, fuentes y senderos creado a principios del siglo XX.</p>
       <div class="hero-meta">
-        <span class="pill"><strong>Acceso libre</strong></span>
-        <span class="pill">Ideal por la mañana</span>
-        <span class="pill">Zona Centro</span>
+        <span class="pill"><strong data-i18n="pill_admission">Acceso libre</strong></span>
+        <span class="pill" data-i18n="pill_morning">Ideal por la mañana</span>
+        <span class="pill" data-i18n="pill_zone">Zona Centro</span>
       </div>
     </div>
     <div class="hero-visual">
       <div class="hero-frame">
-        <img src="https://vivemigueldeallende.wordpress.com/wp-content/uploads/2024/10/image-3.png?w=1024" alt="Parque Juárez San Miguel de Allende">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T38sq8p3aLT8qJbb6BK9St3woRt6z4c5QuWWyXOkPKn8qMI6LAWVAW7BAyB82x0aCMaKBR6fCJmkzHwSXFwrs_FdU3P6roqljrU8Jc_Dht55bbuFtgzlCpcQok0LkgcghcW4yh7g=s1360-w1360-h1020-rw" alt="Parque Juárez San Miguel de Allende" data-i18n-alt="hero_img_alt">
         <div class="hero-badge">
           <div>
-            <span>Jardines estilo francés</span>
-            <strong>Siglo XX</strong>
+            <span data-i18n="badge_top_label">Jardines estilo francés</span>
+            <strong data-i18n="badge_bot_label">Siglo XX</strong>
           </div>
           <div style="text-align:right">
-            <span>Naturaleza</span>
-            <strong style="font-size:0.95rem">Centro</strong>
+            <span data-i18n="badge_right_top">Naturaleza</span>
+            <strong style="font-size:0.95rem" data-i18n="badge_right_bot">Centro</strong>
           </div>
         </div>
       </div>
@@ -572,71 +604,71 @@ nav {
 
   <!-- INTRO -->
   <section class="section reveal">
-    <div class="section-label">Un espacio de paz</div>
-    <h2>Historia y naturaleza en el corazón de la ciudad</h2>
-    <p class="prose">El <strong>Parque Juárez</strong> fue creado a principios del siglo XX gracias a la iniciativa de Ignacio Hernández Macías, entonces jefe político de la ciudad. En un terreno donde antes existían huertas, se diseñó este parque inspirado en los jardines franceses de la época.</p>
-    <p class="prose">Hoy en día es el sitio preferido para pasear entre grandes árboles, admirar la flora local, practicar actividades al aire libre o disfrutar de un momento de desconexión total a pocos pasos del bullicio histórico.</p>
+    <div class="section-label" data-i18n="intro_label">Un espacio de paz</div>
+    <h2 data-i18n="intro_title">Historia y naturaleza en el corazón de la ciudad</h2>
+    <p class="prose" data-i18n-html="intro_p1">El <strong>Parque Juárez</strong> fue creado a principios del siglo XX gracias a la iniciativa de Ignacio Hernández Macías, entonces jefe político de la ciudad. En un terreno donde antes existían huertas, se diseñó este parque inspirado en los jardines franceses de la época.</p>
+    <p class="prose" data-i18n="intro_p2">Hoy en día es el sitio preferido para pasear entre grandes árboles, admirar la flora local, practicar actividades al aire libre o disfrutar de un momento de desconexión total a pocos pasos del bullicio histórico.</p>
   </section>
 
   <!-- POR QUÉ VISITAR -->
   <section class="section reveal">
     <div class="why-visit-box">
-      <h3>¿Por qué visitar el Parque Juárez?</h3>
-      <p>Es el refugio natural por excelencia en San Miguel de Allende. Visitarlo te permite conectar de inmediato con la frescura de sus ahuehuetes centenarios y fuentes ornamentales, siendo el punto de encuentro perfecto tanto para locales que buscan caminar o hacer ejercicio como para viajeros que desean un respiro lleno de belleza paisajística.</p>
+      <h3 data-i18n="why_title">¿Por qué visitar el Parque Juárez?</h3>
+      <p data-i18n="why_p1">Es el refugio natural por excelencia en San Miguel de Allende. Visitarlo te permite conectar de inmediato con la frescura de sus ahuehuetes centenarios y fuentes ornamentales, siendo el punto de encuentro perfecto tanto para locales que buscan caminar o hacer ejercicio como para viajeros que desean un respiro lleno de belleza paisajística.</p>
     </div>
   </section>
 
   <!-- LO QUE ENCONTRARÁS + CONSEJOS + LÍNEA DEL TIEMPO -->
   <section class="section reveal">
-    <div class="section-label">Planifica tu visita</div>
-    <h2>Todo lo que necesitas saber</h2>
+    <div class="section-label" data-i18n="info_label">Planifica tu visita</div>
+    <h2 data-i18n="info_title">Todo lo que necesitas saber</h2>
     <div class="cards">
       <div class="card">
         <div class="card-icon">🌳</div>
-        <h3>Qué encontrarás</h3>
+        <h3 data-i18n="card_find_title">Qué encontrarás</h3>
         <ul>
-          <li>Amplias áreas verdes y senderos sombreados</li>
-          <li>Bancos tradicionales y fuentes históricas</li>
-          <li>Área de juegos infantiles</li>
-          <li>Espacio habitual para eventos y exposiciones artísticas</li>
+          <li data-i18n="card_find_1">Amplias áreas verdes y senderos sombreados</li>
+          <li data-i18n="card_find_2">Bancos tradicionales y fuentes históricas</li>
+          <li data-i18n="card_find_3">Área de juegos infantiles</li>
+          <li data-i18n="card_find_4">Espacio habitual para eventos y exposiciones artísticas</li>
         </ul>
       </div>
       <div class="card">
         <div class="card-icon">💡</div>
-        <h3>Consejos útiles</h3>
+        <h3 data-i18n="card_tips_title">Consejos útiles</h3>
         <ul>
-          <li>Visita por la mañana temprano o al atardecer para mayor frescura</li>
-          <li>Lleva agua contigo si realizas ejercicio o caminatas largas</li>
-          <li>Cuida el entorno, respeta las plantas y mantén limpio el espacio</li>
+          <li data-i18n="card_tips_1">Visita por la mañana temprano o al atardecer para mayor frescura</li>
+          <li data-i18n="card_tips_2">Lleva agua contigo si realizas ejercicio o caminatas largas</li>
+          <li data-i18n="card_tips_3">Cuida el entorno, respeta las plantas y mantén limpio el espacio</li>
         </ul>
       </div>
       <div class="card">
         <div class="card-icon">✨</div>
-        <h3>Tip de guía</h3>
-        <p>Los fines de semana el parque cobra vida con la presencia de pintores y músicos locales. Es un excelente escenario para capturar fotografías con estilo colonial y natural al mismo tiempo.</p>
+        <h3 data-i18n="card_guide_title">Tip de guía</h3>
+        <p data-i18n="card_guide_p">Los fines de semana el parque cobra vida con la presencia de pintores y músicos locales. Es un excelente escenario para capturar fotografías con estilo colonial y natural al mismo tiempo.</p>
       </div>
     </div>
 
     <!-- LÍNEA DEL TIEMPO -->
     <div class="timeline-block">
-      <div class="section-label" style="margin-bottom:8px">Evolución histórica</div>
-      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:600; color:var(--stone); margin-bottom:16px;">Hitos del Parque</h3>
+      <div class="section-label" style="margin-bottom:8px" data-i18n="timeline_label">Evolución histórica</div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:600; color:var(--stone); margin-bottom:16px;" data-i18n="timeline_title">Hitos del Parque</h3>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="timeline-year">1904</div>
-          <div class="timeline-text">Inicia la construcción del parque por iniciativa del Dr. Ignacio Hernández Macías en terrenos que antes funcionaban como huertas.</div>
+          <div class="timeline-year" data-i18n="tl_1904_year">1904</div>
+          <div class="timeline-text" data-i18n="tl_1904_text">Inicia la construcción del parque por iniciativa del Dr. Ignacio Hernández Macías en terrenos que antes funcionaban como huertas.</div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-year">1905</div>
-          <div class="timeline-text">Concluye oficialmente la construcción de la primera etapa de este icónico espacio público.</div>
+          <div class="timeline-year" data-i18n="tl_1905_year">1905</div>
+          <div class="timeline-text" data-i18n="tl_1905_text">Concluye oficialmente la construcción de la primera etapa de este icónico espacio público.</div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-year">1916 – 1917</div>
-          <div class="timeline-text">El espacio es renombrado formalmente como Parque Juárez en honor al benemérito Benito Juárez.</div>
+          <div class="timeline-year" data-i18n="tl_1916_year">1916 – 1917</div>
+          <div class="timeline-text" data-i18n="tl_1916_text">El espacio es renombrado formalmente como Parque Juárez en honor al benemérito Benito Juárez.</div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-year">Actualidad</div>
-          <div class="timeline-text">Se consolida como el principal pulmón verde y punto de reunión cultural y recreativo de la ciudad.</div>
+          <div class="timeline-year" data-i18n="tl_now_year">Actualidad</div>
+          <div class="timeline-text" data-i18n="tl_now_text">Se consolida como el principal pulmón verde y punto de reunión cultural y recreativo de la ciudad.</div>
         </div>
       </div>
     </div>
@@ -645,39 +677,197 @@ nav {
   <!-- HIGHLIGHT -->
   <div class="highlight reveal">
     <div>
-      <h3>¿Listo para descubrir más?</h3>
-      <p>Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta.</p>
+      <h3 data-i18n="highlight_title">¿Listo para descubrir más?</h3>
+      <p data-i18n="highlight_desc">Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta.</p>
     </div>
     <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-primary">
-      Ver catálogo
+      <span data-i18n="highlight_btn">Ver catálogo</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
   </div>
 
   <!-- VIDEO -->
   <section class="section reveal">
-    <div class="section-label">Experiencia visual</div>
-    <h2>Conoce el Parque Juárez</h2>
+    <div class="section-label" data-i18n="video_label">Experiencia visual</div>
+    <h2 data-i18n="video_title">Conoce el Parque Juárez</h2>
     <div class="media-block">
       <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/dMRgSHiZ9Ak?start=112" allowfullscreen title="Video Parque Juárez San Miguel de Allende"></iframe>
+        <iframe src="https://www.youtube.com/embed/dMRgSHiZ9Ak?start=112" allowfullscreen title="Video Parque Juárez San Miguel de Allende" data-i18n-title="video_iframe_title"></iframe>
       </div>
       <div class="cta-side">
-        <p>Video cortesía de <strong>San Miguel de Allende Vive Pro</strong></p>
-        <p style="font-size:0.9rem; color: var(--stone-muted);">Una vista en movimiento por los rincones más arbolados y apacibles de este emblemático parque.</p>
-        <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-outline">Más sitios →</a>
+        <p data-i18n-html="video_p1">Video cortesía de <strong>San Miguel de Allende Vive Pro</strong></p>
+        <p style="font-size:0.9rem; color: var(--stone-muted);" data-i18n="video_p2">Una vista en movimiento por los rincones más arbolados y apacibles de este emblemático parque.</p>
+        <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-outline" data-i18n="video_btn">Más sitios →</a>
       </div>
     </div>
   </section>
 
   <footer class="credits reveal">
-    <p>Fuente e información: <a href="https://vivemigueldeallende.wordpress.com/" target="_blank">Vive San Miguel de Allende</a></p>
-    <p style="margin-top:6px; opacity:0.7">Vive San Miguel · Naturaleza y patrimonio</p>
+    <p><span data-i18n="credits_source">Fuente e información:</span> <a href="https://vivemigueldeallende.wordpress.com/" target="_blank" data-i18n="credits_link">Vive San Miguel de Allende</a></p>
+    <p style="margin-top:6px; opacity:0.7" data-i18n="credits_sub">Vive San Miguel · Naturaleza y patrimonio</p>
   </footer>
 
 </div>
 
 <script>
+const translations = {
+  es: {
+    page_title: "Parque Juárez · Vive San Miguel",
+    logo_alt: "Logo Vive San Miguel",
+    nav_home: "Inicio",
+    hero_eyebrow: "Naturaleza · Historia · Relax",
+    hero_title: "Parque Juárez",
+    hero_sub: "El pulmón verde de San Miguel de Allende. Un oasis de tranquilidad con enormes ahuehuetes, fuentes y senderos creado a principios del siglo XX.",
+    pill_admission: "Acceso libre",
+    pill_morning: "Ideal por la mañana",
+    pill_zone: "Zona Centro",
+    hero_img_alt: "Parque Juárez San Miguel de Allende",
+    badge_top_label: "Jardines estilo francés",
+    badge_bot_label: "Siglo XX",
+    badge_right_top: "Naturaleza",
+    badge_right_bot: "Centro",
+    intro_label: "Un espacio de paz",
+    intro_title: "Historia y naturaleza en el corazón de la ciudad",
+    intro_p1: "El <strong>Parque Juárez</strong> fue creado a principios del siglo XX gracias a la iniciativa de Ignacio Hernández Macías, entonces jefe político de la ciudad. En un terreno donde antes existían huertas, se diseñó este parque inspirado en los jardines franceses de la época.",
+    intro_p2: "Hoy en día es el sitio preferido para pasear entre grandes árboles, admirar la flora local, practicar actividades al aire libre o disfrutar de un momento de desconexión total a pocos pasos del bullicio histórico.",
+    why_title: "¿Por qué visitar el Parque Juárez?",
+    why_p1: "Es el refugio natural por excelencia en San Miguel de Allende. Visitarlo te permite conectar de inmediato con la frescura de sus ahuehuetes centenarios y fuentes ornamentales, siendo el punto de encuentro perfecto tanto para locales que buscan caminar o hacer ejercicio como para viajeros que desean un respiro lleno de belleza paisajística.",
+    info_label: "Planifica tu visita",
+    info_title: "Todo lo que necesitas saber",
+    card_find_title: "Qué encontrarás",
+    card_find_1: "Amplias áreas verdes y senderos sombreados",
+    card_find_2: "Bancos tradicionales y fuentes históricas",
+    card_find_3: "Área de juegos infantiles",
+    card_find_4: "Espacio habitual para eventos y exposiciones artísticas",
+    card_tips_title: "Consejos útiles",
+    card_tips_1: "Visita por la mañana temprano o al atardecer para mayor frescura",
+    card_tips_2: "Lleva agua contigo si realizas ejercicio o caminatas largas",
+    card_tips_3: "Cuida el entorno, respeta las plantas y mantén limpio el espacio",
+    card_guide_title: "Tip de guía",
+    card_guide_p: "Los fines de semana el parque cobra vida con la presencia de pintores y músicos locales. Es un excelente escenario para capturar fotografías con estilo colonial y natural al mismo tiempo.",
+    timeline_label: "Evolución histórica",
+    timeline_title: "Hitos del Parque",
+    tl_1904_year: "1904",
+    tl_1904_text: "Inicia la construcción del parque por iniciativa del Dr. Ignacio Hernández Macías en terrenos que antes funcionaban como huertas.",
+    tl_1905_year: "1905",
+    tl_1905_text: "Concluye oficialmente la construcción de la primera etapa de este icónico espacio público.",
+    tl_1916_year: "1916 – 1917",
+    tl_1916_text: "El espacio es renombrado formalmente como Parque Juárez en honor al benemérito Benito Juárez.",
+    tl_now_year: "Actualidad",
+    tl_now_text: "Se consolida como el principal pulmón verde y punto de reunión cultural y recreativo de la ciudad.",
+    highlight_title: "¿Listo para descubrir más?",
+    highlight_desc: "Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta.",
+    highlight_btn: "Ver catálogo",
+    video_label: "Experiencia visual",
+    video_title: "Conoce el Parque Juárez",
+    video_iframe_title: "Video Parque Juárez San Miguel de Allende",
+    video_p1: "Video cortesía de <strong>San Miguel de Allende Vive Pro</strong>",
+    video_p2: "Una vista en movimiento por los rincones más arbolados y apacibles de este emblemático parque.",
+    video_btn: "Más sitios →",
+    credits_source: "Fuente e información:",
+    credits_link: "Vive San Miguel de Allende",
+    credits_sub: "Vive San Miguel · Naturaleza y patrimonio"
+  },
+  en: {
+    page_title: "Parque Juárez · Vive San Miguel",
+    logo_alt: "Vive San Miguel Logo",
+    nav_home: "Home",
+    hero_eyebrow: "Nature · History · Relax",
+    hero_title: "Parque Juárez",
+    hero_sub: "The green lung of San Miguel de Allende. A peaceful oasis with towering ahuehuete trees, fountains, and pathways created in the early 20th century.",
+    pill_admission: "Free admission",
+    pill_morning: "Ideal in the morning",
+    pill_zone: "Downtown Area",
+    hero_img_alt: "Parque Juárez San Miguel de Allende",
+    badge_top_label: "French-style gardens",
+    badge_bot_label: "20th Century",
+    badge_right_top: "Nature",
+    badge_right_bot: "Downtown",
+    intro_label: "A Peaceful Space",
+    intro_title: "History and Nature in the Heart of the City",
+    intro_p1: "<strong>Parque Juárez</strong> was created in the early 20th century on the initiative of Ignacio Hernández Macías, then political chief of the city. Built on land that once held orchards, the park was designed after the French-style gardens of the era.",
+    intro_p2: "Today it is a favorite spot to stroll beneath tall trees, admire local flora, enjoy outdoor activities, or unwind just steps away from the historic bustle.",
+    why_title: "Why Visit Parque Juárez?",
+    why_p1: "It is the quintessential natural retreat in San Miguel de Allende. Visiting lets you connect right away with the cool shade of century-old ahuehuete trees and ornamental fountains, making it an ideal meeting spot both for locals walking or exercising and for travelers seeking a scenic breather.",
+    info_label: "Plan Your Visit",
+    info_title: "Everything You Need to Know",
+    card_find_title: "What You'll Find",
+    card_find_1: "Spacious green areas and shaded walking paths",
+    card_find_2: "Traditional benches and historic fountains",
+    card_find_3: "Children's playground area",
+    card_find_4: "Regular venue for local events and art exhibitions",
+    card_tips_title: "Helpful Tips",
+    card_tips_1: "Visit early in the morning or at dusk for cooler temperatures",
+    card_tips_2: "Bring water if you plan to exercise or take long walks",
+    card_tips_3: "Care for the surroundings, respect the plants, and keep the park clean",
+    card_guide_title: "Guide Tip",
+    card_guide_p: "On weekends the park comes alive with local painters and musicians. It is a great backdrop for photos that blend colonial charm with nature.",
+    timeline_label: "Historical Evolution",
+    timeline_title: "Park Milestones",
+    tl_1904_year: "1904",
+    tl_1904_text: "Construction of the park begins at the initiative of Dr. Ignacio Hernández Macías on land formerly used as orchards.",
+    tl_1905_year: "1905",
+    tl_1905_text: "The first stage of this iconic public space is officially completed.",
+    tl_1916_year: "1916 – 1917",
+    tl_1916_text: "The park is formally renamed Parque Juárez in honor of Benito Juárez.",
+    tl_now_year: "Today",
+    tl_now_text: "It stands as the city's main green lung and a hub for culture and recreation.",
+    highlight_title: "Ready to Discover More?",
+    highlight_desc: "Explore the full catalog of points of interest in San Miguel de Allende and build your own route.",
+    highlight_btn: "View catalog",
+    video_label: "Visual Experience",
+    video_title: "Discover Parque Juárez",
+    video_iframe_title: "Parque Juárez San Miguel de Allende Video",
+    video_p1: "Video courtesy of <strong>San Miguel de Allende Vive Pro</strong>",
+    video_p2: "A moving look through the leafiest, most peaceful corners of this landmark park.",
+    video_btn: "More places →",
+    credits_source: "Source & information:",
+    credits_link: "Vive San Miguel de Allende",
+    credits_sub: "Vive San Miguel · Nature & Heritage"
+  }
+};
+
+function setLanguage(lang) {
+  const dict = translations[lang] || translations.es;
+  document.documentElement.lang = lang;
+  localStorage.setItem("vsm_lang", lang);
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) {
+      el.textContent = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (dict[key]) el.alt = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    const key = el.getAttribute("data-i18n-title");
+    if (dict[key]) el.title = dict[key];
+  });
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+});
+
+const savedLang = localStorage.getItem("vsm_lang");
+setLanguage(savedLang === "en" ? "en" : "es");
+
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {
