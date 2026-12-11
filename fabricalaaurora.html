@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fábrica La Aurora · Vive San Miguel</title>
+<title data-i18n="page_title">Fábrica La Aurora · Vive San Miguel</title>
 
 <!-- PWA Manifest & Theme -->
 <link rel="manifest" href="manifest.json">
@@ -110,6 +110,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 .nav-back {
   display: inline-flex;
@@ -129,6 +130,33 @@ nav {
 }
 .nav-back:hover { background: var(--stone); color: #fff; transform: translateY(-2px); }
 .nav-back svg { width: 14px; height: 14px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 3px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--stone-muted);
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 7px 13px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.lang-btn.active {
+  background: var(--cantera);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(140, 83, 62, 0.25);
+}
 .nav-socials { display: flex; gap: 8px; }
 .nav-social {
   width: 40px; height: 40px;
@@ -487,14 +515,18 @@ nav {
   <!-- Navegación con Logo Oficial y Redes -->
   <nav>
     <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="brand-logo-link">
-      <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" onerror="this.style.display='none'">
+      <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" data-i18n-alt="logo_alt" onerror="this.style.display='none'">
       <span>Vive San Miguel</span>
     </a>
     <div class="nav-actions">
       <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="nav-back">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Inicio
+        <span data-i18n="nav_home">Inicio</span>
       </a>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
       <div class="nav-socials">
         <a href="https://www.instagram.com/sanmiigueldeallende?igsh=MXd1dW5menJ0ajJ3dQ==" target="_blank" class="nav-social ig" title="Instagram">IG</a>
         <a href="https://www.tiktok.com/@vivesanmiguel.com?is_from_webapp=1&sender_device=pc" target="_blank" class="nav-social tk" title="TikTok">TikTok</a>
@@ -505,26 +537,26 @@ nav {
   <!-- HERO -->
   <header class="hero reveal">
     <div class="hero-text">
-      <div class="eyebrow">Arte · Diseño · Historia</div>
-      <h1>Fábrica La Aurora</h1>
-      <p class="hero-sub">Antiguo complejo textil del siglo XIX transformado en un vibrante centro de arte, galerías, estudios de diseño y restaurantes en San Miguel de Allende.</p>
+      <div class="eyebrow" data-i18n="hero_eyebrow">Arte · Diseño · Historia</div>
+      <h1 data-i18n="hero_title">Fábrica La Aurora</h1>
+      <p class="hero-sub" data-i18n="hero_sub">Antiguo complejo textil del siglo XIX transformado en un vibrante centro de arte, galerías, estudios de diseño y restaurantes en San Miguel de Allende.</p>
       <div class="hero-meta">
-        <span class="pill"><strong>Entrada libre</strong></span>
-        <span class="pill">Diario · 10:00–17:00</span>
-        <span class="pill">Centro Cultural</span>
+        <span class="pill"><strong data-i18n="pill_admission">Entrada libre</strong></span>
+        <span class="pill" data-i18n="pill_hours">Diario · 10:00–17:00</span>
+        <span class="pill" data-i18n="pill_center">Centro Cultural</span>
       </div>
     </div>
     <div class="hero-visual">
       <div class="hero-frame">
-        <img src="https://vivemigueldeallende.wordpress.com/wp-content/uploads/2024/10/image-8.png?w=1024" alt="Fábrica La Aurora">
+        <img src="https://vivemigueldeallende.wordpress.com/wp-content/uploads/2024/10/image-8.png?w=1024" alt="Fábrica La Aurora" data-i18n-alt="hero_img_alt">
         <div class="hero-badge">
           <div>
-            <span>Centro de Arte</span>
-            <strong>& Diseño</strong>
+            <span data-i18n="badge_top_label">Centro de Arte</span>
+            <strong data-i18n="badge_bot_label">& Diseño</strong>
           </div>
           <div style="text-align:right">
-            <span>San Miguel de</span>
-            <strong style="font-size:0.95rem">Allende</strong>
+            <span data-i18n="badge_city_top">San Miguel de</span>
+            <strong style="font-size:0.95rem" data-i18n="badge_city_bot">Allende</strong>
           </div>
         </div>
       </div>
@@ -533,88 +565,88 @@ nav {
 
   <!-- INTRO -->
   <section class="section reveal">
-    <div class="section-label">El corazón creativo</div>
-    <h2>Un oasis de arte e inspiración</h2>
-    <p class="prose">La <strong>Fábrica La Aurora</strong> es un espacio único donde el pasado industrial y la vanguardia artística se fusionan. Lo que alguna vez fue una pujante planta textil hoy acoge la comunidad de artistas y diseñadores más importante de la región.</p>
+    <div class="section-label" data-i18n="intro_label">El corazón creativo</div>
+    <h2 data-i18n="intro_title">Un oasis de arte e inspiración</h2>
+    <p class="prose" data-i18n-html="intro_p1">La <strong>Fábrica La Aurora</strong> es un espacio único donde el pasado industrial y la vanguardia artística se fusionan. Lo que alguna vez fue una pujante planta textil hoy acoge la comunidad de artistas y diseñadores más importante de la región.</p>
   </section>
 
   <!-- LÍNEA DEL TIEMPO -->
   <section class="section reveal">
-    <div class="section-label">Evolución histórica</div>
-    <h2>De la industria al arte</h2>
+    <div class="section-label" data-i18n="timeline_label">Evolución histórica</div>
+    <h2 data-i18n="timeline_title">De la industria al arte</h2>
     <div class="timeline">
       <div class="timeline-item">
-        <h3>Siglo XIX — Auge Textil</h3>
-        <p>Se funda la fábrica como un motor económico clave en la producción de textiles, aprovechando la fuerza hidráulica de la zona.</p>
+        <h3 data-i18n="tl_19c_title">Siglo XIX — Auge Textil</h3>
+        <p data-i18n="tl_19c_desc">Se funda la fábrica como un motor económico clave en la producción de textiles, aprovechando la fuerza hidráulica de la zona.</p>
       </div>
       <div class="timeline-item">
-        <h3>Cierre de Operaciones</h3>
-        <p>Con los cambios en la industria nacional, la planta textil cesa sus actividades y el edificio histórico queda inactivo durante años.</p>
+        <h3 data-i18n="tl_close_title">Cierre de Operaciones</h3>
+        <p data-i18n="tl_close_desc">Con los cambios en la industria nacional, la planta textil cesa sus actividades y el edificio histórico queda inactivo durante años.</p>
       </div>
       <div class="timeline-item">
-        <h3>Renacimiento Cultural</h3>
-        <p>Un grupo de visionarios adquiere el complejo para rescatar su arquitectura industrial y transformarlo en un refugio para creadores y galeristas.</p>
+        <h3 data-i18n="tl_ren_title">Renacimiento Cultural</h3>
+        <p data-i18n="tl_ren_desc">Un grupo de visionarios adquiere el complejo para rescatar su arquitectura industrial y transformarlo en un refugio para creadores y galeristas.</p>
       </div>
       <div class="timeline-item">
-        <h3>Actualidad — Centro de Referencia</h3>
-        <p>Consolidado como un punto imperdible que reúne galerías de primer nivel, estudios de diseño, antigüedades y alta gastronomía.</p>
+        <h3 data-i18n="tl_now_title">Actualidad — Centro de Referencia</h3>
+        <p data-i18n="tl_now_desc">Consolidado como un punto imperdible que reúne galerías de primer nivel, estudios de diseño, antigüedades y alta gastronomía.</p>
       </div>
     </div>
   </section>
 
   <!-- POR QUÉ VISITARLO -->
   <section class="section reveal">
-    <div class="section-label">Experiencia única</div>
-    <h2>¿Por qué visitar la Fábrica La Aurora?</h2>
+    <div class="section-label" data-i18n="why_label">Experiencia única</div>
+    <h2 data-i18n="why_title">¿Por qué visitar la Fábrica La Aurora?</h2>
     <div class="cards" style="grid-template-columns: repeat(3, 1fr);">
       <div class="card">
         <div class="card-icon">🏛️</div>
-        <h3>Un viaje en el tiempo</h3>
-        <p>Conserva elementos originales de su arquitectura industrial, permitiéndote conocer el pasado económico de la ciudad.</p>
+        <h3 data-i18n="why_card1_title">Un viaje en el tiempo</h3>
+        <p data-i18n="why_card1_desc">Conserva elementos originales de su arquitectura industrial, permitiéndote conocer el pasado económico de la ciudad.</p>
       </div>
       <div class="card">
         <div class="card-icon">🎨</div>
-        <h3>Oasis creativo</h3>
-        <p>Un espacio lleno de inspiración donde puedes admirar el trabajo directo de pintores, escultores y artesanos.</p>
+        <h3 data-i18n="why_card2_title">Oasis creativo</h3>
+        <p data-i18n="why_card2_desc">Un espacio lleno de inspiración donde puedes admirar el trabajo directo de pintores, escultores y artesanos.</p>
       </div>
       <div class="card">
         <div class="card-icon">✨</div>
-        <h3>Oferta exclusiva</h3>
-        <p>Encuentra piezas únicas de joyería, mobiliario de diseño, textiles, antigüedades y obras de arte contemporáneo.</p>
+        <h3 data-i18n="why_card3_title">Oferta exclusiva</h3>
+        <p data-i18n="why_card3_desc">Encuentra piezas únicas de joyería, mobiliario de diseño, textiles, antigüedades y obras de arte contemporáneo.</p>
       </div>
     </div>
   </section>
 
   <!-- CARDS: Horarios, Recomendaciones y Contacto -->
   <section class="section reveal">
-    <div class="section-label">Planifica tu visita</div>
-    <h2>Información práctica y recomendaciones</h2>
+    <div class="section-label" data-i18n="info_label">Planifica tu visita</div>
+    <h2 data-i18n="info_title">Información práctica y recomendaciones</h2>
     <div class="cards" style="grid-template-columns: repeat(3, 1fr);">
       <div class="card">
         <div class="card-icon">🕐</div>
-        <h3>Horarios & Acceso</h3>
+        <h3 data-i18n="card_hours_title">Horarios & Acceso</h3>
         <ul>
-          <li><strong>Abierto:</strong> Todos los días (10:00 – 17:00 hrs)</li>
-          <li><strong>Admisión:</strong> Entrada libre al complejo y galerías</li>
-          <li><strong>Ambiente:</strong> Los fines de semana hay más movimiento; entre semana es más tranquilo para recorrer con calma</li>
+          <li data-i18n-html="card_hours_1"><strong>Abierto:</strong> Todos los días (10:00 – 17:00 hrs)</li>
+          <li data-i18n-html="card_hours_2"><strong>Admisión:</strong> Entrada libre al complejo y galerías</li>
+          <li data-i18n-html="card_hours_3"><strong>Ambiente:</strong> Los fines de semana hay más movimiento; entre semana es más tranquilo para recorrer con calma</li>
         </ul>
       </div>
       <div class="card">
         <div class="card-icon">💡</div>
-        <h3>Tips para el Viajero</h3>
+        <h3 data-i18n="card_tips_title">Tips para el Viajero</h3>
         <ul>
-          <li><strong>Efectivo:</strong> Te sugerimos llevar efectivo ya que algunos estudios independientes no aceptan tarjetas</li>
-          <li><strong>Tiempo:</strong> Reserva al menos de 2 a 3 horas para explorar galerías y tiendas</li>
-          <li><strong>Descanso:</strong> Aprovecha los cafés internos para disfrutar del entorno</li>
+          <li data-i18n-html="card_tips_1"><strong>Efectivo:</strong> Te sugerimos llevar efectivo ya que algunos estudios independientes no aceptan tarjetas</li>
+          <li data-i18n-html="card_tips_2"><strong>Tiempo:</strong> Reserva al menos de 2 a 3 horas para explorar galerías y tiendas</li>
+          <li data-i18n-html="card_tips_3"><strong>Descanso:</strong> Aprovecha los cafés internos para disfrutar del entorno</li>
         </ul>
       </div>
       <div class="card">
         <div class="card-icon">📞</div>
-        <h3>Contacto & Web</h3>
+        <h3 data-i18n="card_contact_title">Contacto & Web</h3>
         <ul>
-          <li><strong>Teléfono:</strong> <a href="tel:4151521312">415 152 1312</a></li>
-          <li><strong>Sitio Web:</strong> <a href="https://fabricalaaurora.com" target="_blank">fabricalaaurora.com</a></li>
-          <li><strong>Ubicación:</strong> Calz. de la Aurora S/N, San Miguel de Allende, Gto.</li>
+          <li data-i18n-html="card_contact_phone"><strong>Teléfono:</strong> <a href="tel:4151521312">415 152 1312</a></li>
+          <li data-i18n-html="card_contact_web"><strong>Sitio Web:</strong> <a href="https://fabricalaaurora.com" target="_blank">fabricalaaurora.com</a></li>
+          <li data-i18n-html="card_contact_addr"><strong>Ubicación:</strong> Calz. de la Aurora S/N, San Miguel de Allende, Gto.</li>
         </ul>
       </div>
     </div>
@@ -623,39 +655,209 @@ nav {
   <!-- HIGHLIGHT -->
   <div class="highlight reveal">
     <div>
-      <h3>¿Listo para descubrir más?</h3>
-      <p>Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta cultural.</p>
+      <h3 data-i18n="highlight_title">¿Listo para descubrir más?</h3>
+      <p data-i18n="highlight_desc">Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta cultural.</p>
     </div>
     <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-primary">
-      Ver catálogo
+      <span data-i18n="highlight_btn">Ver catálogo</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
   </div>
 
   <!-- VIDEO -->
   <section class="section reveal">
-    <div class="section-label">Experiencia visual</div>
-    <h2>Conoce la Fábrica La Aurora</h2>
+    <div class="section-label" data-i18n="video_label">Experiencia visual</div>
+    <h2 data-i18n="video_title">Conoce la Fábrica La Aurora</h2>
     <div class="media-block">
       <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/4Ur6qA18Y2U" allowfullscreen title="Video Fábrica La Aurora"></iframe>
+        <iframe src="https://www.youtube.com/embed/4Ur6qA18Y2U" allowfullscreen title="Video Fábrica La Aurora" data-i18n-title="video_iframe_title"></iframe>
       </div>
       <div class="cta-side">
-        <p>Video cortesía de <strong>ADN Opinión</strong></p>
-        <p style="font-size:0.9rem; color: var(--stone-muted);">Un recorrido por las galerías, pasillos y rincones creativos de este centro artístico.</p>
-        <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-outline">Más sitios →</a>
+        <p data-i18n-html="video_p1">Video cortesía de <strong>ADN Opinión</strong></p>
+        <p style="font-size:0.9rem; color: var(--stone-muted);" data-i18n="video_p2">Un recorrido por las galerías, pasillos y rincones creativos de este centro artístico.</p>
+        <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-outline" data-i18n="video_btn">Más sitios →</a>
       </div>
     </div>
   </section>
 
   <footer class="credits reveal">
-    <p>Fuente e información oficial: <a href="https://fabricalaaurora.com/" target="_blank">Fábrica La Aurora / Vive San Miguel de Allende</a></p>
-    <p style="margin-top:6px; opacity:0.7">Vive San Miguel · Arte y Diseño</p>
+    <p><span data-i18n="credits_source">Fuente e información oficial:</span> <a href="https://fabricalaaurora.com/" target="_blank" data-i18n="credits_link">Fábrica La Aurora / Vive San Miguel de Allende</a></p>
+    <p style="margin-top:6px; opacity:0.7" data-i18n="credits_sub">Vive San Miguel · Arte y Diseño</p>
   </footer>
 
 </div>
 
 <script>
+const translations = {
+  es: {
+    page_title: "Fábrica La Aurora · Vive San Miguel",
+    logo_alt: "Logo Vive San Miguel",
+    nav_home: "Inicio",
+    hero_eyebrow: "Arte · Diseño · Historia",
+    hero_title: "Fábrica La Aurora",
+    hero_sub: "Antiguo complejo textil del siglo XIX transformado en un vibrante centro de arte, galerías, estudios de diseño y restaurantes en San Miguel de Allende.",
+    pill_admission: "Entrada libre",
+    pill_hours: "Diario · 10:00–17:00",
+    pill_center: "Centro Cultural",
+    hero_img_alt: "Fábrica La Aurora",
+    badge_top_label: "Centro de Arte",
+    badge_bot_label: "& Diseño",
+    badge_city_top: "San Miguel de",
+    badge_city_bot: "Allende",
+    intro_label: "El corazón creativo",
+    intro_title: "Un oasis de arte e inspiración",
+    intro_p1: "La <strong>Fábrica La Aurora</strong> es un espacio único donde el pasado industrial y la vanguardia artística se fusionan. Lo que alguna vez fue una pujante planta textil hoy acoge la comunidad de artistas y diseñadores más importante de la región.",
+    timeline_label: "Evolución histórica",
+    timeline_title: "De la industria al arte",
+    tl_19c_title: "Siglo XIX — Auge Textil",
+    tl_19c_desc: "Se funda la fábrica como un motor económico clave en la producción de textiles, aprovechando la fuerza hidráulica de la zona.",
+    tl_close_title: "Cierre de Operaciones",
+    tl_close_desc: "Con los cambios en la industria nacional, la planta textil cesa sus actividades y el edificio histórico queda inactivo durante años.",
+    tl_ren_title: "Renacimiento Cultural",
+    tl_ren_desc: "Un grupo de visionarios adquiere el complejo para rescatar su arquitectura industrial y transformarlo en un refugio para creadores y galeristas.",
+    tl_now_title: "Actualidad — Centro de Referencia",
+    tl_now_desc: "Consolidado como un punto imperdible que reúne galerías de primer nivel, estudios de diseño, antigüedades y alta gastronomía.",
+    why_label: "Experiencia única",
+    why_title: "¿Por qué visitar la Fábrica La Aurora?",
+    why_card1_title: "Un viaje en el tiempo",
+    why_card1_desc: "Conserva elementos originales de su arquitectura industrial, permitiéndote conocer el pasado económico de la ciudad.",
+    why_card2_title: "Oasis creativo",
+    why_card2_desc: "Un espacio lleno de inspiración donde puedes admirar el trabajo directo de pintores, escultores y artesanos.",
+    why_card3_title: "Oferta exclusiva",
+    why_card3_desc: "Encuentra piezas únicas de joyería, mobiliario de diseño, textiles, antigüedades y obras de arte contemporáneo.",
+    info_label: "Planifica tu visita",
+    info_title: "Información práctica y recomendaciones",
+    card_hours_title: "Horarios & Acceso",
+    card_hours_1: "<strong>Abierto:</strong> Todos los días (10:00 – 17:00 hrs)",
+    card_hours_2: "<strong>Admisión:</strong> Entrada libre al complejo y galerías",
+    card_hours_3: "<strong>Ambiente:</strong> Los fines de semana hay más movimiento; entre semana es más tranquilo para recorrer con calma",
+    card_tips_title: "Tips para el Viajero",
+    card_tips_1: "<strong>Efectivo:</strong> Te sugerimos llevar efectivo ya que algunos estudios independientes no aceptan tarjetas",
+    card_tips_2: "<strong>Tiempo:</strong> Reserva al menos de 2 a 3 horas para explorar galerías y tiendas",
+    card_tips_3: "<strong>Descanso:</strong> Aprovecha los cafés internos para disfrutar del entorno",
+    card_contact_title: "Contacto & Web",
+    card_contact_phone: "<strong>Teléfono:</strong> <a href=\"tel:4151521312\">415 152 1312</a>",
+    card_contact_web: "<strong>Sitio Web:</strong> <a href=\"https://fabricalaaurora.com\" target=\"_blank\">fabricalaaurora.com</a>",
+    card_contact_addr: "<strong>Ubicación:</strong> Calz. de la Aurora S/N, San Miguel de Allende, Gto.",
+    highlight_title: "¿Listo para descubrir más?",
+    highlight_desc: "Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta cultural.",
+    highlight_btn: "Ver catálogo",
+    video_label: "Experiencia visual",
+    video_title: "Conoce la Fábrica La Aurora",
+    video_iframe_title: "Video Fábrica La Aurora",
+    video_p1: "Video cortesía de <strong>ADN Opinión</strong>",
+    video_p2: "Un recorrido por las galerías, pasillos y rincones creativos de este centro artístico.",
+    video_btn: "Más sitios →",
+    credits_source: "Fuente e información oficial:",
+    credits_link: "Fábrica La Aurora / Vive San Miguel de Allende",
+    credits_sub: "Vive San Miguel · Arte y Diseño"
+  },
+  en: {
+    page_title: "Fábrica La Aurora · Vive San Miguel",
+    logo_alt: "Vive San Miguel Logo",
+    nav_home: "Home",
+    hero_eyebrow: "Art · Design · History",
+    hero_title: "Fábrica La Aurora",
+    hero_sub: "A former 19th-century textile mill transformed into a vibrant center of art, galleries, design studios, and restaurants in San Miguel de Allende.",
+    pill_admission: "Free admission",
+    pill_hours: "Daily · 10:00–17:00",
+    pill_center: "Cultural Center",
+    hero_img_alt: "Fábrica La Aurora",
+    badge_top_label: "Art Center",
+    badge_bot_label: "& Design",
+    badge_city_top: "San Miguel de",
+    badge_city_bot: "Allende",
+    intro_label: "The Creative Heart",
+    intro_title: "An Oasis of Art and Inspiration",
+    intro_p1: "<strong>Fábrica La Aurora</strong> is a unique space where industrial heritage and contemporary creativity come together. Once a thriving textile mill, it now hosts the region's most prominent community of artists and designers.",
+    timeline_label: "Historical Evolution",
+    timeline_title: "From Industry to Art",
+    tl_19c_title: "19th Century — Textile Boom",
+    tl_19c_desc: "The factory is founded as a key economic driver in textile production, harnessing the hydraulic power of the area.",
+    tl_close_title: "Closure of Operations",
+    tl_close_desc: "Amid shifts in the national industry, the textile plant ceases operations and the historic building sits unused for years.",
+    tl_ren_title: "Cultural Renaissance",
+    tl_ren_desc: "A group of visionaries acquires the complex to preserve its industrial architecture and turn it into a haven for creators and gallery owners.",
+    tl_now_title: "Today — Landmark Hub",
+    tl_now_desc: "Established as a must-visit destination bringing together top galleries, design studios, antiques, and fine dining.",
+    why_label: "Unique Experience",
+    why_title: "Why Visit Fábrica La Aurora?",
+    why_card1_title: "A Trip Back in Time",
+    why_card1_desc: "Original industrial architecture remains intact, offering a window into the city's economic past.",
+    why_card2_title: "Creative Oasis",
+    why_card2_desc: "An inspiring setting where you can watch painters, sculptors, and artisans at work firsthand.",
+    why_card3_title: "Curated Offerings",
+    why_card3_desc: "Discover one-of-a-kind jewelry, designer furniture, textiles, antiques, and contemporary art.",
+    info_label: "Plan Your Visit",
+    info_title: "Practical Info & Recommendations",
+    card_hours_title: "Hours & Access",
+    card_hours_1: "<strong>Open:</strong> Daily (10:00 am – 5:00 pm)",
+    card_hours_2: "<strong>Admission:</strong> Free entry to the complex and galleries",
+    card_hours_3: "<strong>Atmosphere:</strong> Livelier on weekends; quieter on weekdays for a relaxed stroll",
+    card_tips_title: "Traveler Tips",
+    card_tips_1: "<strong>Cash:</strong> Bring cash, as some independent studios do not accept cards",
+    card_tips_2: "<strong>Time:</strong> Set aside at least 2 to 3 hours to explore galleries and shops",
+    card_tips_3: "<strong>Break:</strong> Take advantage of the on-site cafés to enjoy the surroundings",
+    card_contact_title: "Contact & Website",
+    card_contact_phone: "<strong>Phone:</strong> <a href=\"tel:4151521312\">415 152 1312</a>",
+    card_contact_web: "<strong>Website:</strong> <a href=\"https://fabricalaaurora.com\" target=\"_blank\">fabricalaaurora.com</a>",
+    card_contact_addr: "<strong>Location:</strong> Calz. de la Aurora S/N, San Miguel de Allende, Gto.",
+    highlight_title: "Ready to Discover More?",
+    highlight_desc: "Explore the full catalog of points of interest in San Miguel de Allende and build your own cultural route.",
+    highlight_btn: "View catalog",
+    video_label: "Visual Experience",
+    video_title: "Discover Fábrica La Aurora",
+    video_iframe_title: "Fábrica La Aurora Video",
+    video_p1: "Video courtesy of <strong>ADN Opinión</strong>",
+    video_p2: "A tour through the galleries, walkways, and creative corners of this art center.",
+    video_btn: "More places →",
+    credits_source: "Official source & information:",
+    credits_link: "Fábrica La Aurora / Vive San Miguel de Allende",
+    credits_sub: "Vive San Miguel · Art & Design"
+  }
+};
+
+function setLanguage(lang) {
+  const dict = translations[lang] || translations.es;
+  document.documentElement.lang = lang;
+  localStorage.setItem("vsm_lang", lang);
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) {
+      el.textContent = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (dict[key]) el.alt = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    const key = el.getAttribute("data-i18n-title");
+    if (dict[key]) el.title = dict[key];
+  });
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+});
+
+const savedLang = localStorage.getItem("vsm_lang");
+setLanguage(savedLang === "en" ? "en" : "es");
+
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {
