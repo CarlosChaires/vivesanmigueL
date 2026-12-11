@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jardín Botánico El Charco del Ingenio · Vive San Miguel</title>
+<title data-i18n="page_title">Jardín Botánico El Charco del Ingenio · Vive San Miguel</title>
 
 <!-- PWA Manifest & Theme -->
 <link rel="manifest" href="manifest.json">
@@ -110,6 +110,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 .nav-back {
   display: inline-flex;
@@ -129,6 +130,33 @@ nav {
 }
 .nav-back:hover { background: var(--stone); color: #fff; transform: translateY(-2px); }
 .nav-back svg { width: 14px; height: 14px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 3px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--stone-muted);
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 7px 13px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.lang-btn.active {
+  background: var(--cantera);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(140, 83, 62, 0.25);
+}
 .nav-socials { display: flex; gap: 8px; }
 .nav-social {
   width: 40px; height: 40px;
@@ -482,14 +510,18 @@ nav {
 
   <nav>
     <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="brand-logo-link">
-      <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" onerror="this.style.display='none'">
+      <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" data-i18n-alt="logo_alt" onerror="this.style.display='none'">
       <span>Vive San Miguel</span>
     </a>
     <div class="nav-actions">
       <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="nav-back">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Inicio
+        <span data-i18n="nav_home">Inicio</span>
       </a>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
       <div class="nav-socials">
         <a href="https://www.instagram.com/sanmiigueldeallende?igsh=MXd1dW5menJ0ajJ3dQ==" target="_blank" class="nav-social ig" title="Instagram">IG</a>
         <a href="https://www.tiktok.com/@vivesanmiguel.com?is_from_webapp=1&sender_device=pc" target="_blank" class="nav-social tk" title="TikTok">TikTok</a>
@@ -500,26 +532,26 @@ nav {
   <!-- HERO -->
   <header class="hero reveal">
     <div class="hero-text">
-      <div class="eyebrow">Reserva Natural · Zona de Paz</div>
-      <h1>Jardín Botánico El Charco del Ingenio</h1>
-      <p class="hero-sub">Un oasis de biodiversidad y tranquilidad a pocos minutos del centro. Cactáceas, cañadas, vestigios históricos y paisajes imponentes.</p>
+      <div class="eyebrow" data-i18n="hero_eyebrow">Reserva Natural · Zona de Paz</div>
+      <h1 data-i18n="hero_title">Jardín Botánico El Charco del Ingenio</h1>
+      <p class="hero-sub" data-i18n="hero_sub">Un oasis de biodiversidad y tranquilidad a pocos minutos del centro. Cactáceas, cañadas, vestigios históricos y paisajes imponentes.</p>
       <div class="hero-meta">
-        <span class="pill"><strong>$100 MXN p/p</strong></span>
-        <span class="pill">Diario · 09:00–17:00</span>
-        <span class="pill">Domingos gratis (locales)</span>
+        <span class="pill"><strong data-i18n="pill_fee">$100 MXN p/p</strong></span>
+        <span class="pill" data-i18n="pill_hours">Diario · 09:00–17:00</span>
+        <span class="pill" data-i18n="pill_sundays">Domingos gratis (locales)</span>
       </div>
     </div>
     <div class="hero-visual">
       <div class="hero-frame">
-        <img src="https://lh3.googleusercontent.com/d/1tECsb-OZ2eWRrOYNQDsEuhU6eZj5CH7G" alt="Jardín Botánico El Charco del Ingenio">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sm8MugUHJi1azfxeLVsxnslCJD-Xqw94YYYIVzFUIzJOPqGZGB-UUOIyA5vm0h5hJsbG_lpZ2SrklP5nUNxH5-Bfw3DDkmO-an3LkvEyRotHNuWoBVMTbiR5Hm9kMTZ3Nw_JNGwQ=s1360-w1360-h1020-rw" alt="Jardín Botánico El Charco del Ingenio" data-i18n-alt="hero_img_alt">
         <div class="hero-badge">
           <div>
-            <span>Naturaleza &</span>
-            <strong>Conservación</strong>
+            <span data-i18n="badge_top_label">Naturaleza &</span>
+            <strong data-i18n="badge_bot_label">Conservación</strong>
           </div>
           <div style="text-align:right">
-            <span>Santuario</span>
-            <strong style="font-size:0.95rem">Ecológico</strong>
+            <span data-i18n="badge_right_top">Santuario</span>
+            <strong style="font-size:0.95rem" data-i18n="badge_right_bot">Ecológico</strong>
           </div>
         </div>
       </div>
@@ -528,86 +560,86 @@ nav {
 
   <!-- INTRO -->
   <section class="section reveal">
-    <div class="section-label">Naturaleza y conservación</div>
-    <h2>Un santuario ecológico y cultural</h2>
-    <p class="prose">El <strong>Jardín Botánico El Charco del Ingenio</strong> es una amplia reserva natural situada en las inmediaciones de San Miguel de Allende, dedicada a la preservación y exhibición de la flora regional y mexicana, especialmente cactáceas y suculentas.</p>
+    <div class="section-label" data-i18n="intro_label">Naturaleza y conservación</div>
+    <h2 data-i18n="intro_title">Un santuario ecológico y cultural</h2>
+    <p class="prose" data-i18n-html="intro_p1">El <strong>Jardín Botánico El Charco del Ingenio</strong> es una amplia reserva natural situada en las inmediaciones de San Miguel de Allende, dedicada a la preservación y exhibición de la flora regional y mexicana, especialmente cactáceas y suculentas.</p>
   </section>
 
   <!-- LÍNEA DEL TIEMPO -->
   <section class="section reveal">
-    <div class="section-label">Evolución histórica</div>
-    <h2>Hitos en la historia del jardín</h2>
+    <div class="section-label" data-i18n="timeline_label">Evolución histórica</div>
+    <h2 data-i18n="timeline_title">Hitos en la historia del jardín</h2>
     <div class="timeline">
       <div class="timeline-item">
-        <h3>Siglos XIX y XX — Vestigios industriales</h3>
-        <p>El sitio resguarda restos históricos como una presa del siglo XIX, un antiguo acueducto y ruinas de una hacienda vinculada al desarrollo económico y agrícola de la región.</p>
+        <h3 data-i18n="tl_19_20_title">Siglos XIX y XX — Vestigios industriales</h3>
+        <p data-i18n="tl_19_20_desc">El sitio resguarda restos históricos como una presa del siglo XIX, un antiguo acueducto y ruinas de una hacienda vinculada al desarrollo económico y agrícola de la región.</p>
       </div>
       <div class="timeline-item">
-        <h3>1991 — Fundación de la Reserva</h3>
-        <p>Se establece oficialmente el jardín botánico para proteger el territorio de la cañada y rescatar la flora amenazada del semidesierto mexicano.</p>
+        <h3 data-i18n="tl_1991_title">1991 — Fundación de la Reserva</h3>
+        <p data-i18n="tl_1991_desc">Se establece oficialmente el jardín botánico para proteger el territorio de la cañada y rescatar la flora amenazada del semidesierto mexicano.</p>
       </div>
       <div class="timeline-item">
-        <h3>2004 — Consagración como Zona de Paz</h3>
-        <p>El líder espiritual tibetano, el Dalai Lama, visita y proclama oficialmente al Charco del Ingenio como una Zona de Paz mundial.</p>
+        <h3 data-i18n="tl_2004_title">2004 — Consagración como Zona de Paz</h3>
+        <p data-i18n="tl_2004_desc">El líder espiritual tibetano, el Dalai Lama, visita y proclama oficialmente al Charco del Ingenio como una Zona de Paz mundial.</p>
       </div>
       <div class="timeline-item">
-        <h3>Actualidad — Conservación y Educación</h3>
-        <p>Funciona como un reconocido centro de investigación botánica, educación ambiental y un refugio de biodiversidad abierto a la comunidad.</p>
+        <h3 data-i18n="tl_now_title">Actualidad — Conservación y Educación</h3>
+        <p data-i18n="tl_now_desc">Funciona como un reconocido centro de investigación botánica, educación ambiental y un refugio de biodiversidad abierto a la comunidad.</p>
       </div>
     </div>
   </section>
 
   <!-- POR QUÉ VISITARLO (En tarjetas elegantes) -->
   <section class="section reveal">
-    <div class="section-label">Experiencia única</div>
-    <h2>¿Por qué visitar El Charco del Ingenio?</h2>
+    <div class="section-label" data-i18n="why_label">Experiencia única</div>
+    <h2 data-i18n="why_title">¿Por qué visitar El Charco del Ingenio?</h2>
     <div class="cards">
       <div class="card">
         <div class="card-icon">🌿</div>
-        <h3>Desconexión total</h3>
-        <p>Sus senderos serpenteantes ofrecen un ambiente de absoluta paz, ideal para alejarse del bullicio urbano de la ciudad.</p>
+        <h3 data-i18n="why_card1_title">Desconexión total</h3>
+        <p data-i18n="why_card1_desc">Sus senderos serpenteantes ofrecen un ambiente de absoluta paz, ideal para alejarse del bullicio urbano de la ciudad.</p>
       </div>
       <div class="card">
         <div class="card-icon">🌄</div>
-        <h3>Vistas espectaculares</h3>
-        <p>Cuenta con excelentes miradores sobre la gran cañada, ideales para la fotografía de paisaje y contemplación.</p>
+        <h3 data-i18n="why_card2_title">Vistas espectaculares</h3>
+        <p data-i18n="why_card2_desc">Cuenta con excelentes miradores sobre la gran cañada, ideales para la fotografía de paisaje y contemplación.</p>
       </div>
       <div class="card">
         <div class="card-icon">🌵</div>
-        <h3>Riqueza biológica</h3>
-        <p>Alberga una de las colecciones botánicas de cactáceas y suculentas más importantes de todo México.</p>
+        <h3 data-i18n="why_card3_title">Riqueza biológica</h3>
+        <p data-i18n="why_card3_desc">Alberga una de las colecciones botánicas de cactáceas y suculentas más importantes de todo México.</p>
       </div>
       <div class="card">
         <div class="card-icon">🦅</div>
-        <h3>Observación de aves</h3>
-        <p>Es un punto privilegiado para admirar especies locales y aves migratorias que habitan en la presa y los manantiales.</p>
+        <h3 data-i18n="why_card4_title">Observación de aves</h3>
+        <p data-i18n="why_card4_desc">Es un punto privilegiado para admirar especies locales y aves migratorias que habitan en la presa y los manantiales.</p>
       </div>
     </div>
   </section>
 
   <!-- CARDS: Horarios, Contacto y Tips -->
   <section class="section reveal">
-    <div class="section-label">Planifica tu visita</div>
-    <h2>Información práctica y contacto</h2>
+    <div class="section-label" data-i18n="info_label">Planifica tu visita</div>
+    <h2 data-i18n="info_title">Información práctica y contacto</h2>
     <div class="cards">
       <div class="card">
         <div class="card-icon">🕐</div>
-        <h3>Horarios & Costos</h3>
+        <h3 data-i18n="card_hours_title">Horarios & Costos</h3>
         <ul>
-          <li><strong>Abierto:</strong> Todos los días de 09:00 a 17:00 hrs</li>
-          <li><strong>Cafetería:</strong> De 09:00 a 16:00 hrs</li>
-          <li><strong>Cooperación de ingreso:</strong> $100 MXN por persona</li>
-          <li><strong>Domingos:</strong> Entrada gratuita para locales</li>
+          <li data-i18n-html="card_hours_1"><strong>Abierto:</strong> Todos los días de 09:00 a 17:00 hrs</li>
+          <li data-i18n-html="card_hours_2"><strong>Cafetería:</strong> De 09:00 a 16:00 hrs</li>
+          <li data-i18n-html="card_hours_3"><strong>Cooperación de ingreso:</strong> $100 MXN por persona</li>
+          <li data-i18n-html="card_hours_4"><strong>Domingos:</strong> Entrada gratuita para locales</li>
         </ul>
       </div>
       <div class="card">
         <div class="card-icon">📞</div>
-        <h3>Contacto & Web</h3>
+        <h3 data-i18n="card_contact_title">Contacto & Web</h3>
         <ul>
-          <li><strong>Teléfono:</strong> <a href="tel:4151544715">415 154 4715</a> / <a href="tel:4151038090">415 103 8090</a></li>
-          <li><strong>Sitio Web Oficial:</strong> <a href="https://elcharco.org.mx" target="_blank">elcharco.org.mx</a></li>
-          <li><strong>Correo:</strong> charcodelingeniocomunicacion@gmail.com</li>
-          <li><strong>Ubicación:</strong> Paloma s/n, Zona Urbana, San Miguel de Allende</li>
+          <li data-i18n-html="card_contact_phone"><strong>Teléfono:</strong> <a href="tel:4151544715">415 154 4715</a> / <a href="tel:4151038090">415 103 8090</a></li>
+          <li data-i18n-html="card_contact_web"><strong>Sitio Web Oficial:</strong> <a href="https://elcharco.org.mx" target="_blank">elcharco.org.mx</a></li>
+          <li data-i18n-html="card_contact_email"><strong>Correo:</strong> charcodelingeniocomunicacion@gmail.com</li>
+          <li data-i18n-html="card_contact_addr"><strong>Ubicación:</strong> Paloma s/n, Zona Urbana, San Miguel de Allende</li>
         </ul>
       </div>
     </div>
@@ -616,39 +648,209 @@ nav {
   <!-- HIGHLIGHT -->
   <div class="highlight reveal">
     <div>
-      <h3>¿Listo para descubrir más?</h3>
-      <p>Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta cultural.</p>
+      <h3 data-i18n="highlight_title">¿Listo para descubrir más?</h3>
+      <p data-i18n="highlight_desc">Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta cultural.</p>
     </div>
     <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-primary">
-      Ver catálogo
+      <span data-i18n="highlight_btn">Ver catálogo</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
   </div>
 
   <!-- VIDEO -->
   <section class="section reveal">
-    <div class="section-label">Experiencia visual</div>
-    <h2>Conoce El Charco del Ingenio</h2>
+    <div class="section-label" data-i18n="video_label">Experiencia visual</div>
+    <h2 data-i18n="video_title">Conoce El Charco del Ingenio</h2>
     <div class="media-block">
       <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/DSI3Q_wluCE" allowfullscreen title="Video El Charco del Ingenio"></iframe>
+        <iframe src="https://www.youtube.com/embed/DSI3Q_wluCE" allowfullscreen title="Video El Charco del Ingenio" data-i18n-title="video_iframe_title"></iframe>
       </div>
       <div class="cta-side">
-        <p>Video cortesía de <strong>El Charco del Ingenio - Jardín Botánico</strong></p>
-        <p style="font-size:0.9rem; color: var(--stone-muted);">Un recorrido por la belleza natural y los paisajes de esta reserva ecológica.</p>
-        <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-outline">Más sitios →</a>
+        <p data-i18n-html="video_p1">Video cortesía de <strong>El Charco del Ingenio - Jardín Botánico</strong></p>
+        <p style="font-size:0.9rem; color: var(--stone-muted);" data-i18n="video_p2">Un recorrido por la belleza natural y los paisajes de esta reserva ecológica.</p>
+        <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-outline" data-i18n="video_btn">Más sitios →</a>
       </div>
     </div>
   </section>
 
   <footer class="credits reveal">
-    <p>Fuente e información oficial: <a href="https://elcharco.org.mx/" target="_blank">El Charco del Ingenio A.C. / Vive San Miguel de Allende</a></p>
-    <p style="margin-top:6px; opacity:0.7">Vive San Miguel · Naturaleza y Conservación</p>
+    <p><span data-i18n="credits_source">Fuente e información oficial:</span> <a href="https://elcharco.org.mx/" target="_blank" data-i18n="credits_link">El Charco del Ingenio A.C. / Vive San Miguel de Allende</a></p>
+    <p style="margin-top:6px; opacity:0.7" data-i18n="credits_sub">Vive San Miguel · Naturaleza y Conservación</p>
   </footer>
 
 </div>
 
 <script>
+const translations = {
+  es: {
+    page_title: "Jardín Botánico El Charco del Ingenio · Vive San Miguel",
+    logo_alt: "Logo Vive San Miguel",
+    nav_home: "Inicio",
+    hero_eyebrow: "Reserva Natural · Zona de Paz",
+    hero_title: "Jardín Botánico El Charco del Ingenio",
+    hero_sub: "Un oasis de biodiversidad y tranquilidad a pocos minutos del centro. Cactáceas, cañadas, vestigios históricos y paisajes imponentes.",
+    pill_fee: "$100 MXN p/p",
+    pill_hours: "Diario · 09:00–17:00",
+    pill_sundays: "Domingos gratis (locales)",
+    hero_img_alt: "Jardín Botánico El Charco del Ingenio",
+    badge_top_label: "Naturaleza &",
+    badge_bot_label: "Conservación",
+    badge_right_top: "Santuario",
+    badge_right_bot: "Ecológico",
+    intro_label: "Naturaleza y conservación",
+    intro_title: "Un santuario ecológico y cultural",
+    intro_p1: "El <strong>Jardín Botánico El Charco del Ingenio</strong> es una amplia reserva natural situada en las inmediaciones de San Miguel de Allende, dedicada a la preservación y exhibición de la flora regional y mexicana, especialmente cactáceas y suculentas.",
+    timeline_label: "Evolución histórica",
+    timeline_title: "Hitos en la historia del jardín",
+    tl_19_20_title: "Siglos XIX y XX — Vestigios industriales",
+    tl_19_20_desc: "El sitio resguarda restos históricos como una presa del siglo XIX, un antiguo acueducto y ruinas de una hacienda vinculada al desarrollo económico y agrícola de la región.",
+    tl_1991_title: "1991 — Fundación de la Reserva",
+    tl_1991_desc: "Se establece oficialmente el jardín botánico para proteger el territorio de la cañada y rescatar la flora amenazada del semidesierto mexicano.",
+    tl_2004_title: "2004 — Consagración como Zona de Paz",
+    tl_2004_desc: "El líder espiritual tibetano, el Dalai Lama, visita y proclama oficialmente al Charco del Ingenio como una Zona de Paz mundial.",
+    tl_now_title: "Actualidad — Conservación y Educación",
+    tl_now_desc: "Funciona como un reconocido centro de investigación botánica, educación ambiental y un refugio de biodiversidad abierto a la comunidad.",
+    why_label: "Experiencia única",
+    why_title: "¿Por qué visitar El Charco del Ingenio?",
+    why_card1_title: "Desconexión total",
+    why_card1_desc: "Sus senderos serpenteantes ofrecen un ambiente de absoluta paz, ideal para alejarse del bullicio urbano de la ciudad.",
+    why_card2_title: "Vistas espectaculares",
+    why_card2_desc: "Cuenta con excelentes miradores sobre la gran cañada, ideales para la fotografía de paisaje y contemplación.",
+    why_card3_title: "Riqueza biológica",
+    why_card3_desc: "Alberga una de las colecciones botánicas de cactáceas y suculentas más importantes de todo México.",
+    why_card4_title: "Observación de aves",
+    why_card4_desc: "Es un punto privilegiado para admirar especies locales y aves migratorias que habitan en la presa y los manantiales.",
+    info_label: "Planifica tu visita",
+    info_title: "Información práctica y contacto",
+    card_hours_title: "Horarios & Costos",
+    card_hours_1: "<strong>Abierto:</strong> Todos los días de 09:00 a 17:00 hrs",
+    card_hours_2: "<strong>Cafetería:</strong> De 09:00 a 16:00 hrs",
+    card_hours_3: "<strong>Cooperación de ingreso:</strong> $100 MXN por persona",
+    card_hours_4: "<strong>Domingos:</strong> Entrada gratuita para locales",
+    card_contact_title: "Contacto & Web",
+    card_contact_phone: "<strong>Teléfono:</strong> <a href=\"tel:4151544715\">415 154 4715</a> / <a href=\"tel:4151038090\">415 103 8090</a>",
+    card_contact_web: "<strong>Sitio Web Oficial:</strong> <a href=\"https://elcharco.org.mx\" target=\"_blank\">elcharco.org.mx</a>",
+    card_contact_email: "<strong>Correo:</strong> charcodelingeniocomunicacion@gmail.com",
+    card_contact_addr: "<strong>Ubicación:</strong> Paloma s/n, Zona Urbana, San Miguel de Allende",
+    highlight_title: "¿Listo para descubrir más?",
+    highlight_desc: "Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta cultural.",
+    highlight_btn: "Ver catálogo",
+    video_label: "Experiencia visual",
+    video_title: "Conoce El Charco del Ingenio",
+    video_iframe_title: "Video El Charco del Ingenio",
+    video_p1: "Video cortesía de <strong>El Charco del Ingenio - Jardín Botánico</strong>",
+    video_p2: "Un recorrido por la belleza natural y los paisajes de esta reserva ecológica.",
+    video_btn: "Más sitios →",
+    credits_source: "Fuente e información oficial:",
+    credits_link: "El Charco del Ingenio A.C. / Vive San Miguel de Allende",
+    credits_sub: "Vive San Miguel · Naturaleza y Conservación"
+  },
+  en: {
+    page_title: "El Charco del Ingenio Botanical Garden · Vive San Miguel",
+    logo_alt: "Vive San Miguel Logo",
+    nav_home: "Home",
+    hero_eyebrow: "Nature Reserve · Zone of Peace",
+    hero_title: "El Charco del Ingenio Botanical Garden",
+    hero_sub: "An oasis of biodiversity and calm just minutes from downtown. Cacti, canyons, historic ruins, and sweeping landscapes.",
+    pill_fee: "$100 MXN / person",
+    pill_hours: "Daily · 09:00–17:00",
+    pill_sundays: "Free Sundays (locals)",
+    hero_img_alt: "El Charco del Ingenio Botanical Garden",
+    badge_top_label: "Nature &",
+    badge_bot_label: "Conservation",
+    badge_right_top: "Ecological",
+    badge_right_bot: "Sanctuary",
+    intro_label: "Nature and Conservation",
+    intro_title: "An Ecological and Cultural Sanctuary",
+    intro_p1: "<strong>El Charco del Ingenio Botanical Garden</strong> is a spacious nature reserve near San Miguel de Allende dedicated to preserving and showcasing regional and Mexican flora, especially cacti and succulents.",
+    timeline_label: "Historical Evolution",
+    timeline_title: "Garden Milestones",
+    tl_19_20_title: "19th & 20th Centuries — Industrial Remains",
+    tl_19_20_desc: "The site preserves historic landmarks such as a 19th-century dam, an old aqueduct, and hacienda ruins tied to the region's economic and agricultural history.",
+    tl_1991_title: "1991 — Founding of the Reserve",
+    tl_1991_desc: "The botanical garden is officially established to protect the canyon territory and rescue threatened flora of Mexico's semi-desert.",
+    tl_2004_title: "2004 — Consecration as a Zone of Peace",
+    tl_2004_desc: "Tibetan spiritual leader the Dalai Lama visits and officially proclaims El Charco del Ingenio a global Zone of Peace.",
+    tl_now_title: "Today — Conservation & Education",
+    tl_now_desc: "It operates as a recognized hub for botanical research, environmental education, and a biodiversity refuge open to the community.",
+    why_label: "Unique Experience",
+    why_title: "Why Visit El Charco del Ingenio?",
+    why_card1_title: "Total Unplugging",
+    why_card1_desc: "Its winding trails offer a deeply peaceful setting, ideal for stepping away from the city's bustle.",
+    why_card2_title: "Spectacular Views",
+    why_card2_desc: "It features great overlooks above the wide canyon, ideal for landscape photography and quiet reflection.",
+    why_card3_title: "Biological Richness",
+    why_card3_desc: "It holds one of the most important botanical collections of cacti and succulents in all of Mexico.",
+    why_card4_title: "Birdwatching",
+    why_card4_desc: "It is a prime spot to observe local and migratory birds around the dam and springs.",
+    info_label: "Plan Your Visit",
+    info_title: "Practical Info & Contact",
+    card_hours_title: "Hours & Admission",
+    card_hours_1: "<strong>Open:</strong> Daily from 9:00 am to 5:00 pm",
+    card_hours_2: "<strong>Café:</strong> 9:00 am to 4:00 pm",
+    card_hours_3: "<strong>Suggested admission:</strong> $100 MXN per person",
+    card_hours_4: "<strong>Sundays:</strong> Free entry for locals",
+    card_contact_title: "Contact & Website",
+    card_contact_phone: "<strong>Phone:</strong> <a href=\"tel:4151544715\">415 154 4715</a> / <a href=\"tel:4151038090\">415 103 8090</a>",
+    card_contact_web: "<strong>Official Website:</strong> <a href=\"https://elcharco.org.mx\" target=\"_blank\">elcharco.org.mx</a>",
+    card_contact_email: "<strong>Email:</strong> charcodelingeniocomunicacion@gmail.com",
+    card_contact_addr: "<strong>Location:</strong> Paloma s/n, Zona Urbana, San Miguel de Allende",
+    highlight_title: "Ready to Discover More?",
+    highlight_desc: "Explore the full catalog of points of interest in San Miguel de Allende and build your own cultural route.",
+    highlight_btn: "View catalog",
+    video_label: "Visual Experience",
+    video_title: "Discover El Charco del Ingenio",
+    video_iframe_title: "El Charco del Ingenio Video",
+    video_p1: "Video courtesy of <strong>El Charco del Ingenio - Jardín Botánico</strong>",
+    video_p2: "A look at the natural beauty and landscapes of this ecological reserve.",
+    video_btn: "More places →",
+    credits_source: "Official source & information:",
+    credits_link: "El Charco del Ingenio A.C. / Vive San Miguel de Allende",
+    credits_sub: "Vive San Miguel · Nature & Conservation"
+  }
+};
+
+function setLanguage(lang) {
+  const dict = translations[lang] || translations.es;
+  document.documentElement.lang = lang;
+  localStorage.setItem("vsm_lang", lang);
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) {
+      el.textContent = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (dict[key]) el.alt = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    const key = el.getAttribute("data-i18n-title");
+    if (dict[key]) el.title = dict[key];
+  });
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+});
+
+const savedLang = localStorage.getItem("vsm_lang");
+setLanguage(savedLang === "en" ? "en" : "es");
+
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {
