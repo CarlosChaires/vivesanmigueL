@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paseo del Chorro · Vive San Miguel</title>
+<title data-i18n="page_title">Paseo del Chorro · Vive San Miguel</title>
 
 <!-- PWA Manifest & Theme -->
 <link rel="manifest" href="manifest.json">
@@ -110,6 +110,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 .nav-back {
   display: inline-flex;
@@ -129,6 +130,33 @@ nav {
 }
 .nav-back:hover { background: var(--stone); color: #fff; transform: translateY(-2px); }
 .nav-back svg { width: 14px; height: 14px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 3px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--stone-muted);
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 7px 13px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.lang-btn.active {
+  background: var(--cantera);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(140, 83, 62, 0.25);
+}
 .nav-socials { display: flex; gap: 8px; }
 .nav-social {
   width: 40px; height: 40px;
@@ -526,14 +554,18 @@ nav {
 
   <nav>
     <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="brand-logo-link">
-      <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" onerror="this.style.display='none'">
+      <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" data-i18n-alt="logo_alt" onerror="this.style.display='none'">
       <span>Vive San Miguel</span>
     </a>
     <div class="nav-actions">
       <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="nav-back">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Inicio
+        <span data-i18n="nav_home">Inicio</span>
       </a>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
       <div class="nav-socials">
         <a href="https://www.instagram.com/sanmiigueldeallende?igsh=MXd1dW5menJ0ajJ3dQ==" target="_blank" class="nav-social ig" title="Instagram">IG</a>
         <a href="https://www.tiktok.com/@vivesanmiguel.com?is_from_webapp=1&sender_device=pc" target="_blank" class="nav-social tk" title="TikTok">TikTok</a>
@@ -544,26 +576,26 @@ nav {
   <!-- HERO -->
   <header class="hero reveal">
     <div class="hero-text">
-      <div class="eyebrow">Historia · Manantial · Tradición</div>
-      <h1>Paseo del Chorro</h1>
-      <p class="hero-sub">El rincón donde nació San Miguel de Allende. Un callejón histórico con un manantial natural, lavaderos tradicionales y una capilla centenaria.</p>
+      <div class="eyebrow" data-i18n="hero_eyebrow">Historia · Manantial · Tradición</div>
+      <h1 data-i18n="hero_title">Paseo del Chorro</h1>
+      <p class="hero-sub" data-i18n="hero_sub">El rincón donde nació San Miguel de Allende. Un callejón histórico con un manantial natural, lavaderos tradicionales y una capilla centenaria.</p>
       <div class="hero-meta">
-        <span class="pill"><strong>Acceso libre</strong></span>
-        <span class="pill">Callejones históricos</span>
-        <span class="pill">Zona Tradicional</span>
+        <span class="pill"><strong data-i18n="pill_admission">Acceso libre</strong></span>
+        <span class="pill" data-i18n="pill_alleys">Callejones históricos</span>
+        <span class="pill" data-i18n="pill_zone">Zona Tradicional</span>
       </div>
     </div>
     <div class="hero-visual">
       <div class="hero-frame">
-        <img src="https://vivemigueldeallende.wordpress.com/wp-content/uploads/2024/10/image-2.png?w=1024" alt="Paseo del Chorro San Miguel de Allende">
+        <img src="https://vivemigueldeallende.wordpress.com/wp-content/uploads/2024/10/image-2.png?w=1024" alt="Paseo del Chorro San Miguel de Allende" data-i18n-alt="hero_img_alt">
         <div class="hero-badge">
           <div>
-            <span>Manantial y Capilla</span>
-            <strong>Siglo XIX</strong>
+            <span data-i18n="badge_top_label">Manantial y Capilla</span>
+            <strong data-i18n="badge_bot_label">Siglo XIX</strong>
           </div>
           <div style="text-align:right">
-            <span>Orígenes</span>
-            <strong style="font-size:0.95rem">Centro</strong>
+            <span data-i18n="badge_right_top">Orígenes</span>
+            <strong style="font-size:0.95rem" data-i18n="badge_right_bot">Centro</strong>
           </div>
         </div>
       </div>
@@ -572,67 +604,67 @@ nav {
 
   <!-- INTRO -->
   <section class="section reveal">
-    <div class="section-label">Raíces de la ciudad</div>
-    <h2>La fuente de vida de los fundadores</h2>
-    <p class="prose">El nombre <strong>"El Chorro"</strong> se consolidó gracias a una gran obra impulsada a principios del siglo XIX por Don Felipe González, quien instaló tuberías para conducir el agua de un manantial natural directamente a las casas de la villa.</p>
-    <p class="prose">Caminar por este empedrado es retroceder en el tiempo: aquí se encuentran los antiguos lavaderos públicos, callejones llenos de bugambilias y una capilla histórica que atestigua los primeros asentamientos de la región.</p>
+    <div class="section-label" data-i18n="intro_label">Raíces de la ciudad</div>
+    <h2 data-i18n="intro_title">La fuente de vida de los fundadores</h2>
+    <p class="prose" data-i18n-html="intro_p1">El nombre <strong>"El Chorro"</strong> se consolidó gracias a una gran obra impulsada a principios del siglo XIX por Don Felipe González, quien instaló tuberías para conducir el agua de un manantial natural directamente a las casas de la villa.</p>
+    <p class="prose" data-i18n="intro_p2">Caminar por este empedrado es retroceder en el tiempo: aquí se encuentran los antiguos lavaderos públicos, callejones llenos de bugambilias y una capilla histórica que atestigua los primeros asentamientos de la región.</p>
   </section>
 
   <!-- POR QUÉ VISITAR -->
   <section class="section reveal">
     <div class="why-visit-box">
-      <h3>¿Por qué visitar el Paseo del Chorro?</h3>
-      <p>Es la cuna viva e histórica de San Miguel de Allende. Visitarlo te conecta de inmediato con el flujo de agua que hizo posible la vida colonial, ofreciéndote un recorrido íntimo, fotogénico y alejado del bullicio comercial, rodeado de muros antiguos, arte y tranquilidad pura.</p>
+      <h3 data-i18n="why_title">¿Por qué visitar el Paseo del Chorro?</h3>
+      <p data-i18n="why_p1">Es la cuna viva e histórica de San Miguel de Allende. Visitarlo te conecta de inmediato con el flujo de agua que hizo posible la vida colonial, ofreciéndote un recorrido íntimo, fotogénico y alejado del bullicio comercial, rodeado de muros antiguos, arte y tranquilidad pura.</p>
     </div>
   </section>
 
   <!-- QUÉ ENCONTRARÁS + CONSEJOS + LÍNEA DEL TIEMPO -->
   <section class="section reveal">
-    <div class="section-label">Planifica tu visita</div>
-    <h2>Todo lo que necesitas saber</h2>
+    <div class="section-label" data-i18n="info_label">Planifica tu visita</div>
+    <h2 data-i18n="info_title">Todo lo que necesitas saber</h2>
     <div class="cards">
       <div class="card">
         <div class="card-icon">💧</div>
-        <h3>Qué encontrarás</h3>
+        <h3 data-i18n="card_find_title">Qué encontrarás</h3>
         <ul>
-          <li>El manantial natural y los históricos lavaderos públicos</li>
-          <li>Una capilla tradicional en la parte alta</li>
-          <li>La Casa de la Cultura con talleres y exposiciones</li>
-          <li>Vistas panorámicas hacia los callejones y tejados</li>
+          <li data-i18n="card_find_1">El manantial natural y los históricos lavaderos públicos</li>
+          <li data-i18n="card_find_2">Una capilla tradicional en la parte alta</li>
+          <li data-i18n="card_find_3">La Casa de la Cultura con talleres y exposiciones</li>
+          <li data-i18n="card_find_4">Vistas panorámicas hacia los callejones y tejados</li>
         </ul>
       </div>
       <div class="card">
         <div class="card-icon">💡</div>
-        <h3>Consejos útiles</h3>
+        <h3 data-i18n="card_tips_title">Consejos útiles</h3>
         <ul>
-          <li>Lleva calzado cómodo ya que el empedrado es inclinado</li>
-          <li>Visita por la mañana o al atardecer para una luz ideal de fotografía</li>
-          <li>Respeta el entorno y la tranquilidad de este espacio patrimonial</li>
+          <li data-i18n="card_tips_1">Lleva calzado cómodo ya que el empedrado es inclinado</li>
+          <li data-i18n="card_tips_2">Visita por la mañana o al atardecer para una luz ideal de fotografía</li>
+          <li data-i18n="card_tips_3">Respeta el entorno y la tranquilidad de este espacio patrimonial</li>
         </ul>
       </div>
       <div class="card">
         <div class="card-icon">✨</div>
-        <h3>Tip de guía</h3>
-        <p>Sube hasta la pequeña plaza de la capilla; desde ahí obtendrás una de las perspectivas más silenciosas y románticas de todo el centro histórico.</p>
+        <h3 data-i18n="card_guide_title">Tip de guía</h3>
+        <p data-i18n="card_guide_p">Sube hasta la pequeña plaza de la capilla; desde ahí obtendrás una de las perspectivas más silenciosas y románticas de todo el centro histórico.</p>
       </div>
     </div>
 
     <!-- LÍNEA DEL TIEMPO -->
     <div class="timeline-block">
-      <div class="section-label" style="margin-bottom:8px">Evolución histórica</div>
-      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:600; color:var(--stone); margin-bottom:16px;">Hitos del Lugar</h3>
+      <div class="section-label" style="margin-bottom:8px" data-i18n="timeline_label">Evolución histórica</div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:600; color:var(--stone); margin-bottom:16px;" data-i18n="timeline_title">Hitos del Lugar</h3>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="timeline-year">Siglo XVI</div>
-          <div class="timeline-text">El descubrimiento del manantial natural define el asentamiento original del primer núcleo poblacional de la villa.</div>
+          <div class="timeline-year" data-i18n="tl_16c_year">Siglo XVI</div>
+          <div class="timeline-text" data-i18n="tl_16c_text">El descubrimiento del manantial natural define el asentamiento original del primer núcleo poblacional de la villa.</div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-year">Principios del Siglo XIX</div>
-          <div class="timeline-text">Don Felipe González encabeza los trabajos de infraestructura para canalizar el agua del manantial hacia el centro de la ciudad.</div>
+          <div class="timeline-year" data-i18n="tl_19c_year">Principios del Siglo XIX</div>
+          <div class="timeline-text" data-i18n="tl_19c_text">Don Felipe González encabeza los trabajos de infraestructura para canalizar el agua del manantial hacia el centro de la ciudad.</div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-year">Época Contemporánea</div>
-          <div class="timeline-text">El corredor se transforma en un vibrante centro artístico con la integración de la Casa de la Cultura y la preservación de su entorno colonial.</div>
+          <div class="timeline-year" data-i18n="tl_now_year">Época Contemporánea</div>
+          <div class="timeline-text" data-i18n="tl_now_text">El corredor se transforma en un vibrante centro artístico con la integración de la Casa de la Cultura y la preservación de su entorno colonial.</div>
         </div>
       </div>
     </div>
@@ -641,39 +673,193 @@ nav {
   <!-- HIGHLIGHT -->
   <div class="highlight reveal">
     <div>
-      <h3>¿Listo para descubrir más?</h3>
-      <p>Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta.</p>
+      <h3 data-i18n="highlight_title">¿Listo para descubrir más?</h3>
+      <p data-i18n="highlight_desc">Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta.</p>
     </div>
     <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-primary">
-      Ver catálogo
+      <span data-i18n="highlight_btn">Ver catálogo</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
   </div>
 
   <!-- VIDEO -->
   <section class="section reveal">
-    <div class="section-label">Experiencia visual</div>
-    <h2>Conoce el Paseo del Chorro</h2>
+    <div class="section-label" data-i18n="video_label">Experiencia visual</div>
+    <h2 data-i18n="video_title">Conoce el Paseo del Chorro</h2>
     <div class="media-block">
       <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/YYjBjfkVw-k" allowfullscreen title="Video Paseo del Chorro San Miguel de Allende"></iframe>
+        <iframe src="https://www.youtube.com/embed/YYjBjfkVw-k" allowfullscreen title="Video Paseo del Chorro San Miguel de Allende" data-i18n-title="video_iframe_title"></iframe>
       </div>
       <div class="cta-side">
-        <p>Video cortesía de <strong>Honeycienta</strong></p>
-        <p style="font-size:0.9rem; color: var(--stone-muted);">Un recorrido visual por los manantiales, callejones y rincones más tradicionales del barrio.</p>
-        <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-outline">Más sitios →</a>
+        <p data-i18n-html="video_p1">Video cortesía de <strong>Honeycienta</strong></p>
+        <p style="font-size:0.9rem; color: var(--stone-muted);" data-i18n="video_p2">Un recorrido visual por los manantiales, callejones y rincones más tradicionales del barrio.</p>
+        <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-outline" data-i18n="video_btn">Más sitios →</a>
       </div>
     </div>
   </section>
 
   <footer class="credits reveal">
-    <p>Fuente e información: <a href="https://vivemigueldeallende.wordpress.com/" target="_blank">Vive San Miguel de Allende</a></p>
-    <p style="margin-top:6px; opacity:0.7">Vive San Miguel · Historia y manantiales</p>
+    <p><span data-i18n="credits_source">Fuente e información:</span> <a href="https://vivemigueldeallende.wordpress.com/" target="_blank" data-i18n="credits_link">Vive San Miguel de Allende</a></p>
+    <p style="margin-top:6px; opacity:0.7" data-i18n="credits_sub">Vive San Miguel · Historia y manantiales</p>
   </footer>
 
 </div>
 
 <script>
+const translations = {
+  es: {
+    page_title: "Paseo del Chorro · Vive San Miguel",
+    logo_alt: "Logo Vive San Miguel",
+    nav_home: "Inicio",
+    hero_eyebrow: "Historia · Manantial · Tradición",
+    hero_title: "Paseo del Chorro",
+    hero_sub: "El rincón donde nació San Miguel de Allende. Un callejón histórico con un manantial natural, lavaderos tradicionales y una capilla centenaria.",
+    pill_admission: "Acceso libre",
+    pill_alleys: "Callejones históricos",
+    pill_zone: "Zona Tradicional",
+    hero_img_alt: "Paseo del Chorro San Miguel de Allende",
+    badge_top_label: "Manantial y Capilla",
+    badge_bot_label: "Siglo XIX",
+    badge_right_top: "Orígenes",
+    badge_right_bot: "Centro",
+    intro_label: "Raíces de la ciudad",
+    intro_title: "La fuente de vida de los fundadores",
+    intro_p1: "El nombre <strong>\"El Chorro\"</strong> se consolidó gracias a una gran obra impulsada a principios del siglo XIX por Don Felipe González, quien instaló tuberías para conducir el agua de un manantial natural directamente a las casas de la villa.",
+    intro_p2: "Caminar por este empedrado es retroceder en el tiempo: aquí se encuentran los antiguos lavaderos públicos, callejones llenos de bugambilias y una capilla histórica que atestigua los primeros asentamientos de la región.",
+    why_title: "¿Por qué visitar el Paseo del Chorro?",
+    why_p1: "Es la cuna viva e histórica de San Miguel de Allende. Visitarlo te conecta de inmediato con el flujo de agua que hizo posible la vida colonial, ofreciéndote un recorrido íntimo, fotogénico y alejado del bullicio comercial, rodeado de muros antiguos, arte y tranquilidad pura.",
+    info_label: "Planifica tu visita",
+    info_title: "Todo lo que necesitas saber",
+    card_find_title: "Qué encontrarás",
+    card_find_1: "El manantial natural y los históricos lavaderos públicos",
+    card_find_2: "Una capilla tradicional en la parte alta",
+    card_find_3: "La Casa de la Cultura con talleres y exposiciones",
+    card_find_4: "Vistas panorámicas hacia los callejones y tejados",
+    card_tips_title: "Consejos útiles",
+    card_tips_1: "Lleva calzado cómodo ya que el empedrado es inclinado",
+    card_tips_2: "Visita por la mañana o al atardecer para una luz ideal de fotografía",
+    card_tips_3: "Respeta el entorno y la tranquilidad de este espacio patrimonial",
+    card_guide_title: "Tip de guía",
+    card_guide_p: "Sube hasta la pequeña plaza de la capilla; desde ahí obtendrás una de las perspectivas más silenciosas y románticas de todo el centro histórico.",
+    timeline_label: "Evolución histórica",
+    timeline_title: "Hitos del Lugar",
+    tl_16c_year: "Siglo XVI",
+    tl_16c_text: "El descubrimiento del manantial natural define el asentamiento original del primer núcleo poblacional de la villa.",
+    tl_19c_year: "Principios del Siglo XIX",
+    tl_19c_text: "Don Felipe González encabeza los trabajos de infraestructura para canalizar el agua del manantial hacia el centro de la ciudad.",
+    tl_now_year: "Época Contemporánea",
+    tl_now_text: "El corredor se transforma en un vibrante centro artístico con la integración de la Casa de la Cultura y la preservación de su entorno colonial.",
+    highlight_title: "¿Listo para descubrir más?",
+    highlight_desc: "Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta.",
+    highlight_btn: "Ver catálogo",
+    video_label: "Experiencia visual",
+    video_title: "Conoce el Paseo del Chorro",
+    video_iframe_title: "Video Paseo del Chorro San Miguel de Allende",
+    video_p1: "Video cortesía de <strong>Honeycienta</strong>",
+    video_p2: "Un recorrido visual por los manantiales, callejones y rincones más tradicionales del barrio.",
+    video_btn: "Más sitios →",
+    credits_source: "Fuente e información:",
+    credits_link: "Vive San Miguel de Allende",
+    credits_sub: "Vive San Miguel · Historia y manantiales"
+  },
+  en: {
+    page_title: "Paseo del Chorro · Vive San Miguel",
+    logo_alt: "Vive San Miguel Logo",
+    nav_home: "Home",
+    hero_eyebrow: "History · Spring · Tradition",
+    hero_title: "Paseo del Chorro",
+    hero_sub: "The corner where San Miguel de Allende was born. A historic lane featuring a natural spring, traditional wash basins, and a centuries-old chapel.",
+    pill_admission: "Free admission",
+    pill_alleys: "Historic alleys",
+    pill_zone: "Traditional Area",
+    hero_img_alt: "Paseo del Chorro San Miguel de Allende",
+    badge_top_label: "Spring & Chapel",
+    badge_bot_label: "19th Century",
+    badge_right_top: "Origins",
+    badge_right_bot: "Downtown",
+    intro_label: "Roots of the City",
+    intro_title: "The Lifeblood of the Founders",
+    intro_p1: "The name <strong>\"El Chorro\"</strong> took hold thanks to a major project led in the early 19th century by Don Felipe González, who installed pipes to carry water from a natural spring straight into the town's homes.",
+    intro_p2: "Walking these cobblestones is stepping back in time: here lie the old public wash basins, bougainvillea-lined alleys, and a historic chapel that bears witness to the region's earliest settlements.",
+    why_title: "Why Visit Paseo del Chorro?",
+    why_p1: "It is the living historical cradle of San Miguel de Allende. Visiting connects you right away with the flow of water that made colonial life possible, offering an intimate, photogenic walk away from commercial bustle, surrounded by old walls, art, and quiet charm.",
+    info_label: "Plan Your Visit",
+    info_title: "Everything You Need to Know",
+    card_find_title: "What You'll Find",
+    card_find_1: "The natural spring and historic public wash basins",
+    card_find_2: "A traditional chapel on the upper terrace",
+    card_find_3: "Casa de la Cultura with workshops and exhibitions",
+    card_find_4: "Panoramic views over the alleys and rooftops",
+    card_tips_title: "Helpful Tips",
+    card_tips_1: "Wear comfortable shoes as the cobblestones are sloped",
+    card_tips_2: "Visit in the morning or at dusk for ideal photography light",
+    card_tips_3: "Respect the surroundings and the quiet atmosphere of this heritage site",
+    card_guide_title: "Guide Tip",
+    card_guide_p: "Head up to the little plaza by the chapel; from there you get one of the quietest, most romantic views in the entire historic center.",
+    timeline_label: "Historical Evolution",
+    timeline_title: "Site Milestones",
+    tl_16c_year: "16th Century",
+    tl_16c_text: "The discovery of the natural spring shapes the original settlement of the town's first population core.",
+    tl_19c_year: "Early 19th Century",
+    tl_19c_text: "Don Felipe González leads infrastructure work to channel spring water toward the center of town.",
+    tl_now_year: "Contemporary Era",
+    tl_now_text: "The walkway becomes a lively arts hub with Casa de la Cultura and the preservation of its colonial setting.",
+    highlight_title: "Ready to Discover More?",
+    highlight_desc: "Explore the full catalog of points of interest in San Miguel de Allende and build your own route.",
+    highlight_btn: "View catalog",
+    video_label: "Visual Experience",
+    video_title: "Discover Paseo del Chorro",
+    video_iframe_title: "Paseo del Chorro San Miguel de Allende Video",
+    video_p1: "Video courtesy of <strong>Honeycienta</strong>",
+    video_p2: "A visual walk through the springs, alleys, and most traditional corners of the neighborhood.",
+    video_btn: "More places →",
+    credits_source: "Source & information:",
+    credits_link: "Vive San Miguel de Allende",
+    credits_sub: "Vive San Miguel · History & Springs"
+  }
+};
+
+function setLanguage(lang) {
+  const dict = translations[lang] || translations.es;
+  document.documentElement.lang = lang;
+  localStorage.setItem("vsm_lang", lang);
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) {
+      el.textContent = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (dict[key]) el.alt = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    const key = el.getAttribute("data-i18n-title");
+    if (dict[key]) el.title = dict[key];
+  });
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+});
+
+const savedLang = localStorage.getItem("vsm_lang");
+setLanguage(savedLang === "en" ? "en" : "es");
+
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {
