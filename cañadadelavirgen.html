@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cañada de la Virgen · Vive San Miguel</title>
+<title data-i18n="page_title">Cañada de la Virgen · Vive San Miguel</title>
 
 <!-- PWA Manifest & Theme -->
 <link rel="manifest" href="manifest.json">
@@ -110,6 +110,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 .nav-back {
   display: inline-flex;
@@ -129,6 +130,33 @@ nav {
 }
 .nav-back:hover { background: var(--stone); color: #fff; transform: translateY(-2px); }
 .nav-back svg { width: 14px; height: 14px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 3px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--stone-muted);
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 7px 13px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.lang-btn.active {
+  background: var(--cantera);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(140, 83, 62, 0.25);
+}
 .nav-socials { display: flex; gap: 8px; }
 .nav-social {
   width: 40px; height: 40px;
@@ -456,14 +484,18 @@ nav {
 
   <nav>
     <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="brand-logo-link">
-      <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" onerror="this.style.display='none'">
+      <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" data-i18n-alt="logo_alt" onerror="this.style.display='none'">
       <span>Vive San Miguel</span>
     </a>
     <div class="nav-actions">
       <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="nav-back">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Inicio
+        <span data-i18n="nav_home">Inicio</span>
       </a>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
       <div class="nav-socials">
         <a href="https://www.instagram.com/sanmiigueldeallende?igsh=MXd1dW5menJ0ajJ3dQ==" target="_blank" class="nav-social ig" title="Instagram">IG</a>
         <a href="https://www.tiktok.com/@vivesanmiguel.com?is_from_webapp=1&sender_device=pc" target="_blank" class="nav-social tk" title="TikTok">TikTok</a>
@@ -474,26 +506,26 @@ nav {
   <!-- HERO -->
   <header class="hero reveal">
     <div class="hero-text">
-      <div class="eyebrow">INAH · Arqueología y Astronomía</div>
-      <h1>Zona Arqueológica Cañada de la Virgen</h1>
-      <p class="hero-sub">Antiguo asentamiento otomí de gran precisión astronómica. Descubre pirámides, patios hundidos y paisajes imponentes a pocos minutos de San Miguel.</p>
+      <div class="eyebrow" data-i18n="hero_eyebrow">INAH · Arqueología y Astronomía</div>
+      <h1 data-i18n="hero_title">Zona Arqueológica Cañada de la Virgen</h1>
+      <p class="hero-sub" data-i18n="hero_sub">Antiguo asentamiento otomí de gran precisión astronómica. Descubre pirámides, patios hundidos y paisajes imponentes a pocos minutos de San Miguel.</p>
       <div class="hero-meta">
-        <span class="pill"><strong>$100 MXN p/p</strong></span>
-        <span class="pill">Mar–Dom · 10:00–18:00</span>
-        <span class="pill">~35 min en auto</span>
+        <span class="pill"><strong data-i18n="pill_fee">$100 MXN p/p</strong></span>
+        <span class="pill" data-i18n="pill_hours">Mar–Dom · 10:00–18:00</span>
+        <span class="pill" data-i18n="pill_drive">~35 min en auto</span>
       </div>
     </div>
     <div class="hero-visual">
       <div class="hero-frame">
-        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlVUWJ8kuceAB5EaRP45DvAGuBE6rXTXP9o_M3J2KJIdKOe97n9L-nhmqxchmOpZkDhX6T_qAgzA7zf9NIRHJ0znX5MUIupM9QSyFq6jhW7MoaX14FIgULPL17nMuUFxmr4n9kB=s680-w680-h510-rw" alt="Zona Arqueológica Cañada de la Virgen">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlVUWJ8kuceAB5EaRP45DvAGuBE6rXTXP9o_M3J2KJIdKOe97n9L-nhmqxchmOpZkDhX6T_qAgzA7zf9NIRHJ0znX5MUIupM9QSyFq6jhW7MoaX14FIgULPL17nMuUFxmr4n9kB=s680-w680-h510-rw" alt="Zona Arqueológica Cañada de la Virgen" data-i18n-alt="hero_img_alt">
         <div class="hero-badge">
           <div>
-            <span>Recorridos guiados</span>
-            <strong>Cada 2 horas</strong>
+            <span data-i18n="badge_top_label">Recorridos guiados</span>
+            <strong data-i18n="badge_bot_label">Cada 2 horas</strong>
           </div>
           <div style="text-align:right">
-            <span>Último acceso</span>
-            <strong style="font-size:0.95rem">16:00 hrs</strong>
+            <span data-i18n="badge_right_top">Último acceso</span>
+            <strong style="font-size:0.95rem" data-i18n="badge_right_bot">16:00 hrs</strong>
           </div>
         </div>
       </div>
@@ -502,42 +534,42 @@ nav {
 
   <!-- INTRO -->
   <section class="section reveal">
-    <div class="section-label">Patrimonio ancestral</div>
-    <h2>Legado de los antiguos otomíes</h2>
-    <p class="prose">Aunque en un principio se pensó que el sitio había sido ocupado por grupos náhuatl, los datos arqueoastronómicos revelaron que fueron <strong>pueblos otomíes</strong> quienes se establecieron y diseñaron este centro ceremonial en armonía con el cielo y la naturaleza.</p>
-    <p class="prose">El complejo destaca por estructuras monumentales como <strong>La Casa de los Trece Cielos</strong> (una pirámide de 16 metros con un patio hundido que se llenaba de agua en temporada de lluvias para reflejar las estrellas), <strong>La Casa de la Noche más Larga</strong> y el complejo circular de <strong>La Casa del Viento</strong>.</p>
+    <div class="section-label" data-i18n="intro_label">Patrimonio ancestral</div>
+    <h2 data-i18n="intro_title">Legado de los antiguos otomíes</h2>
+    <p class="prose" data-i18n-html="intro_p1">Aunque en un principio se pensó que el sitio había sido ocupado por grupos náhuatl, los datos arqueoastronómicos revelaron que fueron <strong>pueblos otomíes</strong> quienes se establecieron y diseñaron este centro ceremonial en armonía con el cielo y la naturaleza.</p>
+    <p class="prose" data-i18n-html="intro_p2">El complejo destaca por estructuras monumentales como <strong>La Casa de los Trece Cielos</strong> (una pirámide de 16 metros con un patio hundido que se llenaba de agua en temporada de lluvias para reflejar las estrellas), <strong>La Casa de la Noche más Larga</strong> y el complejo circular de <strong>La Casa del Viento</strong>.</p>
   </section>
 
   <!-- CARDS: Horarios / Recomendaciones / Tip -->
   <section class="section reveal">
-    <div class="section-label">Planifica tu visita</div>
-    <h2>Consejos y observaciones importantes</h2>
+    <div class="section-label" data-i18n="info_label">Planifica tu visita</div>
+    <h2 data-i18n="info_title">Consejos y observaciones importantes</h2>
     <div class="cards">
       <div class="card">
         <div class="card-icon">🕐</div>
-        <h3>Horarios & Recorridos</h3>
+        <h3 data-i18n="card_hours_title">Horarios & Recorridos</h3>
         <ul>
-          <li><strong>Martes a domingo:</strong> 10:00 – 18:00 hrs</li>
-          <li><strong>Salidas de tours:</strong> Cada 2 horas (10:00 a 16:00 hrs)</li>
-          <li><strong>Costo:</strong> $100 MXN p/p (incluye guía en español)</li>
-          <li><strong>Llegada:</strong> 20 minutos antes de tu reserva</li>
+          <li data-i18n-html="card_hours_1"><strong>Martes a domingo:</strong> 10:00 – 18:00 hrs</li>
+          <li data-i18n-html="card_hours_2"><strong>Salidas de tours:</strong> Cada 2 horas (10:00 a 16:00 hrs)</li>
+          <li data-i18n-html="card_hours_3"><strong>Costo:</strong> $100 MXN p/p (incluye guía en español)</li>
+          <li data-i18n-html="card_hours_4"><strong>Llegada:</strong> 20 minutos antes de tu reserva</li>
         </ul>
       </div>
       <div class="card">
         <div class="card-icon">🎒</div>
-        <h3>Qué llevar</h3>
+        <h3 data-i18n="card_bring_title">Qué llevar</h3>
         <ul>
-          <li>Calzado cómodo para terracería</li>
-          <li>Gorra o sombrero y protector solar</li>
-          <li>Suficiente agua para hidratarte</li>
-          <li>Cámara para capturar el paisaje</li>
+          <li data-i18n="card_bring_1">Calzado cómodo para terracería</li>
+          <li data-i18n="card_bring_2">Gorra o sombrero y protector solar</li>
+          <li data-i18n="card_bring_3">Suficiente agua para hidratarte</li>
+          <li data-i18n="card_bring_4">Cámara para capturar el paisaje</li>
         </ul>
       </div>
       <div class="card">
         <div class="card-icon">📍</div>
-        <h3>Trayecto & Conectividad</h3>
-        <p style="margin-bottom:10px">A <strong>35 minutos en auto</strong> desde el centro de San Miguel de Allende.</p>
-        <p style="font-size:0.88rem; color:var(--cantera);"><strong>Nota importante:</strong> La señal de telefonía celular en el camino y la zona arqueológica no es muy buena.</p>
+        <h3 data-i18n="card_route_title">Trayecto & Conectividad</h3>
+        <p style="margin-bottom:10px" data-i18n-html="card_route_p1">A <strong>35 minutos en auto</strong> desde el centro de San Miguel de Allende.</p>
+        <p style="font-size:0.88rem; color:var(--cantera);" data-i18n-html="card_route_p2"><strong>Nota importante:</strong> La señal de telefonía celular en el camino y la zona arqueológica no es muy buena.</p>
       </div>
     </div>
   </section>
@@ -545,39 +577,177 @@ nav {
   <!-- HIGHLIGHT -->
   <div class="highlight reveal">
     <div>
-      <h3>¿Listo para descubrir más?</h3>
-      <p>Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta cultural.</p>
+      <h3 data-i18n="highlight_title">¿Listo para descubrir más?</h3>
+      <p data-i18n="highlight_desc">Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta cultural.</p>
     </div>
     <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-primary">
-      Ver catálogo
+      <span data-i18n="highlight_btn">Ver catálogo</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
   </div>
 
   <!-- VIDEO -->
   <section class="section reveal">
-    <div class="section-label">Experiencia visual</div>
-    <h2>Conoce la zona arqueológica</h2>
+    <div class="section-label" data-i18n="video_label">Experiencia visual</div>
+    <h2 data-i18n="video_title">Conoce la zona arqueológica</h2>
     <div class="media-block">
       <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/b_cch3qYvhA" allowfullscreen title="Video Zona Arqueológica Cañada de la Virgen"></iframe>
+        <iframe src="https://www.youtube.com/embed/b_cch3qYvhA" allowfullscreen title="Video Zona Arqueológica Cañada de la Virgen" data-i18n-title="video_iframe_title"></iframe>
       </div>
       <div class="cta-side">
-        <p>Video cortesía de <strong>Centro Cultural Santa Fe</strong></p>
-        <p style="font-size:0.9rem; color: var(--stone-muted);">Un recorrido por la historia, los vestigios astronómicos y el entorno natural de Cañada de la Virgen.</p>
-        <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-outline">Más sitios →</a>
+        <p data-i18n-html="video_p1">Video cortesía de <strong>Centro Cultural Santa Fe</strong></p>
+        <p style="font-size:0.9rem; color: var(--stone-muted);" data-i18n="video_p2">Un recorrido por la historia, los vestigios astronómicos y el entorno natural de Cañada de la Virgen.</p>
+        <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-outline" data-i18n="video_btn">Más sitios →</a>
       </div>
     </div>
   </section>
 
   <footer class="credits reveal">
-    <p>Fuente e información: <a href="https://vivemigueldeallende.wordpress.com/" target="_blank">Vive San Miguel de Allende</a></p>
-    <p style="margin-top:6px; opacity:0.7">Vive San Miguel · Historia y Arqueología</p>
+    <p><span data-i18n="credits_source">Fuente e información:</span> <a href="https://vivemigueldeallende.wordpress.com/" target="_blank" data-i18n="credits_link">Vive San Miguel de Allende</a></p>
+    <p style="margin-top:6px; opacity:0.7" data-i18n="credits_sub">Vive San Miguel · Historia y Arqueología</p>
   </footer>
 
 </div>
 
 <script>
+const translations = {
+  es: {
+    page_title: "Cañada de la Virgen · Vive San Miguel",
+    logo_alt: "Logo Vive San Miguel",
+    nav_home: "Inicio",
+    hero_eyebrow: "INAH · Arqueología y Astronomía",
+    hero_title: "Zona Arqueológica Cañada de la Virgen",
+    hero_sub: "Antiguo asentamiento otomí de gran precisión astronómica. Descubre pirámides, patios hundidos y paisajes imponentes a pocos minutos de San Miguel.",
+    pill_fee: "$100 MXN p/p",
+    pill_hours: "Mar–Dom · 10:00–18:00",
+    pill_drive: "~35 min en auto",
+    hero_img_alt: "Zona Arqueológica Cañada de la Virgen",
+    badge_top_label: "Recorridos guiados",
+    badge_bot_label: "Cada 2 horas",
+    badge_right_top: "Último acceso",
+    badge_right_bot: "16:00 hrs",
+    intro_label: "Patrimonio ancestral",
+    intro_title: "Legado de los antiguos otomíes",
+    intro_p1: "Aunque en un principio se pensó que el sitio había sido ocupado por grupos náhuatl, los datos arqueoastronómicos revelaron que fueron <strong>pueblos otomíes</strong> quienes se establecieron y diseñaron este centro ceremonial en armonía con el cielo y la naturaleza.",
+    intro_p2: "El complejo destaca por estructuras monumentales como <strong>La Casa de los Trece Cielos</strong> (una pirámide de 16 metros con un patio hundido que se llenaba de agua en temporada de lluvias para reflejar las estrellas), <strong>La Casa de la Noche más Larga</strong> y el complejo circular de <strong>La Casa del Viento</strong>.",
+    info_label: "Planifica tu visita",
+    info_title: "Consejos y observaciones importantes",
+    card_hours_title: "Horarios & Recorridos",
+    card_hours_1: "<strong>Martes a domingo:</strong> 10:00 – 18:00 hrs",
+    card_hours_2: "<strong>Salidas de tours:</strong> Cada 2 horas (10:00 a 16:00 hrs)",
+    card_hours_3: "<strong>Costo:</strong> $100 MXN p/p (incluye guía en español)",
+    card_hours_4: "<strong>Llegada:</strong> 20 minutos antes de tu reserva",
+    card_bring_title: "Qué llevar",
+    card_bring_1: "Calzado cómodo para terracería",
+    card_bring_2: "Gorra o sombrero y protector solar",
+    card_bring_3: "Suficiente agua para hidratarte",
+    card_bring_4: "Cámara para capturar el paisaje",
+    card_route_title: "Trayecto & Conectividad",
+    card_route_p1: "A <strong>35 minutos en auto</strong> desde el centro de San Miguel de Allende.",
+    card_route_p2: "<strong>Nota importante:</strong> La señal de telefonía celular en el camino y la zona arqueológica no es muy buena.",
+    highlight_title: "¿Listo para descubrir más?",
+    highlight_desc: "Explora el catálogo completo de sitios de interés en San Miguel de Allende y arma tu propia ruta cultural.",
+    highlight_btn: "Ver catálogo",
+    video_label: "Experiencia visual",
+    video_title: "Conoce la zona arqueológica",
+    video_iframe_title: "Video Zona Arqueológica Cañada de la Virgen",
+    video_p1: "Video cortesía de <strong>Centro Cultural Santa Fe</strong>",
+    video_p2: "Un recorrido por la historia, los vestigios astronómicos y el entorno natural de Cañada de la Virgen.",
+    video_btn: "Más sitios →",
+    credits_source: "Fuente e información:",
+    credits_link: "Vive San Miguel de Allende",
+    credits_sub: "Vive San Miguel · Historia y Arqueología"
+  },
+  en: {
+    page_title: "Cañada de la Virgen · Vive San Miguel",
+    logo_alt: "Vive San Miguel Logo",
+    nav_home: "Home",
+    hero_eyebrow: "INAH · Archaeology & Astronomy",
+    hero_title: "Cañada de la Virgen Archaeological Zone",
+    hero_sub: "An ancient Otomí settlement built with remarkable astronomical precision. Discover pyramids, sunken courtyards, and sweeping landscapes just outside San Miguel.",
+    pill_fee: "$100 MXN / person",
+    pill_hours: "Tue–Sun · 10:00–18:00",
+    pill_drive: "~35 min drive",
+    hero_img_alt: "Cañada de la Virgen Archaeological Zone",
+    badge_top_label: "Guided tours",
+    badge_bot_label: "Every 2 hours",
+    badge_right_top: "Last entry",
+    badge_right_bot: "4:00 pm",
+    intro_label: "Ancestral Heritage",
+    intro_title: "Legacy of the Ancient Otomí",
+    intro_p1: "Although once thought to be occupied by Nahua groups, archaeoastronomical findings revealed that <strong>Otomí peoples</strong> established and designed this ceremonial center in harmony with the sky and nature.",
+    intro_p2: "The complex stands out for monumental structures such as <strong>La Casa de los Trece Cielos</strong> (a 16-meter pyramid with a sunken patio that filled with water in the rainy season to reflect the stars), <strong>La Casa de la Noche más Larga</strong>, and the circular complex of <strong>La Casa del Viento</strong>.",
+    info_label: "Plan Your Visit",
+    info_title: "Tips & Important Notes",
+    card_hours_title: "Hours & Tours",
+    card_hours_1: "<strong>Tuesday to Sunday:</strong> 10:00 am – 6:00 pm",
+    card_hours_2: "<strong>Tour departures:</strong> Every 2 hours (10:00 am to 4:00 pm)",
+    card_hours_3: "<strong>Fee:</strong> $100 MXN / person (includes Spanish-speaking guide)",
+    card_hours_4: "<strong>Arrival:</strong> 20 minutes before your scheduled slot",
+    card_bring_title: "What to Bring",
+    card_bring_1: "Comfortable footwear for dirt paths",
+    card_bring_2: "Cap or hat and sunscreen",
+    card_bring_3: "Plenty of water to stay hydrated",
+    card_bring_4: "Camera to capture the scenery",
+    card_route_title: "Getting There & Signal",
+    card_route_p1: "About a <strong>35-minute drive</strong> from downtown San Miguel de Allende.",
+    card_route_p2: "<strong>Important note:</strong> Cell phone reception along the road and at the archaeological site is weak.",
+    highlight_title: "Ready to Discover More?",
+    highlight_desc: "Explore the full catalog of points of interest in San Miguel de Allende and build your own cultural route.",
+    highlight_btn: "View catalog",
+    video_label: "Visual Experience",
+    video_title: "Discover the Archaeological Zone",
+    video_iframe_title: "Cañada de la Virgen Archaeological Zone Video",
+    video_p1: "Video courtesy of <strong>Centro Cultural Santa Fe</strong>",
+    video_p2: "A look at the history, astronomical features, and natural setting of Cañada de la Virgen.",
+    video_btn: "More places →",
+    credits_source: "Source & information:",
+    credits_link: "Vive San Miguel de Allende",
+    credits_sub: "Vive San Miguel · History & Archaeology"
+  }
+};
+
+function setLanguage(lang) {
+  const dict = translations[lang] || translations.es;
+  document.documentElement.lang = lang;
+  localStorage.setItem("vsm_lang", lang);
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) {
+      el.textContent = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (dict[key]) el.alt = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    const key = el.getAttribute("data-i18n-title");
+    if (dict[key]) el.title = dict[key];
+  });
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+});
+
+const savedLang = localStorage.getItem("vsm_lang");
+setLanguage(savedLang === "en" ? "en" : "es");
+
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {
