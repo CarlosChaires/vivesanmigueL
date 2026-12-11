@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vive San Miguel | Guías Turísticos Certificados</title>
+    <title data-i18n="page_title">Vive San Miguel | Guías Turísticos Certificados</title>
     
     <!-- PWA Manifest & Theme -->
     <link rel="manifest" href="manifest.json">
@@ -90,6 +90,8 @@
             background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(10px);
             border-radius: 20px;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
         .brand {
@@ -110,6 +112,43 @@
             font-weight: 700;
             color: var(--text-main);
             letter-spacing: -0.3px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 3px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .lang-btn {
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 7px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-terracotta);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(166, 75, 42, 0.25);
         }
 
         .btn-nav-home {
@@ -481,56 +520,62 @@
     <div class="container">
         <header>
             <a href="https://carloschaires.github.io/vivesanmigueL/" class="brand">
-                <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" class="brand-logo" onerror="this.style.display='none'">
+                <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" data-i18n-alt="logo_alt" class="brand-logo" onerror="this.style.display='none'">
                 <span class="brand-name">Vive San Miguel</span>
             </a>
-            <a href="https://carloschaires.github.io/vivesanmigueL/" class="btn-nav-home">Inicio</a>
+            <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn active" data-lang="es">ES</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <a href="https://carloschaires.github.io/vivesanmigueL/" class="btn-nav-home" data-i18n="nav_home">Inicio</a>
+            </div>
         </header>
 
         <div class="admin-bar" id="adminControls">
-            <button class="btn-admin" onclick="downloadGuidesTemplate()">📥 Descargar Plantilla Excel</button>
-            <button class="btn-admin" onclick="document.getElementById('excelFileInput').click()">📂 Subir Masivo Excel</button>
+            <button class="btn-admin" onclick="downloadGuidesTemplate()" data-i18n="admin_download">📥 Descargar Plantilla Excel</button>
+            <button class="btn-admin" onclick="document.getElementById('excelFileInput').click()" data-i18n="admin_upload">📂 Subir Masivo Excel</button>
             <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" style="display:none" onchange="handleGuidesExcelUpload(event)">
-            <button class="btn-admin" onclick="syncWithGoogleSheets()" id="syncBtn">🔄 Sincronizar con Google Sheets</button>
-            <button class="btn-admin" onclick="logoutAdmin()" style="border-color: #c0392b; color: #c0392b;">Cerrar Sesión</button>
+            <button class="btn-admin" onclick="syncWithGoogleSheets()" id="syncBtn" data-i18n="admin_sync">🔄 Sincronizar con Google Sheets</button>
+            <button class="btn-admin" onclick="logoutAdmin()" style="border-color: #c0392b; color: #c0392b;" data-i18n="admin_logout">Cerrar Sesión</button>
         </div>
 
         <div class="section-header">
-            <h1>Guías Turísticos</h1>
-            <p>Conecta con expertos locales para recorrer la historia, los callejones y la magia de San Miguel.</p>
+            <h1 data-i18n="hero_title">Guías Turísticos</h1>
+            <p data-i18n="hero_sub">Conecta con expertos locales para recorrer la historia, los callejones y la magia de San Miguel.</p>
         </div>
 
         <div class="guides-grid" id="guidesGridContainer"></div>
 
         <section class="social-box">
-            <h3>Comunidad Vive San Miguel</h3>
-            <p>Síguenos en nuestras redes sociales oficiales.</p>
+            <h3 data-i18n="social_title">Comunidad Vive San Miguel</h3>
+            <p data-i18n="social_sub">Síguenos en nuestras redes sociales oficiales.</p>
             <div class="social-group" id="socialButtonsContainer"></div>
         </section>
 
         <footer>
-            <span>Vive San Miguel — Tu Guía de Confianza</span>
-            <button class="admin-trigger" onclick="openLoginModal()">🔒 Admin</button>
+            <span data-i18n="footer_text">Vive San Miguel — Tu Guía de Confianza</span>
+            <button class="admin-trigger" onclick="openLoginModal()" data-i18n="admin_btn">🔒 Admin</button>
         </footer>
     </div>
 
     <div class="modal-overlay" id="loginModal">
         <div class="modal-content">
             <div class="modal-top">
-                <h3>Acceso Restringido</h3>
+                <h3 data-i18n="login_title">Acceso Restringido</h3>
                 <button class="close-btn" onclick="closeLoginModal()">&times;</button>
             </div>
             <form onsubmit="handleLogin(event)">
                 <div class="input-group">
-                    <label>Usuario</label>
-                    <input type="text" id="usernameInput" required placeholder="Usuario">
+                    <label data-i18n="login_user_label">Usuario</label>
+                    <input type="text" id="usernameInput" required placeholder="Usuario" data-i18n-placeholder="login_user_ph">
                 </div>
                 <div class="input-group">
-                    <label>Contraseña</label>
-                    <input type="password" id="passwordInput" required placeholder="Contraseña">
+                    <label data-i18n="login_pass_label">Contraseña</label>
+                    <input type="password" id="passwordInput" required placeholder="Contraseña" data-i18n-placeholder="login_pass_ph">
                 </div>
-                <div class="error-message" id="loginError">Credenciales incorrectas. Intente nuevamente.</div>
-                <button type="submit" class="btn-modal-save">Ingresar</button>
+                <div class="error-message" id="loginError" data-i18n="login_error">Credenciales incorrectas. Intente nuevamente.</div>
+                <button type="submit" class="btn-modal-save" data-i18n="login_submit">Ingresar</button>
             </form>
         </div>
     </div>
@@ -538,49 +583,49 @@
     <div class="modal-overlay" id="editModal">
         <div class="modal-content">
             <div class="modal-top">
-                <h3 id="editModalTitle">Editar Guía</h3>
+                <h3 id="editModalTitle" data-i18n="edit_title">Editar Guía</h3>
                 <button class="close-btn" onclick="closeEditModal()">&times;</button>
             </div>
             <form onsubmit="saveEditedGuide(event)">
                 <input type="hidden" id="editGuideKey">
                 <div class="input-group">
-                    <label>Nombre del Guía</label>
+                    <label data-i18n="edit_name">Nombre del Guía</label>
                     <input type="text" id="editName" required>
                 </div>
                 <div class="input-group">
-                    <label>No. de Credencial / Certificación</label>
+                    <label data-i18n="edit_cred">No. de Credencial / Certificación</label>
                     <input type="text" id="editCredential" required>
                 </div>
                 <div class="input-group">
-                    <label>Teléfono</label>
+                    <label data-i18n="edit_phone">Teléfono</label>
                     <input type="text" id="editPhone" required>
                 </div>
                 <div class="input-group">
-                    <label>Enlace Instagram (URL)</label>
+                    <label data-i18n="edit_ig">Enlace Instagram (URL)</label>
                     <input type="text" id="editInstagram" placeholder="https://instagram.com/usuario">
                 </div>
                 <div class="input-group">
-                    <label>Enlace Facebook (URL)</label>
+                    <label data-i18n="edit_fb">Enlace Facebook (URL)</label>
                     <input type="text" id="editFacebook" placeholder="https://facebook.com/usuario">
                 </div>
                 <div class="input-group">
-                    <label>Dirección / Ubicación</label>
-                    <input type="text" id="editAddress" placeholder="Ej. Plaza San Miguel L. 19, Centro">
+                    <label data-i18n="edit_addr">Dirección / Ubicación</label>
+                    <input type="text" id="editAddress" placeholder="Ej. Plaza San Miguel L. 19, Centro" data-i18n-placeholder="edit_addr_ph">
                 </div>
                 <div class="input-group">
-                    <label>Correo Electrónico</label>
-                    <input type="text" id="editEmail" placeholder="correo@ejemplo.com">
+                    <label data-i18n="edit_email">Correo Electrónico</label>
+                    <input type="text" id="editEmail" placeholder="correo@ejemplo.com" data-i18n-placeholder="edit_email_ph">
                 </div>
                 <div class="input-group">
-                    <label>Descripción / Especialidad</label>
+                    <label data-i18n="edit_desc">Descripción / Especialidad</label>
                     <textarea id="editDesc" rows="3" required></textarea>
                 </div>
                 <div class="input-group">
-                    <label>Foto (Subir Archivo o URL)</label>
+                    <label data-i18n="edit_photo">Foto (Subir Archivo o URL)</label>
                     <input type="file" id="editImageFile" accept="image/*" style="margin-bottom: 8px;" onchange="handleImageFileUpload(event)">
-                    <input type="text" id="editImg" placeholder="O pega la URL de la imagen aquí" required>
+                    <input type="text" id="editImg" placeholder="O pega la URL de la imagen aquí" data-i18n-placeholder="edit_photo_ph" required>
                 </div>
-                <button type="submit" class="btn-modal-save">Guardar Cambios</button>
+                <button type="submit" class="btn-modal-save" data-i18n="edit_save">Guardar Cambios</button>
             </form>
         </div>
     </div>
@@ -590,6 +635,190 @@
         const AUTH_PASS = "c4rl0s1107";
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbybZOafbavR8Pf2Q6ALyypdQoaTmNiNEo05Hr8TIZ7W0a8uNjZjRWsaIBAdN7PKyfE5RQ/exec";
         const defaultGuideImage = "https://images.pexels.com/photos/17518300/pexels-photo-17518300.jpeg";
+
+        let currentLang = localStorage.getItem("vsm_lang") === "en" ? "en" : "es";
+
+        const translations = {
+            es: {
+                page_title: "Vive San Miguel | Guías Turísticos Certificados",
+                logo_alt: "Logo Vive San Miguel",
+                nav_home: "Inicio",
+                admin_download: "📥 Descargar Plantilla Excel",
+                admin_upload: "📂 Subir Masivo Excel",
+                admin_sync: "🔄 Sincronizar con Google Sheets",
+                admin_syncing: "🔄 Sincronizando...",
+                admin_logout: "Cerrar Sesión",
+                hero_title: "Guías Turísticos",
+                hero_sub: "Conecta con expertos locales para recorrer la historia, los callejones y la magia de San Miguel.",
+                social_title: "Comunidad Vive San Miguel",
+                social_sub: "Síguenos en nuestras redes sociales oficiales.",
+                footer_text: "Vive San Miguel — Tu Guía de Confianza",
+                admin_btn: "🔒 Admin",
+                login_title: "Acceso Restringido",
+                login_user_label: "Usuario",
+                login_user_ph: "Usuario",
+                login_pass_label: "Contraseña",
+                login_pass_ph: "Contraseña",
+                login_error: "Credenciales incorrectas. Intente nuevamente.",
+                login_submit: "Ingresar",
+                edit_title: "Editar Guía",
+                edit_name: "Nombre del Guía",
+                edit_cred: "No. de Credencial / Certificación",
+                edit_phone: "Teléfono",
+                edit_ig: "Enlace Instagram (URL)",
+                edit_fb: "Enlace Facebook (URL)",
+                edit_addr: "Dirección / Ubicación",
+                edit_addr_ph: "Ej. Plaza San Miguel L. 19, Centro",
+                edit_email: "Correo Electrónico",
+                edit_email_ph: "correo@ejemplo.com",
+                edit_desc: "Descripción / Especialidad",
+                edit_photo: "Foto (Subir Archivo o URL)",
+                edit_photo_ph: "O pega la URL de la imagen aquí",
+                edit_save: "Guardar Cambios",
+                btn_whatsapp: "Contactar por WhatsApp",
+                btn_edit_guide: "✏️ Editar Guía",
+                wa_greeting: "Hola {name}, me gustaría contratar un tour guiado.",
+                alert_sync_ok: "¡Sincronización con Google Sheets completada con éxito!",
+                alert_sync_err: "No se pudo conectar. Asegúrate de haber publicado una 'Nueva versión' en Google Apps Script.",
+                confirm_logout: "¿Desea cerrar la sesión de administración?",
+                alert_login_ok: "¡Sesión iniciada con éxito!",
+                alert_logout_ok: "Sesión cerrada.",
+                alert_save_ok: "¡Guía actualizado con éxito y sincronizado con la nube!",
+                alert_excel_ok: "¡Importación masiva completada y sincronizada!",
+                alert_excel_err: "Error al procesar el archivo Excel.",
+                cred_f: "Guía Certificada SECTUR",
+                cred_m: "Guía Certificado SECTUR",
+                guides_en: {
+                    guide_1: { desc: "Specialist in colonial history, architecture, and cultural walking tours through San Miguel de Allende." },
+                    guide_2: { desc: "Passionate about showcasing the magic of historic alleyways and local traditions." },
+                    guide_3: { desc: "Professional guided tours with deep knowledge of the city's cultural and architectural heritage." },
+                    guide_4: { desc: "Specialized tours and memorable experiences across the city's most iconic landmarks." },
+                    guide_5: { desc: "Personalized attention to discover the historical, artistic, and cultural richness of the city." },
+                    guide_6: { desc: "Expertise in dynamic sightseeing tours tailored to every type of visitor." },
+                    guide_7: { desc: "Memorable tours with a friendly, safe approach packed with local anecdotes." },
+                    guide_8: { desc: "High-quality, professional guided tours across every downtown landmark." },
+                    guide_9: { desc: "Deep knowledge of viceregal history and iconic corners of San Miguel." },
+                    guide_10: { desc: "Engaging, informative tours led by experts passionate about the city." },
+                    guide_11: { desc: "Extensive background and experience guiding domestic and international travelers." },
+                    guide_12: { desc: "Specialist in historical and cultural tours with warm, professional service." },
+                    guide_13: { desc: "Unique, fun walking experiences filled with local history (Mitote Tours)." },
+                    guide_14: { desc: "Guided tours designed to connect deeply with the essence of San Miguel." },
+                    guide_15: { desc: "Romo Tour: Specialized tourism career focused on the history and attractions of the region." },
+                    guide_16: { desc: "Guided walking tours delivered with historical rigor and Guanajuato hospitality." },
+                    guide_17: { desc: "Professional guide with extensive experience sharing cultural heritage." },
+                    guide_18: { desc: "Heartfelt tours focused on architectural beauty and viceregal art." },
+                    guide_19: { desc: "Expert knowledge and detailed explanations of local history and monuments." },
+                    guide_20: { desc: "Warm, professional service to uncover every magical corner of San Miguel." }
+                }
+            },
+            en: {
+                page_title: "Vive San Miguel | Certified Tour Guides",
+                logo_alt: "Vive San Miguel Logo",
+                nav_home: "Home",
+                admin_download: "📥 Download Excel Template",
+                admin_upload: "📂 Bulk Upload Excel",
+                admin_sync: "🔄 Sync with Google Sheets",
+                admin_syncing: "🔄 Syncing...",
+                admin_logout: "Log Out",
+                hero_title: "Certified Tour Guides",
+                hero_sub: "Connect with local experts to explore the history, cobblestone alleys, and magic of San Miguel.",
+                social_title: "Vive San Miguel Community",
+                social_sub: "Follow us on our official social media channels.",
+                footer_text: "Vive San Miguel — Your Trusted Guide",
+                admin_btn: "🔒 Admin",
+                login_title: "Restricted Access",
+                login_user_label: "Username",
+                login_user_ph: "Username",
+                login_pass_label: "Password",
+                login_pass_ph: "Password",
+                login_error: "Incorrect credentials. Please try again.",
+                login_submit: "Sign In",
+                edit_title: "Edit Guide",
+                edit_name: "Guide Name",
+                edit_cred: "Credential / Certification No.",
+                edit_phone: "Phone",
+                edit_ig: "Instagram Link (URL)",
+                edit_fb: "Facebook Link (URL)",
+                edit_addr: "Address / Location",
+                edit_addr_ph: "e.g. Plaza San Miguel L. 19, Centro",
+                edit_email: "Email Address",
+                edit_email_ph: "email@example.com",
+                edit_desc: "Description / Specialty",
+                edit_photo: "Photo (Upload File or URL)",
+                edit_photo_ph: "Or paste the image URL here",
+                edit_save: "Save Changes",
+                btn_whatsapp: "Contact via WhatsApp",
+                btn_edit_guide: "✏️ Edit Guide",
+                wa_greeting: "Hello {name}, I would like to book a guided tour.",
+                alert_sync_ok: "Google Sheets synchronization completed successfully!",
+                alert_sync_err: "Could not connect. Make sure you published a 'New version' in Google Apps Script.",
+                confirm_logout: "Do you want to log out of the admin session?",
+                alert_login_ok: "Signed in successfully!",
+                alert_logout_ok: "Signed out.",
+                alert_save_ok: "Guide updated successfully and synced to the cloud!",
+                alert_excel_ok: "Bulk import completed and synced!",
+                alert_excel_err: "Error processing the Excel file.",
+                cred_f: "SECTUR Certified Guide",
+                cred_m: "SECTUR Certified Guide",
+                guides_en: {
+                    guide_1: { desc: "Specialist in colonial history, architecture, and cultural walking tours through San Miguel de Allende." },
+                    guide_2: { desc: "Passionate about showcasing the magic of historic alleyways and local traditions." },
+                    guide_3: { desc: "Professional guided tours with deep knowledge of the city's cultural and architectural heritage." },
+                    guide_4: { desc: "Specialized tours and memorable experiences across the city's most iconic landmarks." },
+                    guide_5: { desc: "Personalized attention to discover the historical, artistic, and cultural richness of the city." },
+                    guide_6: { desc: "Expertise in dynamic sightseeing tours tailored to every type of visitor." },
+                    guide_7: { desc: "Memorable tours with a friendly, safe approach packed with local anecdotes." },
+                    guide_8: { desc: "High-quality, professional guided tours across every downtown landmark." },
+                    guide_9: { desc: "Deep knowledge of viceregal history and iconic corners of San Miguel." },
+                    guide_10: { desc: "Engaging, informative tours led by experts passionate about the city." },
+                    guide_11: { desc: "Extensive background and experience guiding domestic and international travelers." },
+                    guide_12: { desc: "Specialist in historical and cultural tours with warm, professional service." },
+                    guide_13: { desc: "Unique, fun walking experiences filled with local history (Mitote Tours)." },
+                    guide_14: { desc: "Guided tours designed to connect deeply with the essence of San Miguel." },
+                    guide_15: { desc: "Romo Tour: Specialized tourism career focused on the history and attractions of the region." },
+                    guide_16: { desc: "Guided walking tours delivered with historical rigor and Guanajuato hospitality." },
+                    guide_17: { desc: "Professional guide with extensive experience sharing cultural heritage." },
+                    guide_18: { desc: "Heartfelt tours focused on architectural beauty and viceregal art." },
+                    guide_19: { desc: "Expert knowledge and detailed explanations of local history and monuments." },
+                    guide_20: { desc: "Warm, professional service to uncover every magical corner of San Miguel." }
+                }
+            }
+        };
+
+        function t(key) {
+            return (translations[currentLang] && translations[currentLang][key]) || translations.es[key] || key;
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang === "en" ? "en" : "es";
+            document.documentElement.lang = currentLang;
+            try { localStorage.setItem("vsm_lang", currentLang); } catch (e) {}
+
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.lang === currentLang);
+            });
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                el.textContent = t(key);
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                el.placeholder = t(key);
+            });
+
+            document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+                const key = el.getAttribute("data-i18n-alt");
+                el.alt = t(key);
+            });
+
+            renderGuidesPage();
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+        });
 
         const defaultGuidesData = {
             guides: [
@@ -620,23 +849,48 @@
             ]
         };
 
+        function getLocalizedCredential(cred) {
+            if (currentLang === "en" && (cred === "Guía Certificada SECTUR" || cred === "Guía Certificado SECTUR")) {
+                return translations.en.cred_m;
+            }
+            return cred;
+        }
+
+        function getLocalizedDesc(g) {
+            const defGuide = defaultGuidesData.guides.find(d => d.key === g.key);
+            if (currentLang === "en" && defGuide && g.desc === defGuide.desc && translations.en.guides_en[g.key]) {
+                return translations.en.guides_en[g.key].desc;
+            }
+            return g.desc;
+        }
+
         function getStoredGuides() {
-            const data = localStorage.getItem('sma_guides_data');
-            if (!data) {
-                localStorage.setItem('sma_guides_data', JSON.stringify(defaultGuidesData));
+            try {
+                const data = localStorage.getItem('sma_guides_data');
+                if (!data) {
+                    localStorage.setItem('sma_guides_data', JSON.stringify(defaultGuidesData));
+                    return defaultGuidesData;
+                }
+                const parsed = JSON.parse(data);
+                if (!parsed || !Array.isArray(parsed.guides)) {
+                    return defaultGuidesData;
+                }
+                parsed.guides.forEach(g => {
+                    if (!g.img || g.img.includes('unsplash.com')) {
+                        g.img = defaultGuideImage;
+                    }
+                });
+                if (!Array.isArray(parsed.socialItems) || parsed.socialItems.length === 0) {
+                    parsed.socialItems = defaultGuidesData.socialItems;
+                }
+                return parsed;
+            } catch (err) {
                 return defaultGuidesData;
             }
-            const parsed = JSON.parse(data);
-            parsed.guides.forEach(g => {
-                if (!g.img || g.img.includes('unsplash.com')) {
-                    g.img = defaultGuideImage;
-                }
-            });
-            return parsed;
         }
 
         function saveStoredGuides(data) {
-            localStorage.setItem('sma_guides_data', JSON.stringify(data));
+            try { localStorage.setItem('sma_guides_data', JSON.stringify(data)); } catch (e) {}
             renderGuidesPage();
             pushToGoogleSheets(data);
         }
@@ -668,7 +922,7 @@
 
         async function syncWithGoogleSheets() {
             const btn = document.getElementById('syncBtn');
-            btn.innerText = "🔄 Sincronizando...";
+            btn.innerText = t('admin_syncing');
             try {
                 const response = await fetch(GOOGLE_SCRIPT_URL);
                 const remoteData = await response.json();
@@ -690,19 +944,20 @@
                             if (row.foto_url) currentData.guides[idx].img = row.foto_url;
                         }
                     });
-                    localStorage.setItem('sma_guides_data', JSON.stringify(currentData));
+                    try { localStorage.setItem('sma_guides_data', JSON.stringify(currentData)); } catch (e) {}
                     renderGuidesPage();
-                    alert("¡Sincronización con Google Sheets completada con éxito!");
+                    alert(t('alert_sync_ok'));
                 }
             } catch (err) {
-                alert("No se pudo conectar. Asegúrate de haber publicado una 'Nueva versión' en Google Apps Script.");
+                alert(t('alert_sync_err'));
             } finally {
-                btn.innerText = "🔄 Sincronizar con Google Sheets";
+                btn.innerText = t('admin_sync');
             }
         }
 
         function checkSession() {
-            const isLogged = localStorage.getItem('sma_admin_logged') === 'true';
+            let isLogged = false;
+            try { isLogged = localStorage.getItem('sma_admin_logged') === 'true'; } catch (e) {}
             const controls = document.getElementById('adminControls');
             if (isLogged) {
                 controls.classList.add('active');
@@ -713,13 +968,17 @@
 
         function renderGuidesPage() {
             const data = getStoredGuides();
-            const isLogged = localStorage.getItem('sma_admin_logged') === 'true';
+            let isLogged = false;
+            try { isLogged = localStorage.getItem('sma_admin_logged') === 'true'; } catch (e) {}
 
             const container = document.getElementById('guidesGridContainer');
             container.innerHTML = '';
             data.guides.forEach(g => {
-                const cleanPhone = g.phone.replace(/[^0-9+]/g, '');
+                const cleanPhone = String(g.phone || '').replace(/[^0-9+]/g, '');
                 const cleanWa = g.whatsapp || cleanPhone.replace('+', '');
+                const localizedCred = getLocalizedCredential(g.credential);
+                const localizedDesc = getLocalizedDesc(g);
+                const waText = encodeURIComponent(t('wa_greeting').replace('{name}', g.name));
                 
                 const instaLink = g.instagram ? `<a href="${g.instagram}" target="_blank" rel="noopener noreferrer" class="guide-social-btn instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</a>` : '';
 
@@ -732,12 +991,12 @@
                     <div class="guide-card">
                         <div class="guide-header-img">
                             <img src="${g.img || defaultGuideImage}" alt="${g.name}">
-                            <div class="credential-badge">${g.credential}</div>
+                            <div class="credential-badge">${localizedCred}</div>
                         </div>
                         <div class="guide-body">
                             <div>
                                 <h3 class="guide-name">${g.name}</h3>
-                                <p class="guide-desc">${g.desc}</p>
+                                <p class="guide-desc">${localizedDesc}</p>
                                 <div class="guide-meta">
                                     <div class="guide-meta-item">
                                         <i class="fas fa-phone-alt"></i> ${g.phone}
@@ -751,11 +1010,11 @@
                                 </div>
                             </div>
                             <div>
-                                <a href="https://wa.me/${cleanWa}?text=Hola%20${encodeURIComponent(g.name)},%20me%20gustar%C3%ADa%20contratar%20un%20tour%20guiado." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                                <a href="https://wa.me/${cleanWa}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
                                     <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.148-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                                    Contactar por WhatsApp
+                                    ${t('btn_whatsapp')}
                                 </a>
-                                ${isLogged ? `<button class="btn-admin" style="width:100%; margin-top:8px;" onclick="openEditGuideModal('${g.key}')">✏️ Editar Guía</button>` : ''}
+                                ${isLogged ? `<button class="btn-admin" style="width:100%; margin-top:8px;" onclick="openEditGuideModal('${g.key}')">${t('btn_edit_guide')}</button>` : ''}
                             </div>
                         </div>
                     </div>
@@ -774,8 +1033,10 @@
         }
 
         function openLoginModal() {
-            if (localStorage.getItem('sma_admin_logged') === 'true') {
-                if (confirm("¿Desea cerrar la sesión de administración?")) {
+            let isLogged = false;
+            try { isLogged = localStorage.getItem('sma_admin_logged') === 'true'; } catch (e) {}
+            if (isLogged) {
+                if (confirm(t('confirm_logout'))) {
                     logoutAdmin();
                 }
                 return;
@@ -791,21 +1052,21 @@
         function handleLogin(e) {
             e.preventDefault();
             if (document.getElementById('usernameInput').value === AUTH_USER && document.getElementById('passwordInput').value === AUTH_PASS) {
-                localStorage.setItem('sma_admin_logged', 'true');
+                try { localStorage.setItem('sma_admin_logged', 'true'); } catch (e) {}
                 closeLoginModal();
                 checkSession();
                 renderGuidesPage();
-                alert('¡Sesión iniciada con éxito!');
+                alert(t('alert_login_ok'));
             } else {
                 document.getElementById('loginError').style.display = 'block';
             }
         }
 
         function logoutAdmin() {
-            localStorage.removeItem('sma_admin_logged');
+            try { localStorage.removeItem('sma_admin_logged'); } catch (e) {}
             checkSession();
             renderGuidesPage();
-            alert('Sesión cerrada.');
+            alert(t('alert_logout_ok'));
         }
 
         let currentEditingKey = null;
@@ -857,7 +1118,7 @@
                 data.guides[index].img = document.getElementById('editImg').value || defaultGuideImage;
                 saveStoredGuides(data);
                 closeEditModal();
-                alert('¡Guía actualizado con éxito y sincronizado con la nube!');
+                alert(t('alert_save_ok'));
             }
         }
 
@@ -909,10 +1170,10 @@
                             }
                         });
                         saveStoredGuides(data);
-                        alert('¡Importación masiva completada y sincronizada!');
+                        alert(t('alert_excel_ok'));
                     }
                 } catch (err) {
-                    alert('Error al procesar el archivo Excel.');
+                    alert(t('alert_excel_err'));
                 }
             };
             reader.readAsArrayBuffer(file);
@@ -920,7 +1181,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             checkSession();
-            renderGuidesPage();
+            setLanguage(currentLang);
         });
 
         // Partículas y cursor
