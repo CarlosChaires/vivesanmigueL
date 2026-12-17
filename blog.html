@@ -130,6 +130,45 @@
             border-color: var(--accent-terracotta);
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 4px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-terracotta);
+            color: #ffffff;
+        }
+
+        .lang-btn:not(.active):hover {
+            color: var(--accent-terracotta);
+        }
+
         /* --- Admin Bar --- */
         .admin-bar {
             display: none;
@@ -597,7 +636,13 @@
                 <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" class="brand-logo" onerror="this.style.display='none'">
                 <span class="brand-name">Vive San Miguel</span>
             </a>
-            <a href="https://carloschaires.github.io/vivesanmigueL/" class="btn-nav-home">Inicio</a>
+            <div class="header-actions">
+                <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+                    <button type="button" class="lang-btn active" id="langBtnEs" onclick="setLanguage('es')">ES</button>
+                    <button type="button" class="lang-btn" id="langBtnEn" onclick="setLanguage('en')">EN</button>
+                </div>
+                <a href="https://carloschaires.github.io/vivesanmigueL/" class="btn-nav-home" id="navHomeBtn">Inicio</a>
+            </div>
         </header>
 
         <!-- Admin Bar -->
@@ -611,8 +656,8 @@
 
         <!-- Título de la Sección -->
         <div class="section-header">
-            <h1>Eventos y Tradiciones</h1>
-            <p>Vive de cerca las grandes festividades, el Festival Cervantino, Día de Muertos y las Fiestas Patronales de San Miguel de Allende.</p>
+            <h1 id="heroTitle">Eventos y Tradiciones</h1>
+            <p id="heroSubtitle">Vive de cerca las grandes festividades, el Festival Cervantino, Día de Muertos y las Fiestas Patronales de San Miguel de Allende.</p>
         </div>
 
         <!-- Barra de Búsqueda -->
@@ -623,10 +668,11 @@
 
         <!-- Filtros por Categoría -->
         <div class="filter-container" id="filterContainer">
-            <button class="filter-btn active" onclick="filterBlog('todos')">Todos</button>
-            <button class="filter-btn" onclick="filterBlog('Fiestas Patronales')">Fiestas Patronales</button>
-            <button class="filter-btn" onclick="filterBlog('Día de Muertos')">Día de Muertos</button>
-            <button class="filter-btn" onclick="filterBlog('Cervantino')">Cervantino</button>
+            <button class="filter-btn active" data-filter="todos" onclick="filterBlog('todos', this)">Todos</button>
+            <button class="filter-btn" data-filter="Fiestas Patronales" onclick="filterBlog('Fiestas Patronales', this)">Fiestas Patronales</button>
+            <button class="filter-btn" data-filter="Día de Muertos" onclick="filterBlog('Día de Muertos', this)">Día de Muertos</button>
+            <button class="filter-btn" data-filter="Cervantino" onclick="filterBlog('Cervantino', this)">Cervantino</button>
+            <button class="filter-btn" data-filter="Festival de Invierno" onclick="filterBlog('Festival de Invierno', this)">Festival de Invierno</button>
         </div>
 
         <!-- Grid de Artículos y Eventos -->
@@ -634,7 +680,7 @@
 
         <!-- Footer -->
         <footer>
-            <span>Vive San Miguel — Tu Guía de Confianza</span>
+            <span id="footerText">Vive San Miguel — Tu Guía de Confianza</span>
             <button class="admin-trigger" onclick="openLoginModal()">🔒 Admin</button>
         </footer>
 
@@ -712,14 +758,63 @@
         const AUTH_PASS = "c4rl0s1107";
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_TU_CONFIGURACION_AUTOMATICA/exec";
 
+        const uiTranslations = {
+            es: {
+                pageTitle: 'Eventos y Tradiciones · Vive San Miguel',
+                navHome: 'Inicio',
+                heroTitle: 'Eventos y Tradiciones',
+                heroSubtitle: 'Vive de cerca las grandes festividades, el Festival Cervantino, Día de Muertos y las Fiestas Patronales de San Miguel de Allende.',
+                searchPlaceholder: 'Busca Fiestas Patronales, Día de Muertos, Cervantino...',
+                filters: {
+                    'todos': 'Todos',
+                    'Fiestas Patronales': 'Fiestas Patronales',
+                    'Día de Muertos': 'Día de Muertos',
+                    'Cervantino': 'Cervantino',
+                    'Festival de Invierno': 'Festival de Invierno'
+                },
+                viewDetails: 'Ver Detalles',
+                share: 'Compartir',
+                copiedAlert: '¡Enlace copiado al portapapeles!',
+                emptyState: 'No se encontraron eventos con esa búsqueda.',
+                editBtn: '✏️ Editar Evento',
+                footer: 'Vive San Miguel — Tu Guía de Confianza'
+            },
+            en: {
+                pageTitle: 'Events & Traditions · Vive San Miguel',
+                navHome: 'Home',
+                heroTitle: 'Events & Traditions',
+                heroSubtitle: 'Experience the great festivities up close: Festival Cervantino, Day of the Dead, and the Patron Saint Celebrations in San Miguel de Allende.',
+                searchPlaceholder: 'Search Patron Saint Festivities, Day of the Dead, Cervantino...',
+                filters: {
+                    'todos': 'All',
+                    'Fiestas Patronales': 'Patron Saint Festivities',
+                    'Día de Muertos': 'Day of the Dead',
+                    'Cervantino': 'Cervantino',
+                    'Festival de Invierno': 'Winter Festival'
+                },
+                viewDetails: 'View Details',
+                share: 'Share',
+                copiedAlert: 'Link copied to clipboard!',
+                emptyState: 'No events found matching your search.',
+                editBtn: '✏️ Edit Event',
+                footer: 'Vive San Miguel — Your Trusted Guide'
+            }
+        };
+
+        let currentLang = localStorage.getItem('sma_lang') || 'es';
+
         const defaultBlogData = {
             articles: [
                 {
                     key: 'event_patronal',
                     title: 'Fiestas Patronales de San Miguel Arcángel',
+                    title_en: 'San Miguel Arcángel Patron Saint Festivities',
                     category: 'Fiestas Patronales',
+                    category_en: 'Patron Saint Festivities',
                     date: 'Septiembre y Octubre',
+                    date_en: 'September & October',
                     desc: 'La esperada Alborada, la tradicional entrada de estrellas, desfiles de mojigangas, música de banda y la pirotecnia monumental iluminando la Parroquia.',
+                    desc_en: 'The eagerly awaited Alborada, traditional star processions, mojiganga parades, live brass bands, and monumental fireworks lighting up the Parroquia.',
                     link: 'https://carloschaires.github.io/vivesanmigueL/San%20Miguel%20Arcangel',
                     images: [
                         'https://lh3.googleusercontent.com/d/1aMZ9tX6pzDQnsjztNN_b2Fxyxawg4DJr=s1000?authuser=0',
@@ -730,9 +825,13 @@
                 {
                     key: 'event_muertos',
                     title: 'Día de Muertos y Festival La Calaca',
+                    title_en: 'Day of the Dead & La Calaca Festival',
                     category: 'Día de Muertos',
+                    category_en: 'Day of the Dead',
                     date: '1 y 2 de Noviembre',
+                    date_en: 'November 1 & 2',
                     desc: 'Una celebración mística y colorida con desfiles de catrinas vivientes, altares monumentales, ofrendas florales y exposiciones en todo el centro histórico.',
+                    desc_en: 'A mystical and colorful celebration featuring living Catrina parades, monumental altars, floral offerings, and exhibitions across the historic center.',
                     link: 'https://carloschaires.github.io/vivesanmigueL/Diademuertos.html',
                     images: [
                         'https://lh3.googleusercontent.com/d/1g0202NXFWZvliYlTpdQp88MvvzcICJsj=s1000?authuser=0',
@@ -743,30 +842,49 @@
                 {
                     key: 'event_cervantino',
                     title: 'Festival Internacional Cervantino en San Miguel',
+                    title_en: 'Festival Internacional Cervantino in San Miguel',
                     category: 'Cervantino',
+                    category_en: 'Cervantino',
                     date: 'Octubre (Temporada Oficial)',
+                    date_en: 'October (Official Season)',
                     desc: 'Extensión de la gran fiesta del espíritu. Disfruta de puestas en escena teatrales, conciertos musicales y muestras artísticas de nivel mundial.',
+                    desc_en: 'An extension of Mexico’s great cultural celebration. Enjoy world-class theater productions, live concerts, and artistic showcases.',
                     link: 'https://festivalcervantino.gob.mx/',
                     images: [
                         'https://festivalcervantino.gob.mx/upload/actividades/crop/1784313677_8810ed3a22ac2a9acd1b.jpg',
                         'https://festivalcervantino.gob.mx/upload/actividades/crop/1784314970_c17a0ca81d8272666cfb.jpg',
                         'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80'
                     ]
+                },
+                {
+                    key: 'event_festival_invierno',
+                    title: 'Tradicionales Posadas Públicas y Festival de Invierno 2026',
+                    title_en: 'Traditional Public Posadas & Winter Festival 2026',
+                    category: 'Festival de Invierno',
+                    category_en: 'Winter Festival',
+                    date: '16 Dic 2026 – 6 Ene 2027',
+                    date_en: 'Dec 16, 2026 – Jan 6, 2027',
+                    desc: 'Vive las 9 posadas tradicionales, conciertos, ballet, coros, música en vivo, el arrullamiento y la Tradicional Cabalgata de Reyes Magos en el corazón de San Miguel de Allende.',
+                    desc_en: 'Experience the 9 traditional posadas, concerts, ballet, choirs, live music, the traditional lullaby, and the Three Kings Cavalry Parade in the heart of San Miguel de Allende.',
+                    link: 'https://vivesanmiguel.lat/festivaldeinvierno',
+                    images: [
+                        'https://lh3.googleusercontent.com/d/1wCr_4Dnyowh5RH0bFiK98fmWKOf4ECyr=s1200'
+                    ]
                 }
             ]
         };
 
         function getStoredBlog() {
-            const data = localStorage.getItem('sma_events_data_v4');
+            const data = localStorage.getItem('sma_events_data_v6');
             if (!data) {
-                localStorage.setItem('sma_events_data_v4', JSON.stringify(defaultBlogData));
+                localStorage.setItem('sma_events_data_v6', JSON.stringify(defaultBlogData));
                 return defaultBlogData;
             }
             return JSON.parse(data);
         }
 
         function saveStoredBlog(data, syncCloud = true) {
-            localStorage.setItem('sma_events_data_v4', JSON.stringify(data));
+            localStorage.setItem('sma_events_data_v6', JSON.stringify(data));
             renderBlog(currentFilter, document.getElementById('searchInput').value);
             if (syncCloud) {
                 pushDataToGoogleSheets(data);
@@ -798,10 +916,35 @@
 
         let currentFilter = 'todos';
 
-        function filterBlog(category) {
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('sma_lang', lang);
+            document.documentElement.lang = lang;
+
+            const t = uiTranslations[lang];
+            document.title = t.pageTitle;
+            document.getElementById('langBtnEs').classList.toggle('active', lang === 'es');
+            document.getElementById('langBtnEn').classList.toggle('active', lang === 'en');
+            document.getElementById('navHomeBtn').textContent = t.navHome;
+            document.getElementById('heroTitle').textContent = t.heroTitle;
+            document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('footerText').textContent = t.footer;
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const key = btn.getAttribute('data-filter');
+                if (key && t.filters[key]) {
+                    btn.textContent = t.filters[key];
+                }
+            });
+
+            renderBlog(currentFilter, document.getElementById('searchInput').value);
+        }
+
+        function filterBlog(category, btnEl) {
             currentFilter = category;
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
             const query = document.getElementById('searchInput').value;
             renderBlog(category, query);
         }
@@ -815,31 +958,44 @@
             const data = getStoredBlog();
             const isLogged = localStorage.getItem('sma_admin_logged') === 'true';
             const container = document.getElementById('blogGridContainer');
+            const t = uiTranslations[currentLang];
             container.innerHTML = '';
 
             let filtered = filter === 'todos' ? data.articles : data.articles.filter(a => a.category === filter);
 
             if (searchQuery && searchQuery.trim() !== '') {
                 const q = searchQuery.toLowerCase();
-                filtered = filtered.filter(a => a.title.toLowerCase().includes(q) || a.category.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
+                filtered = filtered.filter(a => {
+                    const fields = [
+                        a.title, a.title_en || '',
+                        a.category, a.category_en || '',
+                        a.desc, a.desc_en || ''
+                    ];
+                    return fields.some(f => f.toLowerCase().includes(q));
+                });
             }
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">No se encontraron eventos con esa búsqueda.</p>`;
+                container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">${t.emptyState}</p>`;
                 return;
             }
 
             filtered.forEach(a => {
+                const title = currentLang === 'en' && a.title_en ? a.title_en : a.title;
+                const category = currentLang === 'en' && a.category_en ? a.category_en : a.category;
+                const date = currentLang === 'en' && a.date_en ? a.date_en : a.date;
+                const desc = currentLang === 'en' && a.desc_en ? a.desc_en : a.desc;
+
                 let slidesHtml = '';
                 a.images.forEach((img, idx) => {
-                    slidesHtml += `<div class="carousel-slide"><img src="${img}" alt="${a.title} foto ${idx+1}"></div>`;
+                    slidesHtml += `<div class="carousel-slide"><img src="${img}" alt="${title} ${idx+1}"></div>`;
                 });
 
                 container.innerHTML += `
                     <div class="blog-card" id="card-${a.key}">
                         <div class="carousel-container">
-                            <span class="category-badge">${a.category}</span>
-                            <span class="date-badge">${a.date}</span>
+                            <span class="category-badge">${category}</span>
+                            <span class="date-badge">${date}</span>
                             <div class="carousel-slides" id="slides-${a.key}">
                                 ${slidesHtml}
                             </div>
@@ -850,19 +1006,19 @@
                         </div>
                         <div class="blog-body">
                             <div>
-                                <h3 class="blog-title">${a.title}</h3>
-                                <p class="blog-desc">${a.desc}</p>
+                                <h3 class="blog-title">${title}</h3>
+                                <p class="blog-desc">${desc}</p>
                             </div>
                             <div>
                                 <div class="blog-actions">
                                     <a href="${a.link}" target="_blank" rel="noopener noreferrer" class="btn-action read">
-                                        <i class="fas fa-info-circle"></i> Ver Detalles
+                                        <i class="fas fa-info-circle"></i> ${t.viewDetails}
                                     </a>
-                                    <button class="btn-action share" onclick="navigator.clipboard.writeText(window.location.href); alert('¡Enlace copiado al portapapeles!');">
-                                        <i class="fas fa-share-alt"></i> Compartir
+                                    <button class="btn-action share" onclick="navigator.clipboard.writeText(window.location.href); alert('${t.copiedAlert}');">
+                                        <i class="fas fa-share-alt"></i> ${t.share}
                                     </button>
                                 </div>
-                                ${isLogged ? `<button class="btn-admin" style="width:100%; margin-top:10px;" onclick="openEditBlogModal('${a.key}')">✏️ Editar Evento</button>` : ''}
+                                ${isLogged ? `<button class="btn-admin" style="width:100%; margin-top:10px;" onclick="openEditBlogModal('${a.key}')">${t.editBtn}</button>` : ''}
                             </div>
                         </div>
                     </div>
@@ -1024,7 +1180,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             checkSession();
-            renderBlog('todos');
+            setLanguage(currentLang);
         });
 
         const cursorGlow = document.getElementById('cursor-glow');
