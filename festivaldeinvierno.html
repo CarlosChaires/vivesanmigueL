@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tradicionales Posadas Públicas y Festival de Invierno 2026 | Vive San Miguel</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cantera: {
+                            DEFAULT: '#d48b84',
+                            light: '#e8bab5',
+                            soft: '#f9f1f0',
+                            dark: '#b86b64',
+                        },
+                        carbon: '#1a1a1a',
+                        arena: '#faf7f6',
+                        borde: '#e8e0de',
+                        muted: '#5a5554',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth accordion transitions for routes */
+        .route-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .route-content.open {
+            max-height: 460px;
+            opacity: 1;
+        }
+        .chevron-icon {
+            transition: transform 0.3s ease;
+        }
+        .chevron-icon.rotated {
+            transform: rotate(180deg);
+        }
+        /* Subtle card hover elevation */
+        .event-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .event-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px -10px rgba(212, 139, 132, 0.24);
+            border-color: #d48b84;
+        }
+        /* Smooth transition for language toggle */
+        .lang-btn {
+            transition: all 0.2s ease;
+        }
+        /* Subtle fallback gradient for banner image if external host blocks it */
+        .hero-image-fallback {
+            background: linear-gradient(135deg, #f9f1f0 0%, #f0dedb 50%, #e8bab5 100%);
+        }
+    </style>
+</head>
+<body class="bg-arena text-carbon font-sans antialiased selection:bg-cantera-light selection:text-carbon">
+
+    <div class="min-h-screen flex flex-col">
+
+        <!-- Sticky Top Navigation Bar with Brand Mark & Language Switcher -->
+        <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-borde">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+                <!-- Brand Identity -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cantera group-hover:bg-cantera-dark transition-colors"></span>
+                    <span class="font-serif font-bold text-base sm:text-lg text-carbon tracking-[0.08em] uppercase">VIVE SAN MIGUEL</span>
+                </a>
+
+                <!-- Bilingual Language Switcher (ES | EN) -->
+                <div class="inline-flex items-center bg-arena p-1 rounded-full border border-borde shadow-inner" role="group" aria-label="Language switcher">
+                    <button
+                        type="button"
+                        id="btn-es"
+                        onclick="setLanguage('es')"
+                        class="lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer bg-cantera text-white shadow-sm"
+                        aria-pressed="true"
+                    >
+                        ES
+                    </button>
+                    <button
+                        type="button"
+                        id="btn-en"
+                        onclick="setLanguage('en')"
+                        class="lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer text-muted hover:text-carbon"
+                        aria-pressed="false"
+                    >
+                        EN
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Header / Hero Section -->
+        <header class="bg-white border-b border-borde">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                    <!-- Left Column: Editorial Text & Download CTA -->
+                    <div class="lg:col-span-6 text-center lg:text-left">
+                        <!-- Eyebrow Badge -->
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cantera-soft border border-cantera/30 text-cantera-dark text-xs font-semibold tracking-widest uppercase mb-5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cantera"></span>
+                            <span id="ui-badge">Guía Cultural de Invierno 2026</span>
+                        </div>
+
+                        <!-- Main Title -->
+                        <h1 id="ui-title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-carbon tracking-tight leading-tight">
+                            Tradicionales Posadas Públicas y Festival de Invierno 2026
+                        </h1>
+
+                        <!-- Dates Subtitle -->
+                        <p id="ui-subtitle" class="mt-4 text-sm sm:text-base font-medium text-cantera-dark tracking-wide">
+                            Del 16 de diciembre de 2026 al 6 de enero de 2027 • San Miguel de Allende, Guanajuato
+                        </p>
+
+                        <!-- Intro Paragraph -->
+                        <p id="ui-intro" class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+                            Sumérgete en la magia decembrina de San Miguel de Allende. Recorre nuestras calles empedradas al ritmo de las tradicionales posadas, disfruta de conciertos y danza bajo las estrellas en el Jardín Principal y celebra la llegada de los Reyes Magos.
+                        </p>
+
+                        <!-- Primary CTA Download Button -->
+                        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                            <a
+                                id="ui-download-btn"
+                                href="https://drive.google.com/file/d/1p2SEsw_jH-MwC7l-Ug-iRSHSsCxUu8Hd/view?usp=sharing"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-cantera hover:bg-cantera-dark text-white text-sm font-semibold shadow-md shadow-cantera/25 hover:shadow-lg transition-all duration-200 cursor-pointer"
+                            >
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                <span id="ui-download-text">Descargar Programa (PDF)</span>
+                            </a>
+                        </div>
+
+                        <!-- Quick Info Bar -->
+                        <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs sm:text-sm text-muted border-t border-borde pt-5">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cantera shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span id="ui-info-time">Todos los eventos: <strong class="text-carbon font-medium">7:00 p.m.</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cantera shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span id="ui-info-location">Sede: <strong class="text-carbon font-medium">Centro Histórico</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cantera shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span id="ui-info-free" class="font-medium text-carbon">Entrada libre</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Featured Banner Image with Graceful Fallback -->
+                    <div class="lg:col-span-6">
+                        <div class="relative rounded-2xl overflow-hidden shadow-xl border border-borde hero-image-fallback aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] flex items-center justify-center">
+                            <img
+                                id="hero-banner-img"
+                                src="https://lh3.googleusercontent.com/d/1wCr_4Dnyowh5RH0bFiK98fmWKOf4ECyr=s1200"
+                                alt="Tradicionales Posadas Públicas y Festival de Invierno 2026 - San Miguel de Allende"
+                                class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                                onerror="this.style.display='none'; document.getElementById('hero-img-fallback-label').classList.remove('hidden');"
+                            >
+                            <div id="hero-img-fallback-label" class="hidden text-center px-6 py-8">
+                                <p class="font-serif text-2xl sm:text-3xl font-bold text-cantera-dark">Vive San Miguel</p>
+                                <p class="text-xs sm:text-sm font-medium tracking-widest uppercase text-muted mt-2">Posadas y Festival de Invierno 2026</p>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+
+            <!-- Interactive Category Filter Tabs -->
+            <section aria-label="Event filters" class="mb-8 sm:mb-10">
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" id="filter-container">
+                    <button data-filter="all" id="filter-all" class="filter-btn active px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-carbon text-white shadow-sm cursor-pointer">
+                        Todos
+                    </button>
+                    <button data-filter="posadas" id="filter-posadas" class="filter-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-muted border border-borde hover:border-cantera hover:text-cantera-dark cursor-pointer">
+                        Las 9 Posadas (16–24 Dic)
+                    </button>
+                    <button data-filter="festival" id="filter-festival" class="filter-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-muted border border-borde hover:border-cantera hover:text-cantera-dark cursor-pointer">
+                        Festival de Invierno (25–30 Dic)
+                    </button>
+                    <button data-filter="reyes" id="filter-reyes" class="filter-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-muted border border-borde hover:border-cantera hover:text-cantera-dark cursor-pointer">
+                        Año Nuevo y Reyes (1–6 Ene)
+                    </button>
+                </div>
+                <!-- Dynamic Results Counter -->
+                <p id="results-count" class="text-center text-xs text-muted mt-4 font-medium"></p>
+            </section>
+
+            <!-- Chronological Events Grid -->
+            <section id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Dynamically rendered by JavaScript -->
+            </section>
+
+        </main>
+
+        <!-- Minimalist Editorial Footer -->
+        <footer class="bg-white border-t border-borde mt-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <span class="font-serif font-semibold text-sm text-carbon">Vive San Miguel</span>
+                    <span class="text-stone-300">|</span>
+                    <span>vivesanmiguel.lat</span>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5">
+                    <a
+                        href="https://drive.google.com/file/d/1p2SEsw_jH-MwC7l-Ug-iRSHSsCxUu8Hd/view?usp=sharing"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 font-semibold text-cantera-dark hover:text-carbon transition-colors"
+                    >
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span id="ui-footer-download">Descargar programa oficial (PDF)</span>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-borde/60 py-4 px-4 text-center">
+                <p id="ui-footer-note" class="text-[11px] text-muted">
+                    Programa sujeto a cambios por parte de las autoridades municipales. San Miguel de Allende, Guanajuato, México.
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Bilingual Data & Interactive Logic -->
+    <script>
+        let currentLang = 'es';
+        let currentFilter = 'all';
+
+        // Static UI translations
+        const uiText = {
+            es: {
+                pageTitle: "Tradicionales Posadas Públicas y Festival de Invierno 2026 | Vive San Miguel",
+                badge: "Guía Cultural de Invierno 2026",
+                title: "Tradicionales Posadas Públicas y Festival de Invierno 2026",
+                subtitle: "Del 16 de diciembre de 2026 al 6 de enero de 2027 • San Miguel de Allende, Guanajuato",
+                intro: "Sumérgete en la magia decembrina de San Miguel de Allende. Recorre nuestras calles empedradas al ritmo de las tradicionales posadas, disfruta de conciertos y danza bajo las estrellas en el Jardín Principal y celebra la llegada de los Reyes Magos.",
+                downloadBtn: "Descargar Programa (PDF)",
+                footerDownload: "Descargar programa oficial (PDF)",
+                infoTime: 'Todos los eventos: <strong class="text-carbon font-medium">7:00 p.m.</strong>',
+                infoLocation: 'Sede: <strong class="text-carbon font-medium">Centro Histórico</strong>',
+                infoFree: "Entrada libre",
+                filterAll: "Todos",
+                filterPosadas: "Las 9 Posadas (16–24 Dic)",
+                filterFestival: "Festival de Invierno (25–30 Dic)",
+                filterReyes: "Año Nuevo y Reyes (1–6 Ene)",
+                whyLabel: "¿Por qué se celebra?",
+                viewRoute: "Ver ruta completa",
+                routeHeading: "Recorrido oficial:",
+                showingPrefix: "Mostrando",
+                eventSingular: "evento",
+                eventPlural: "eventos",
+                footerNote: "Programa sujeto a cambios por parte de las autoridades municipales. San Miguel de Allende, Guanajuato, México."
+            },
+            en: {
+                pageTitle: "Traditional Public Posadas & Winter Festival 2026 | Vive San Miguel",
+                badge: "Winter Cultural Guide 2026",
+                title: "Traditional Public Posadas & Winter Festival 2026",
+                subtitle: "December 16, 2026 – January 6, 2027 • San Miguel de Allende, Guanajuato",
+                intro: "Immerse yourself in the holiday magic of San Miguel de Allende. Walk our cobblestone streets during the traditional posadas, enjoy concerts and dance under the stars at the Jardín Principal, and celebrate the arrival of the Three Kings.",
+                downloadBtn: "Download Program (PDF)",
+                footerDownload: "Download official program (PDF)",
+                infoTime: 'All events: <strong class="text-carbon font-medium">7:00 p.m.</strong>',
+                infoLocation: 'Venue: <strong class="text-carbon font-medium">Historic Center</strong>',
+                infoFree: "Free admission",
+                filterAll: "All Events",
+                filterPosadas: "The 9 Posadas (Dec 16–24)",
+                filterFestival: "Winter Festival (Dec 25–30)",
+                filterReyes: "New Year & Three Kings (Jan 1–6)",
+                whyLabel: "Cultural note",
+                viewRoute: "View full route",
+                routeHeading: "Official route:",
+                showingPrefix: "Showing",
+                eventSingular: "event",
+                eventPlural: "events",
+                footerNote: "Schedule subject to change by municipal authorities. San Miguel de Allende, Guanajuato, Mexico."
+            }
+        };
+
+        // Complete chronological bilingual event dataset (21 events)
+        const eventsData = [
+            {
+                id: 1,
+                day: "16",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Posada Tradicional", en: "Traditional Posada" },
+                title: { es: "Primer Posada", en: "First Posada" },
+                time: "7:00 p.m.",
+                location: {
+                    es: "De Parroquia de San Miguel Arcángel a Templo de San Francisco",
+                    en: "From Parroquia de San Miguel Arcángel to Templo de San Francisco"
+                },
+                description: {
+                    es: "El arranque oficial de las nueve noches que rememoran el peregrinaje de María y José por las calles empedradas de San Miguel.",
+                    en: "The official kickoff of the nine nights commemorating Mary and Joseph's pilgrimage through the cobblestone streets of San Miguel."
+                },
+                culturalContext: {
+                    es: "Las posadas nacieron en México como una fusión de evangelización y fiesta comunitaria; hoy mantienen viva la hospitalidad sanmiguelense con cánticos, faroles y ponche.",
+                    en: "Posadas originated in Mexico as a blend of tradition and community celebration; today they keep San Miguel's hospitality alive with songs, lanterns, and warm ponche."
+                },
+                route: "Parroquia de San Miguel Arcángel → Cuna de Allende → Cuadrante → Aldama → Diezmo Viejo → Sollano → Correo → Murillo → Templo de San Francisco."
+            },
+            {
+                id: 2,
+                day: "17",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Posada Tradicional", en: "Traditional Posada" },
+                title: { es: "Segunda Posada", en: "Second Posada" },
+                time: "7:00 p.m.",
+                location: {
+                    es: "De Templo de San Francisco a Mercado Ignacio Ramírez",
+                    en: "From Templo de San Francisco to Mercado Ignacio Ramírez"
+                },
+                description: {
+                    es: "Un recorrido lleno de luz y cantos tradicionales que une el corazón arquitectónico del centro con el bullicio y aroma del mercado local.",
+                    en: "A procession filled with light and traditional chants uniting the architectural heart of downtown with the vibrant local market."
+                },
+                culturalContext: {
+                    es: "Llevar la posada hasta el Mercado Ignacio Ramírez honra a los comerciantes y familias que son el motor diario de la vida en el centro.",
+                    en: "Bringing the posada to Mercado Ignacio Ramírez honors the merchants and families who form the daily pulse of downtown life."
+                },
+                route: "Templo de San Francisco → Relox → Mesones → Hernández Macías → Calzada de la Luz → Hidalgo → Insurgentes → Pepe Llanos → Mesones → Mercado Ignacio Ramírez."
+            },
+            {
+                id: 3,
+                day: "17",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Presentación Artística", en: "Live Performance" },
+                title: { es: '"My Gift of Love"', en: '"My Gift of Love"' },
+                time: "7:00 p.m.",
+                location: {
+                    es: "Explanada del Jardín Principal",
+                    en: "Jardín Principal Esplanade"
+                },
+                description: {
+                    es: "Una velada lírica inolvidable presentada por el Tenor Luis Alfredo Gollez bajo las luces navideñas del Jardín Principal.",
+                    en: "An unforgettable lyrical evening featuring Tenor Luis Alfredo Gollez beneath the holiday lights of the Jardín Principal."
+                },
+                culturalContext: {
+                    es: "El Jardín Principal se convierte en una sala de conciertos al aire libre, acercando la música vocal de gran formato a locales y visitantes.",
+                    en: "The Jardín Principal transforms into an open-air concert hall, bringing fine vocal music closer to locals and visitors alike."
+                },
+                route: null
+            },
+            {
+                id: 4,
+                day: "18",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Posada Tradicional", en: "Traditional Posada" },
+                title: { es: "Tercer Posada", en: "Third Posada" },
+                time: "7:00 p.m.",
+                location: {
+                    es: "De Mercado Ignacio Ramírez a Templo de la Inmaculada Concepción",
+                    en: "From Mercado Ignacio Ramírez to Templo de la Inmaculada Concepción"
+                },
+                description: {
+                    es: "La procesión serpentea por calles históricas como Órganos y Volanteros para culminar frente a la majestuosa cúpula de Las Monjas.",
+                    en: "The procession winds through historic streets like Órganos and Volanteros, concluding before the majestic dome of Las Monjas."
+                },
+                culturalContext: {
+                    es: "Cada barrio anfitrión aporta su propio sello, preservando las rutas de antaño que conectan los templos virreinales de la ciudad.",
+                    en: "Each host neighborhood adds its own touch, preserving historic routes that connect the city's colonial churches."
+                },
+                route: "Mercado Ignacio Ramírez → Mesones → Relox → Insurgentes → Hernández Macías → Órganos → Volanteros → Quebrada → Umarán → Hernández Macías → Canal → Templo de la Inmaculada Concepción."
+            },
+            {
+                id: 5,
+                day: "18",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Presentación Artística", en: "Live Performance" },
+                title: { es: 'Presentación Artística "Rondalla del Amor"', en: 'Live Performance: "Rondalla del Amor"' },
+                time: "7:00 p.m.",
+                location: {
+                    es: "Explanada del Jardín Principal",
+                    en: "Jardín Principal Esplanade"
+                },
+                description: {
+                    es: "Guitarras, voces en armonía y boleros clásicos para abrigar la noche decembrina con el romanticismo característico de las rondallas.",
+                    en: "Acoustic guitars, vocal harmonies, and classic boleros warming the December evening with timeless romantic charm."
+                },
+                culturalContext: {
+                    es: "La música de rondalla es parte esencial del tejido bohemio de Guanajuato, evocando serenatas y reuniones familiares de invierno.",
+                    en: "Rondalla music is an essential part of Guanajuato's bohemian heritage, evoking classic serenades and winter family gatherings."
+                },
+                route: null
+            },
+            {
+                id: 6,
+                day: "19",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Posada Tradicional", en: "Traditional Posada" },
+                title: { es: "Cuarta Posada", en: "Fourth Posada" },
+                time: "7:00 p.m.",
+                location: {
+                    es: "De Templo de la Inmaculada Concepción a Parroquia de San Antonio de Padua",
+                    en: "From Templo de la Inmaculada Concepción to Parroquia de San Antonio de Padua"
+                },
+                description: {
+                    es: "Una caminata comunitaria que enlaza el primer cuadro con uno de los barrios más vibrantes y tradicionales de San Miguel: San Antonio.",
+                    en: "A community walk linking the historic core with one of San Miguel's most vibrant and beloved neighborhoods: San Antonio."
+                },
+                culturalContext: {
+                    es: "El encuentro entre barrios fortalece el sentido de identidad y pertenencia en una ciudad que crece sin perder sus raíces.",
+                    en: "Connecting neighborhoods strengthens community identity and belonging in a city that continues to honor its deep roots."
+                },
+                route: "Templo de la Inmaculada Concepción → Zacateros → Pila Seca → 20 de Enero norte → 20 de Enero sur → Tinajitas → Parroquia de San Antonio de Padua."
+            },
+            {
+                id: 7,
+                day: "19",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Presentación Artística", en: "Live Performance" },
+                title: { es: '"Pink Christmas 2026"', en: '"Pink Christmas 2026"' },
+                time: "7:00 p.m.",
+                location: {
+                    es: "Explanada del Jardín Principal",
+                    en: "Jardín Principal Esplanade"
+                },
+                description: {
+                    es: "Elegante espectáculo coreográfico de temporada presentado por la Academia Ballet MP, fusionando técnica clásica y espíritu festivo.",
+                    en: "An elegant seasonal dance showcase featuring Academia Ballet MP, blending classical technique with festive spirit."
+                },
+                culturalContext: {
+                    es: "Estas galas impulsan el talento dancístico local, brindando un escenario emblemático para las nuevas generaciones de artistas.",
+                    en: "These galas nurture local dance talent, offering an iconic open-air stage for emerging young artists."
+                },
+                route: null
+            },
+            {
+                id: 8,
+                day: "20",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Posada Tradicional", en: "Traditional Posada" },
+                title: { es: "Quinta Posada", en: "Fifth Posada" },
+                time: "7:00 p.m.",
+                location: {
+                    es: "De Parroquia de San Antonio de Padua a Templo de San Juan de Dios",
+                    en: "From Parroquia de San Antonio de Padua to Templo de San Juan de Dios"
+                },
+                description: {
+                    es: "El recorrido regresa hacia el poniente del centro histórico, iluminando calles tranquilas y tradicionales hasta llegar a San Juan de Dios.",
+                    en: "The procession heads back toward the western edge of the historic center, illuminating quiet traditional streets to San Juan de Dios."
+                },
+                culturalContext: {
+                    es: "Los templos antiguos de San Miguel marcan las estaciones de esta travesía simbólica previa a la Nochebuena.",
+                    en: "San Miguel's historic churches serve as symbolic stations along this traditional journey leading up to Christmas Eve."
+                },
+                route: "Parroquia de San Antonio de Padua → Tinajitas → 20 de Enero sur → Tesoro → 28 de Abril sur → 28 de Abril norte → Umarán → San Pedro → Indio Triste → Templo de San Juan de Dios."
+            },
+            {
+                id: 9,
+                day: "20",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Presentación Artística", en: "Live Performance" },
+                title: { es: '"Navidad Pop & Roll"', en: '"Navidad Pop & Roll"' },
+                time: "7:00 p.m.",
+                location: {
+                    es: "Explanada del Jardín Principal",
+                    en: "Jardín Principal Esplanade"
+                },
+                description: {
+                    es: "Una noche llena de energía y clásicos navideños reinventados con un toque moderno a cargo de Larisa Music y Satín Soul.",
+                    en: "An energetic evening featuring holiday classics reimagined with a modern twist by Larisa Music and Satín Soul."
+                },
+                culturalContext: {
+                    es: "El programa celebra la diversidad musical actual de San Miguel, integrando propuestas contemporáneas al ambiente tradicional.",
+                    en: "The program celebrates San Miguel's diverse music scene by weaving contemporary sounds into the traditional festivities."
+                },
+                route: null
+            },
+            {
+                id: 10,
+                day: "21",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Posada Tradicional", en: "Traditional Posada" },
+                title: { es: "Sexta Posada", en: "Sixth Posada" },
+                time: "7:00 p.m.",
+                location: {
+                    es: "De Templo de San Juan de Dios a Templo del Oratorio",
+                    en: "From Templo de San Juan de Dios to Templo del Oratorio"
+                },
+                description: {
+                    es: "A pocos días de Navidad, los cantos y las velas guían a los asistentes por el pintoresco Callejón de Pilancón hasta el Oratorio.",
+                    en: "Just days before Christmas, songs and candlelight guide participants through the picturesque Callejón de Pilancón to El Oratorio."
+                },
+                culturalContext: {
+                    es: "Caminar por los callejones iluminados en grupo refuerza el espíritu solidario y fraterno que define a las posadas públicas.",
+                    en: "Walking together through illuminated alleyways reinforces the spirit of unity and warmth that defines public posadas."
+                },
+                route: "Templo de San Juan de Dios → San Antonio Abad → Callejón de Pilancón → Beneficencia → Canal → Avenida de Guadalupe → Insurgentes → Templo del Oratorio."
+            },
+            {
+                id: 11,
+                day: "22",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Posada Tradicional", en: "Traditional Posada" },
+                title: { es: "Séptima Posada", en: "Seventh Posada" },
+                time: "7:00 p.m.",
+                location: {
+                    es: "De Pepe Llanos a Colonia Aurora (Herradura)",
+                    en: "From Pepe Llanos to Colonia Aurora (Herradura)"
+                },
+                description: {
+                    es: "El peregrinar se extiende hacia la emblemática Colonia Aurora, llevando la alegría de las letanías hasta la zona de La Herradura.",
+                    en: "The pilgrimage extends toward the iconic Colonia Aurora, bringing traditional litanies to the La Herradura area."
+                },
+                culturalContext: {
+                    es: "Extender las posadas hacia colonias históricas integra a toda la comunidad sanmiguelense en una sola gran celebración.",
+                    en: "Extending the posadas to historic neighborhoods brings the entire San Miguel community together in one shared celebration."
+                },
+                route: "Pepe Llanos → Mesones → Relox → Calzada de la Luz → Juan de Dios Peza → Templo de Cristo Rey → Tata Nacho → Canción India → Colonia Aurora (Herradura)."
+            },
+            {
+                id: 12,
+                day: "23",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Posada Tradicional", en: "Traditional Posada" },
+                title: { es: "Octava Posada", en: "Eighth Posada" },
+                time: "7:00 p.m.",
+                location: {
+                    es: "De Colonia Aurora (Herradura) a Templo de Santa Ana",
+                    en: "From Colonia Aurora (Herradura) to Templo de Santa Ana"
+                },
+                description: {
+                    es: "La penúltima noche desciende desde la Calzada de la Aurora en un recorrido extenso y muy esperado rumbo al Templo de Santa Ana.",
+                    en: "The penultimate night descends from Calzada de la Aurora on an eagerly anticipated route to Templo de Santa Ana."
+                },
+                culturalContext: {
+                    es: "Es la antesala directa de la Nochebuena, donde las familias suelen reunirse con mayor entusiasmo en torno a la tradición.",
+                    en: "It serves as the direct prelude to Christmas Eve, when families gather with heightened anticipation around the tradition."
+                },
+                route: "Colonia Aurora (Herradura) → Calzada de la Aurora → Calzada de la Luz → Ánimas → Homobono → Aparicio → Núñez → Colegio → Puente → Colegio → Mesones → Relox → Insurgentes → Templo de Santa Ana."
+            },
+            {
+                id: 13,
+                day: "24",
+                month: { es: "DIC", en: "DEC" },
+                category: "posadas",
+                categoryLabel: { es: "Evento Principal", en: "Main Event" },
+                title: {
+                    es: "Novena Posada y Tradicional Arrullamiento",
+                    en: "Ninth Posada & Traditional Lullaby"
+                },
+                time: "7:00 p.m.",
+                location: {
+                    es: "De Templo de Santa Ana al Quiosco del Jardín Principal",
+                    en: "From Templo de Santa Ana to the Jardín Principal Gazebo"
+                },
+                description: {
+                    es: "El cierre culminante de las posadas con la procesión final hacia el quiosco, donde se celebra el emotivo Arrullamiento del Niño Dios.",
+                    en: "The grand finale of the posadas featuring the final procession to the gazebo for the moving traditional Arrullamiento (lullaby) of the Baby Jesus."
+                },
+                culturalContext: {
+                    es: "El arrullamiento simboliza el nacimiento en Nochebuena; es el momento de mayor unión espiritual y tradición popular en el corazón de la ciudad.",
+                    en: "The lullaby symbolizes the Nativity on Christmas Eve; it is the most deeply cherished moment of spiritual unity in the heart of the city."
+                },
+                route: "Templo de Santa Ana → Insurgentes → Pepe Llanos → Juárez → San Francisco → Portal Allende → Quiosco del Jardín Principal con el Tradicional Arrullamiento."
+            },
+            {
+                id: 14,
+                day: "25",
+                month: { es: "DIC", en: "DEC" },
+                category: "festival",
+                categoryLabel: { es: "Festival de Invierno", en: "Winter Festival" },
+                title: {
+                    es: "Presentación Artística de Ballet",
+                    en: "Artistic Ballet Performance"
+                },
+                time: "7:00 p.m.",
+                location: {
+                    es: "Explanada del Jardín Principal",
+                    en: "Jardín Principal Esplanade"
+                },
+                description: {
+                    es: "Celebración navideña a través de la gracia y el movimiento con el Ballet Representativo de San Miguel de Allende.",
+                    en: "A Christmas Day celebration through grace and movement featuring the Ballet Representativo de San Miguel de Allende."
+                },
+                culturalContext: {
+                    es: "Inicia el Festival de Invierno ofreciendo un espacio cultural gratuito para que las familias disfruten juntas la tarde de Navidad.",
+                    en: "Kicks off the Winter Festival by offering a free cultural gathering for families to enjoy together on Christmas evening."
+                },
+                route: null
+            },
+            {
+                id: 15,
+                day: "26",
+                month: { es: "DIC", en: "DEC" },
+                category: "festival",
+                categoryLabel: { es: "Festival de Invierno", en: "Winter Festival" },
+                title: {
+                    es: "Presentación Artística de Ballet",
+                    en: "Folkloric Ballet Performance"
+                },
+                time: "7:00 p.m.",
+                location: {
+                    es: "Explanada del Jardín Principal",
+                    en: "Jardín Principal Esplanade"
+                },
+                description: {
+                    es: "Color, zapateado y raíces mexicanas en escena de la mano del Ballet Folclórico Mazatl.",
+                    en: "Vibrant color, footwork, and Mexican heritage on stage presented by Ballet Folclórico Mazatl."
+                },
+                culturalContext: {
+                    es: "El folclor dancístico mantiene viva la herencia de las distintas regiones de México frente a visitantes de todo el mundo.",
+                    en: "Folkloric dance keeps the traditions of Mexico's diverse regions alive for visitors from around the world."
+                },
+                route: null
+            },
+            {
+                id: 16,
+                day: "27",
+                month: { es: "DIC", en: "DEC" },
+                category: "festival",
+                categoryLabel: { es: "Festival de Invierno", en: "Winter Festival" },
+                title: {
+                    es: "Presentación Artística de Coro",
+                    en: "Choral Concert Performance"
+                },
+                time: "7:00 p.m.",
+                location: {
+                    es: "Explanada del Jardín Principal",
+                    en: "Jardín Principal Esplanade"
+                },
+                description: {
+                    es: "Un concierto coral majestuoso que reúne al Coro Capella Sanmiguelense y al Coro Varonil Oratoriano.",
+                    en: "A majestic choral concert uniting the Coro Capella Sanmiguelense and the Coro Varonil Oratoriano."
+                },
+                culturalContext: {
+                    es: "La tradición coral sacra y polifónica es una de las joyas musicales más arraigadas en la historia cultural sanmiguelense.",
+                    en: "Sacred and polyphonic choral music is one of the most deeply rooted musical treasures in San Miguel's cultural history."
+                },
+                route: null
+            },
+            {
+                id: 17,
+                day: "30",
+                month: { es: "DIC", en: "DEC" },
+                category: "festival",
+                categoryLabel: { es: "Festival de Invierno", en: "Winter Festival" },
+                title: { es: '"Una Navidad Flamenca"', en: '"Una Navidad Flamenca"' },
+                time: "7:00 p.m.",
+                location: {
+                    es: "Explanada del Jardín Principal",
+                    en: "Jardín Principal Esplanade"
+                },
+                description: {
+                    es: "Pasión, compás y guitarra española para despedir el 2026 con el espectáculo especial de Bajañí Flamenco.",
+                    en: "Passion, rhythm, and Spanish guitar to bid farewell to 2026 with a special performance by Bajañí Flamenco."
+                },
+                culturalContext: {
+                    es: "El flamenco dialoga de forma natural con la arquitectura colonial de San Miguel, creando una atmósfera íntima y vibrante.",
+                    en: "Flamenco pairs naturally with San Miguel's colonial architecture, creating an intimate and unforgettable atmosphere."
+                },
+                route: null
+            },
+            {
+                id: 18,
+                day: "1",
+                month: { es: "ENE", en: "JAN" },
+                category: "reyes",
+                categoryLabel: { es: "Año Nuevo y Reyes", en: "New Year & Three Kings" },
+                title: {
+                    es: "Presentación Artística: Quinteto de Metales",
+                    en: "Live Performance: Brass Quintet"
+                },
+                time: "7:00 p.m.",
+                location: {
+                    es: "Explanada del Jardín Principal",
+                    en: "Jardín Principal Esplanade"
+                },
+                description: {
+                    es: "Arranca el 2027 con la sonoridad brillante y festiva de un ensamble de Quinteto de metales.",
+                    en: "Welcome 2027 with the bright, celebratory sound of a live Brass Quintet ensemble."
+                },
+                culturalContext: {
+                    es: "Los conciertos de Año Nuevo marcan simbólicamente el comienzo de un ciclo de esperanza y celebración compartida.",
+                    en: "New Year's Day concerts symbolically mark the start of a fresh chapter of hope and shared celebration."
+                },
+                route: null
+            },
+            {
+                id: 19,
+                day: "2",
+                month: { es: "ENE", en: "JAN" },
+                category: "reyes",
+                categoryLabel: { es: "Año Nuevo y Reyes", en: "New Year & Three Kings" },
+                title: {
+                    es: "Presentación Artística: Chuchelli Tenor",
+                    en: "Live Performance: Chuchelli Tenor"
+                },
+                time: "7:00 p.m.",
+                location: {
+                    es: "Explanada del Jardín Principal",
+                    en: "Jardín Principal Esplanade"
+                },
+                description: {
+                    es: "Una noche de gran potencia vocal y repertorio clásico internacional presentada por Chuchelli Tenor.",
+                    en: "An evening of powerful vocals and classic international repertoire performed by Chuchelli Tenor."
+                },
+                culturalContext: {
+                    es: "Continuar la agenda cultural en enero prolonga la magia invernal y brinda espectáculos de alta calidad al aire libre.",
+                    en: "Extending the cultural calendar into January keeps the winter magic alive with free open-air performances."
+                },
+                route: null
+            },
+            {
+                id: 20,
+                day: "3",
+                month: { es: "ENE", en: "JAN" },
+                category: "reyes",
+                categoryLabel: { es: "Año Nuevo y Reyes", en: "New Year & Three Kings" },
+                title: {
+                    es: "Presentación Artística: Estudiantina Oratoriana",
+                    en: "Live Performance: Estudiantina Oratoriana"
+                },
+                time: "7:00 p.m.",
+                location: {
+                    es: "Explanada del Jardín Principal",
+                    en: "Jardín Principal Esplanade"
+                },
+                description: {
+                    es: "Picaresca, música tradicional y alegría juvenil con la presentación de la Estudiantina Oratoriana.",
+                    en: "Traditional serenades, wit, and lively music featuring the beloved Estudiantina Oratoriana."
+                },
+                culturalContext: {
+                    es: "Las estudiantinas son ícono inseparable de las noches en Guanajuato, evocando la historia universitaria y el encanto de las callejoneadas.",
+                    en: "Estudiantinas are an iconic symbol of evenings in Guanajuato, evoking historic student serenades and alley walks."
+                },
+                route: null
+            },
+            {
+                id: 21,
+                day: "6",
+                month: { es: "ENE", en: "JAN" },
+                category: "reyes",
+                categoryLabel: { es: "Cierre de Temporada", en: "Season Finale" },
+                title: {
+                    es: "Tradicional Cabalgata de Reyes Magos",
+                    en: "Traditional Three Kings Parade"
+                },
+                time: "7:00 p.m.",
+                location: {
+                    es: "De Calzada Aurora a Templo de la Inmaculada Concepción (Las Monjas)",
+                    en: "From Calzada Aurora to Templo de la Inmaculada Concepción (Las Monjas)"
+                },
+                description: {
+                    es: "Con la participación de los rejoneadores españoles Pablo y Guillermo Hermoso de Mendoza y el Matador Sanmiguelense Francisco Martínez.",
+                    en: "Featuring Spanish rejoneadores Pablo and Guillermo Hermoso de Mendoza and San Miguel matador Francisco Martínez."
+                },
+                culturalContext: {
+                    es: "La Cabalgata de Reyes es una de las tradiciones más queridas de San Miguel; simboliza la generosidad y el cierre oficial del ciclo navideño con un despliegue ecuestre y comunitario único.",
+                    en: "The Three Kings Parade is one of San Miguel's most cherished traditions, symbolizing generosity and the grand finale of the holiday season with a unique equestrian procession."
+                },
+                route: "Calzada Aurora → Hidalgo → Insurgentes → Pepe Llanos → Mesones → Hernández Macías → Templo de la Inmaculada Concepción (Las Monjas)."
+            }
+        ];
+
+        // Switch language dynamically across the entire page
+        window.setLanguage = function(lang) {
+            currentLang = lang;
+            const t = uiText[lang];
+
+            document.documentElement.lang = lang;
+            document.title = t.pageTitle;
+
+            const btnEs = document.getElementById('btn-es');
+            const btnEn = document.getElementById('btn-en');
+
+            if (lang === 'es') {
+                btnEs.className = "lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer bg-cantera text-white shadow-sm";
+                btnEn.className = "lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer text-muted hover:text-carbon";
+                btnEs.setAttribute('aria-pressed', 'true');
+                btnEn.setAttribute('aria-pressed', 'false');
+            } else {
+                btnEn.className = "lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer bg-cantera text-white shadow-sm";
+                btnEs.className = "lang-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer text-muted hover:text-carbon";
+                btnEn.setAttribute('aria-pressed', 'true');
+                btnEs.setAttribute('aria-pressed', 'false');
+            }
+
+            document.getElementById('ui-badge').textContent = t.badge;
+            document.getElementById('ui-title').textContent = t.title;
+            document.getElementById('ui-subtitle').textContent = t.subtitle;
+            document.getElementById('ui-intro').textContent = t.intro;
+            document.getElementById('ui-download-text').textContent = t.downloadBtn;
+            document.getElementById('ui-footer-download').textContent = t.footerDownload;
+            document.getElementById('ui-info-time').innerHTML = t.infoTime;
+            document.getElementById('ui-info-location').innerHTML = t.infoLocation;
+            document.getElementById('ui-info-free').textContent = t.infoFree;
+
+            document.getElementById('filter-all').textContent = t.filterAll;
+            document.getElementById('filter-posadas').textContent = t.filterPosadas;
+            document.getElementById('filter-festival').textContent = t.filterFestival;
+            document.getElementById('filter-reyes').textContent = t.filterReyes;
+            document.getElementById('ui-footer-note').textContent = t.footerNote;
+
+            renderEvents(currentFilter);
+        };
+
+        // Render event cards based on active filter and language
+        function renderEvents(filter = 'all') {
+            currentFilter = filter;
+            const t = uiText[currentLang];
+            const eventsGrid = document.getElementById('events-grid');
+            const resultsCount = document.getElementById('results-count');
+
+            eventsGrid.innerHTML = '';
+
+            const filteredEvents = filter === 'all'
+                ? eventsData
+                : eventsData.filter(event => event.category === filter);
+
+            const noun = filteredEvents.length === 1 ? t.eventSingular : t.eventPlural;
+            resultsCount.textContent = `${t.showingPrefix} ${filteredEvents.length} ${noun}`;
+
+            filteredEvents.forEach(event => {
+                const card = document.createElement('article');
+                card.className = 'event-card bg-white rounded-2xl border border-borde p-5 sm:p-6 flex flex-col justify-between shadow-sm';
+
+                const routeAccordionHTML = event.route ? `
+                    <div class="mt-4 pt-4 border-t border-borde/70">
+                        <button
+                            type="button"
+                            onclick="toggleRoute(${event.id})"
+                            aria-expanded="false"
+                            aria-controls="route-${event.id}"
+                            class="w-full flex items-center justify-between text-xs font-semibold text-cantera-dark hover:text-carbon transition-colors cursor-pointer py-1"
+                        >
+                            <span class="flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-cantera" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                                </svg>
+                                ${t.viewRoute}
+                            </span>
+                            <svg id="chevron-${event.id}" class="chevron-icon w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="route-${event.id}" class="route-content">
+                            <p class="mt-2.5 text-xs text-muted bg-arena p-3.5 rounded-xl border border-borde leading-relaxed">
+                                <span class="font-semibold text-carbon block mb-1">${t.routeHeading}</span>
+                                ${event.route}
+                            </p>
+                        </div>
+                    </div>
+                ` : '';
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Date Badge & Category Tag -->
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex flex-col items-center justify-center bg-cantera-soft border border-cantera/25 rounded-xl px-3 py-2 min-w-[64px]">
+                                <span class="font-serif text-xl sm:text-2xl font-bold text-carbon leading-none">${event.day}</span>
+                                <span class="text-[11px] font-bold tracking-widest text-cantera-dark uppercase mt-0.5">${event.month[currentLang]}</span>
+                            </div>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-arena border border-borde text-muted">
+                                ${event.categoryLabel[currentLang]}
+                            </span>
+                        </div>
+
+                        <!-- Title -->
+                        <h2 class="font-serif text-lg sm:text-xl font-bold text-carbon leading-snug mb-3">
+                            ${event.title[currentLang]}
+                        </h2>
+
+                        <!-- Time & Location -->
+                        <div class="space-y-2 mb-4 text-xs text-muted">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cantera shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="font-medium text-carbon">${event.time}</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-cantera shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span>${event.location[currentLang]}</span>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <p class="text-xs sm:text-sm text-muted leading-relaxed mb-4">
+                            ${event.description[currentLang]}
+                        </p>
+
+                        <!-- Cultural Context -->
+                        <div class="bg-cantera-soft/75 border-l-2 border-cantera rounded-r-lg p-3">
+                            <p class="text-[11px] font-semibold text-cantera-dark uppercase tracking-wider mb-1">${t.whyLabel}</p>
+                            <p class="text-xs text-muted leading-relaxed">
+                                ${event.culturalContext[currentLang]}
+                            </p>
+                        </div>
+                    </div>
+
+                    ${routeAccordionHTML}
+                `;
+
+                eventsGrid.appendChild(card);
+            });
+        }
+
+        // Toggle route accordion smoothly
+        window.toggleRoute = function(id) {
+            const content = document.getElementById(`route-${id}`);
+            const chevron = document.getElementById(`chevron-${id}`);
+            const button = content.previousElementSibling;
+            const isOpen = content.classList.contains('open');
+
+            if (isOpen) {
+                content.classList.remove('open');
+                chevron.classList.remove('rotated');
+                button.setAttribute('aria-expanded', 'false');
+            } else {
+                content.classList.add('open');
+                chevron.classList.add('rotated');
+                button.setAttribute('aria-expanded', 'true');
+            }
+        };
+
+        // Filter button event listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-carbon', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-muted', 'border', 'border-borde');
+                });
+
+                btn.classList.remove('bg-white', 'text-muted', 'border', 'border-borde');
+                btn.classList.add('bg-carbon', 'text-white', 'shadow-sm');
+
+                renderEvents(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // Initial render in Spanish
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('es');
+        });
+    </script>
+</body>
+</html>
