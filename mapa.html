@@ -53,13 +53,81 @@
         }
 
         header {
-            padding: 2.5rem 2rem 2rem 2rem;
+            padding: 2.2rem 2rem 2rem 2rem;
             text-align: center;
             position: relative;
             z-index: 10;
-            background: rgba(251, 249, 247, 0.9);
+            background: rgba(251, 249, 247, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .top-bar {
+            max-width: 1200px;
+            margin: 0 auto 0.75rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--card-bg);
+            color: var(--cantera-dark);
+            border: 1px solid var(--border-subtle);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(140, 74, 79, 0.06);
+            transition: all 0.25s ease;
+        }
+
+        .btn-back:hover {
+            background: var(--cantera-light);
+            border-color: rgba(212, 131, 132, 0.5);
+            transform: translateX(-2px);
+        }
+
+        .btn-back svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .lang-switcher {
+            display: inline-flex;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 50px;
+            padding: 0.2rem;
+            box-shadow: 0 4px 12px rgba(140, 74, 79, 0.06);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.4rem 0.85rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .lang-btn.active {
+            background-color: var(--cantera-dark);
+            color: #ffffff;
         }
 
         .logo-container {
@@ -261,38 +329,52 @@
     <div class="cursor-glow" id="cursorGlow"></div>
 
     <header>
+        <div class="top-bar">
+            <!-- Botón / flecha de regresar -->
+            <button type="button" class="btn-back" onclick="goBack()" data-i18n-aria="backAria">
+                <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                <span data-i18n="backLabel">Regresar</span>
+            </button>
+
+            <!-- Selector de idioma ES / EN -->
+            <div class="lang-switcher" role="group" aria-label="Language selector">
+                <button type="button" class="lang-btn active" id="btn-es" onclick="setLanguage('es')">ES</button>
+                <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+            </div>
+        </div>
+
         <!-- Logo integrado desde el enlace de Google Drive -->
         <div class="logo-container">
-            <img src="https://lh3.googleusercontent.com/d/14W_t-cvvkii7QIC_GDSqw7PHmVskdOLI" alt="Logo San Miguel de Allende">
+            <img src="https://lh3.googleusercontent.com/d/14W_t-cvvkii7QIC_GDSqw7PHmVskdOLI" alt="Logo San Miguel de Allende" data-i18n-alt="logoAlt">
         </div>
-        <span class="badge">Patrimonio de la Humanidad</span>
+        <span class="badge" data-i18n="badge">Patrimonio de la Humanidad</span>
         <h1>San Miguel de <span>Allende</span></h1>
-        <p class="subtitle">Descubre la magia de nuestras calles empedradas, arquitectura colonial y sitios emblemáticos a través de la cartografía oficial del municipio.</p>
+        <p class="subtitle" data-i18n="subtitle">Descubre la magia de nuestras calles empedradas, arquitectura colonial y sitios emblemáticos a través de la cartografía oficial del municipio.</p>
     </header>
 
     <main>
         <section class="map-card">
             <div class="map-image-container">
                 <!-- Imagen del mapa tomada desde el enlace de Google Drive -->
-                <img src="https://lh3.googleusercontent.com/d/1P9zY-GO3SJ-Y_XlkYDv2nB7Q2lQrqoNS" alt="Mapa Turístico de San Miguel de Allende">
+                <img src="https://lh3.googleusercontent.com/d/1P9zY-GO3SJ-Y_XlkYDv2nB7Q2lQrqoNS" alt="Mapa Turístico de San Miguel de Allende" data-i18n-alt="mapAlt">
             </div>
             <div class="map-content">
                 <div>
-                    <h2>Mapa Turístico Oficial</h2>
-                    <p>Una guía visual diseñada detalladamente para recorrer el corazón de la ciudad y planificar tu visita de la mejor manera.</p>
-                    
+                    <h2 data-i18n="cardTitle">Mapa Turístico Oficial</h2>
+                    <p data-i18n="cardDesc">Una guía visual diseñada detalladamente para recorrer el corazón de la ciudad y planificar tu visita de la mejor manera.</p>
+
                     <ul class="features-list">
                         <li>
                             <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            Sitios de interés y atractivos imperdibles
+                            <span data-i18n="feat1">Sitios de interés y atractivos imperdibles</span>
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            Código QR de eventos y actividades culturales
+                            <span data-i18n="feat2">Código QR de eventos y actividades culturales</span>
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            Directorios de servicios turísticos oficiales
+                            <span data-i18n="feat3">Directorios de servicios turísticos oficiales</span>
                         </li>
                     </ul>
                 </div>
@@ -300,17 +382,102 @@
                 <!-- Enlace al PDF proporcionado -->
                 <a href="https://35815e04-dda2-451b-82d1-6871b2e6448f.filesusr.com/ugd/80dc52_98b18d95fb7c4449a9d939d042c6fbe0.pdf" target="_blank" rel="noopener noreferrer" class="btn-download">
                     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                    Descargar Mapa Oficial (PDF)
+                    <span data-i18n="downloadBtn">Descargar Mapa Oficial (PDF)</span>
                 </a>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 San Miguel de Allende &bull; Dirección de Turismo y Fomento Económico[cite: 1]</p>
+        <p data-i18n="footer">&copy; 2026 San Miguel de Allende &bull; Dirección de Turismo y Fomento Económico</p>
     </footer>
 
     <script>
+        const translations = {
+            es: {
+                pageTitle: "Mapa de Turismo | San Miguel de Allende",
+                backLabel: "Regresar",
+                backAria: "Regresar a la página anterior",
+                logoAlt: "Logo San Miguel de Allende",
+                mapAlt: "Mapa Turístico de San Miguel de Allende",
+                badge: "Patrimonio de la Humanidad",
+                subtitle: "Descubre la magia de nuestras calles empedradas, arquitectura colonial y sitios emblemáticos a través de la cartografía oficial del municipio.",
+                cardTitle: "Mapa Turístico Oficial",
+                cardDesc: "Una guía visual diseñada detalladamente para recorrer el corazón de la ciudad y planificar tu visita de la mejor manera.",
+                feat1: "Sitios de interés y atractivos imperdibles",
+                feat2: "Código QR de eventos y actividades culturales",
+                feat3: "Directorios de servicios turísticos oficiales",
+                downloadBtn: "Descargar Mapa Oficial (PDF)",
+                footer: "&copy; 2026 San Miguel de Allende &bull; Dirección de Turismo y Fomento Económico"
+            },
+            en: {
+                pageTitle: "Tourism Map | San Miguel de Allende",
+                backLabel: "Back",
+                backAria: "Go back to the previous page",
+                logoAlt: "San Miguel de Allende Logo",
+                mapAlt: "San Miguel de Allende Official Tourism Map",
+                badge: "World Heritage Site",
+                subtitle: "Discover the magic of our cobblestone streets, colonial architecture, and iconic landmarks through the municipality's official cartography.",
+                cardTitle: "Official Tourism Map",
+                cardDesc: "A detailed visual guide designed to explore the heart of the city and plan your visit at its best.",
+                feat1: "Points of interest and must-see attractions",
+                feat2: "QR code for events and cultural activities",
+                feat3: "Official tourism service directories",
+                downloadBtn: "Download Official Map (PDF)",
+                footer: "&copy; 2026 San Miguel de Allende &bull; Tourism and Economic Development Directorate"
+            }
+        };
+
+        function goBack() {
+            if (window.history.length > 1 && document.referrer) {
+                window.history.back();
+            } else {
+                window.location.href = './';
+            }
+        }
+
+        function setLanguage(lang) {
+            const dict = translations[lang] || translations.es;
+            document.documentElement.lang = lang;
+            document.title = dict.pageTitle;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+                const key = el.getAttribute('data-i18n-alt');
+                if (dict[key]) {
+                    el.setAttribute('alt', dict[key]);
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (dict[key]) {
+                    el.setAttribute('aria-label', dict[key]);
+                }
+            });
+
+            document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+            try {
+                localStorage.setItem('vsm_map_lang', lang);
+            } catch (e) {}
+        }
+
+        (function initLanguage() {
+            let savedLang = 'es';
+            try {
+                savedLang = localStorage.getItem('vsm_map_lang') || (navigator.language && navigator.language.toLowerCase().startsWith('en') ? 'en' : 'es');
+            } catch (e) {}
+            setLanguage(savedLang);
+        })();
+
         // Animación suave de luz rosa cantera siguiendo el cursor
         const glow = document.getElementById('cursorGlow');
         let mouseX = 0, mouseY = 0;
