@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurantes y Gastronomía | Vive San Miguel</title>
-    
+
     <!-- PWA Manifest & Theme -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#A64B2A">
@@ -93,6 +93,8 @@
             background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(10px);
             border-radius: 20px;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
 
         .brand {
@@ -113,6 +115,31 @@
             font-weight: 700;
             color: var(--text-main);
             letter-spacing: -0.3px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-lang {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--accent-terracotta);
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 9px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-lang:hover {
+            background: var(--accent-terracotta);
+            color: #ffffff;
+            border-color: var(--accent-terracotta);
         }
 
         .btn-nav-home {
@@ -694,13 +721,16 @@
                 <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" class="brand-logo" onerror="this.style.display='none'">
                 <span class="brand-name">Vive San Miguel</span>
             </a>
-            <a href="https://carloschaires.github.io/vivesanmigueL/" class="btn-nav-home">Inicio</a>
+            <div class="header-actions">
+                <button type="button" class="btn-lang" id="langToggleBtn" onclick="toggleLanguage()">EN</button>
+                <a href="https://carloschaires.github.io/vivesanmigueL/" class="btn-nav-home" id="navHomeBtn">Inicio</a>
+            </div>
         </header>
 
         <!-- Admin Bar -->
         <div class="admin-bar" id="adminControls">
             <button class="btn-admin" onclick="openAddRestaurantModal()" style="background: rgba(46, 204, 113, 0.15); color: #27ae60; border-color: rgba(46, 204, 113, 0.3);">➕ Agregar Restaurante</button>
-            <button class="btn-admin" onclick="fetchRestaurantsFromCloud()" style="background: rgba(52, 168, 83, 0.1); color: #34A853; border-color: rgba(52, 168, 83, 0.3);">🔄 Sincronizar Google Sheets</button>
+            <button class="btn-admin" onclick="fetchRestaurantsFromCloud(true)" style="background: rgba(52, 168, 83, 0.1); color: #34A853; border-color: rgba(52, 168, 83, 0.3);">🔄 Sincronizar Google Sheets</button>
             <button class="btn-admin" onclick="downloadRestaurantsTemplate()">📥 Descargar Plantilla</button>
             <button class="btn-admin" onclick="document.getElementById('excelFileInput').click()">📂 Subir Masivo Excel</button>
             <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" style="display:none" onchange="handleRestaurantExcelUpload(event)">
@@ -710,8 +740,8 @@
 
         <!-- Título de la Sección -->
         <div class="section-header">
-            <h1>Restaurantes y Gastronomía</h1>
-            <p>Explora la oferta culinaria de San Miguel de Allende por tipo de comida.</p>
+            <h1 id="pageTitle">Restaurantes y Gastronomía</h1>
+            <p id="pageSubtitle">Explora la oferta culinaria de San Miguel de Allende por tipo de comida.</p>
         </div>
 
         <!-- Barra de Búsqueda -->
@@ -721,21 +751,14 @@
         </div>
 
         <!-- Filtros por Tipo de Comida -->
-        <div class="filter-container" id="filterContainer">
-            <button class="filter-btn active" onclick="filterRestaurants('todos')">Todos</button>
-            <button class="filter-btn" onclick="filterRestaurants('Mexicana')">Mexicana</button>
-            <button class="filter-btn" onclick="filterRestaurants('Italiana')">Italiana</button>
-            <button class="filter-btn" onclick="filterRestaurants('Internacional')">Internacional</button>
-            <button class="filter-btn" onclick="filterRestaurants('Pizza')">Pizza</button>
-            <button class="filter-btn" onclick="filterRestaurants('Terraza Bar')">Terraza Bar</button>
-        </div>
+        <div class="filter-container" id="filterContainer"></div>
 
         <!-- Grid de Restaurantes -->
         <div class="restaurants-grid" id="restaurantsGridContainer"></div>
 
         <!-- Footer -->
         <footer>
-            <span>Vive San Miguel — Tu Guía de Confianza</span>
+            <span id="footerText">Vive San Miguel — Tu Guía de Confianza</span>
             <button class="admin-trigger" onclick="openLoginModal()">🔒 Admin</button>
         </footer>
 
@@ -776,12 +799,20 @@
                     <input type="text" id="editName" required>
                 </div>
                 <div class="input-group">
-                    <label>Tipo de Comida</label>
+                    <label>Tipo de Comida (ES)</label>
                     <input type="text" id="editType" required placeholder="Ej. Mexicana, Italiana...">
                 </div>
                 <div class="input-group">
-                    <label>Descripción</label>
+                    <label>Cuisine Type (EN)</label>
+                    <input type="text" id="editTypeEn" placeholder="Ej. Mexican, Italian, Rooftop Bar...">
+                </div>
+                <div class="input-group">
+                    <label>Descripción (ES)</label>
                     <textarea id="editDesc" rows="3" required placeholder="Breve descripción del lugar..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Description (EN)</label>
+                    <textarea id="editDescEn" rows="3" placeholder="Short description in English..."></textarea>
                 </div>
                 <div class="input-group">
                     <label>Teléfono</label>
@@ -842,113 +873,209 @@
         </div>
     </div>
 
-    <!-- FORMULARIO OCULTO PARA ENVÍO INVISIBLE A GOOGLE SHEETS (SIN BLOQUEO CORS NI DEMORAS) -->
+    <!-- FORMULARIO OCULTO PARA ENVÍO INVISIBLE A GOOGLE SHEETS -->
     <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
-    <form id="sheetsSyncForm" action="https://script.google.com/macros/s/AKfycbxc0T_ttqk7lXsu9hXpCa13Co3WsMzO_TVd1l0mplTZ2EEfnPhsS581Ny_4_lCOmEnuTw/exec" method="POST" target="hidden_iframe" style="display:none;">
+    <form id="sheetsSyncForm" action="https://script.google.com/macros/s/AKfycbwe--4tfp2OFUMtXy-3PAtx2XrwZAMo2rKo0wuUzWd5_1Q3tb45ubnZ5Ev2YV5u3JX_Fg/exec?lang=es" method="POST" target="hidden_iframe" style="display:none;">
         <input type="hidden" name="payload" id="formPayloadInput">
     </form>
 
     <script>
         const AUTH_USER = "vivesanmiguel";
         const AUTH_PASS = "c4rl0s1107";
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxc0T_ttqk7lXsu9hXpCa13Co3WsMzO_TVd1l0mplTZ2EEfnPhsS581Ny_4_lCOmEnuTw/exec";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwe--4tfp2OFUMtXy-3PAtx2XrwZAMo2rKo0wuUzWd5_1Q3tb45ubnZ5Ev2YV5u3JX_Fg/exec";
+        const FALLBACK_IMG = "https://images.unsplash.com/photo-1555396273-367ea4eb4db5";
 
+        const UI_TEXT = {
+            es: {
+                docTitle: "Restaurantes y Gastronomía | Vive San Miguel",
+                home: "Inicio",
+                langBtn: "EN",
+                title: "Restaurantes y Gastronomía",
+                subtitle: "Explora la oferta culinaria de San Miguel de Allende por tipo de comida.",
+                searchPlaceholder: "Busca por nombre o tipo de cocina...",
+                empty: "No se encontraron restaurantes con esa búsqueda.",
+                loading: "Cargando restaurantes...",
+                footer: "Vive San Miguel — Tu Guía de Confianza",
+                map: "Mapa",
+                web: "Sitio Web",
+                reserve: "Reservar / OpenTable",
+                synced: "Sincronizado",
+                updating: "Actualizando...",
+                saving: "Guardando en Sheets...",
+                offline: "Modo offline",
+                filters: [
+                    { value: "todos", label: "Todos" },
+                    { value: "Mexicana", label: "Mexicana" },
+                    { value: "Italiana", label: "Italiana" },
+                    { value: "Internacional", label: "Internacional" },
+                    { value: "Pizza", label: "Pizza" },
+                    { value: "Terraza Bar", label: "Terraza Bar" }
+                ]
+            },
+            en: {
+                docTitle: "Restaurants & Dining | Vive San Miguel",
+                home: "Home",
+                langBtn: "ES",
+                title: "Restaurants & Dining",
+                subtitle: "Explore San Miguel de Allende's culinary scene by cuisine type.",
+                searchPlaceholder: "Search by name or cuisine type...",
+                empty: "No restaurants matched your search.",
+                loading: "Loading restaurants...",
+                footer: "Vive San Miguel — Your Trusted Guide",
+                map: "Map",
+                web: "Website",
+                reserve: "Book / OpenTable",
+                synced: "Synced",
+                updating: "Updating...",
+                saving: "Saving to Sheets...",
+                offline: "Offline mode",
+                filters: [
+                    { value: "todos", label: "All" },
+                    { value: "Mexicana", label: "Mexican" },
+                    { value: "Italiana", label: "Italian" },
+                    { value: "Internacional", label: "International" },
+                    { value: "Pizza", label: "Pizza" },
+                    { value: "Terraza Bar", label: "Rooftop Bar" }
+                ]
+            }
+        };
+
+        let currentLang = localStorage.getItem('sma_lang') === 'en' ? 'en' : 'es';
         let cloudRestaurantsCache = [];
         let currentFilter = 'todos';
         let currentEditingKey = null;
 
-        // Carga INSTANTÁNEA desde caché local + sincronización en segundo plano
+        function getStorageKey(lang) {
+            return lang === 'en' ? 'sma_restaurants_data_en' : 'sma_restaurants_data';
+        }
+
+        function sanitizeImageUrl(url) {
+            if (!url) return null;
+            const s = String(url).trim();
+            if (!s || s.startsWith('data:image/') || s.includes('REPLACE_WITH_PUBLIC_URL')) return null;
+            return s;
+        }
+
+        function normalizeImages(rawImages) {
+            let imgs = rawImages;
+            if (typeof imgs === 'string') {
+                try { imgs = JSON.parse(imgs); } catch (e) { imgs = imgs.split(',').map(s => s.trim()); }
+            }
+            if (!Array.isArray(imgs)) imgs = [imgs];
+            const clean = imgs.map(sanitizeImageUrl).filter(Boolean);
+            return clean.length > 0 ? clean : [FALLBACK_IMG];
+        }
+
+        function applyLanguageUI() {
+            const t = UI_TEXT[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = t.docTitle;
+            document.getElementById('navHomeBtn').textContent = t.home;
+            document.getElementById('langToggleBtn').textContent = t.langBtn;
+            document.getElementById('pageTitle').textContent = t.title;
+            document.getElementById('pageSubtitle').textContent = t.subtitle;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('footerText').textContent = t.footer;
+
+            const filterContainer = document.getElementById('filterContainer');
+            filterContainer.innerHTML = t.filters.map(f =>
+                `<button type="button" class="filter-btn ${currentFilter === f.value ? 'active' : ''}" onclick="filterRestaurants('${f.value}')">${f.label}</button>`
+            ).join('');
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            localStorage.setItem('sma_lang', currentLang);
+            applyLanguageUI();
+            initApp();
+        }
+
         function initApp() {
-            const localData = localStorage.getItem('sma_restaurants_data');
+            applyLanguageUI();
+            const storageKey = getStorageKey(currentLang);
+            const localData = localStorage.getItem(storageKey);
+            const container = document.getElementById('restaurantsGridContainer');
+
             if (localData) {
                 try {
                     cloudRestaurantsCache = JSON.parse(localData);
-                    renderRestaurants(currentFilter, '');
-                } catch(e) {
+                    renderRestaurants(currentFilter, document.getElementById('searchInput')?.value || '');
+                } catch (e) {
                     cloudRestaurantsCache = [];
-                    const container = document.getElementById('restaurantsGridContainer');
-                    if (container) {
-                        container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">Cargando restaurantes...</p>`;
-                    }
+                    if (container) container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">${UI_TEXT[currentLang].loading}</p>`;
                 }
             } else {
-                const container = document.getElementById('restaurantsGridContainer');
-                if (container) {
-                    container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">Cargando restaurantes...</p>`;
-                }
+                cloudRestaurantsCache = [];
+                if (container) container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">${UI_TEXT[currentLang].loading}</p>`;
             }
-            // Sincronización en segundo plano (no bloquea la interfaz)
-            fetchRestaurantsFromCloud();
+            fetchRestaurantsFromCloud(false);
         }
 
-        async function fetchRestaurantsFromCloud() {
+        async function fetchRestaurantsFromCloud(forceRender = false) {
+            const t = UI_TEXT[currentLang];
             const statusEl = document.getElementById('syncStatus');
-            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Actualizando...`;
+            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t.updating}`;
 
             try {
-                const response = await fetch(GOOGLE_SCRIPT_URL, { cache: 'no-store' });
+                const url = `${GOOGLE_SCRIPT_URL}?lang=${currentLang}`;
+                const response = await fetch(url, { cache: 'no-store' });
                 const cloudData = await response.json();
-                
+
                 if (Array.isArray(cloudData) && cloudData.length > 0) {
-                    const newCache = cloudData.map(item => {
-                        let imgs = item.images;
-                        if (typeof imgs === 'string') {
-                            try { imgs = JSON.parse(imgs); } catch(e) { imgs = imgs.split(',').map(s => s.trim()); }
-                        }
-                        if (!Array.isArray(imgs)) imgs = ['https://images.unsplash.com/photo-1555396273-367ea4eb4db5'];
-                        imgs = imgs.filter(i => i && String(i).trim() !== '');
+                    const newCache = cloudData.map(item => ({
+                        key: item.key || 'rest_' + Math.random().toString(36).substring(2, 7),
+                        name: item.name || 'Restaurante SMA',
+                        type: item.type || 'Internacional',
+                        type_en: item.type_en || item.type || 'International',
+                        desc: item.desc || '',
+                        desc_en: item.desc_en || item.desc || '',
+                        phone: item.phone || '',
+                        address: item.address || '',
+                        maps: item.maps || '#',
+                        web: item.web || '#',
+                        opentable: item.opentable || '',
+                        whatsapp: item.whatsapp || '',
+                        instagram: item.instagram || '',
+                        images: normalizeImages(item.images)
+                    }));
 
-                        return {
-                            key: item.key || 'rest_' + Math.random().toString(36).substring(2, 7),
-                            name: item.name || 'Restaurante SMA',
-                            type: item.type || 'Internacional',
-                            desc: item.desc || '',
-                            phone: item.phone || '',
-                            address: item.address || '',
-                            maps: item.maps || '#',
-                            web: item.web || '#',
-                            opentable: item.opentable || '',
-                            whatsapp: item.whatsapp || '',
-                            instagram: item.instagram || '',
-                            images: imgs
-                        };
-                    });
-
-                    // Solo re-renderiza si los datos realmente cambiaron
+                    const storageKey = getStorageKey(currentLang);
                     const oldJson = JSON.stringify(cloudRestaurantsCache);
                     const newJson = JSON.stringify(newCache);
-                    if (oldJson !== newJson) {
+                    if (forceRender || oldJson !== newJson) {
                         cloudRestaurantsCache = newCache;
-                        localStorage.setItem('sma_restaurants_data', newJson);
+                        localStorage.setItem(storageKey, newJson);
                         renderRestaurants(currentFilter, document.getElementById('searchInput')?.value || '');
                     }
                 }
-                if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> Sincronizado`;
+                if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${t.synced}`;
             } catch (error) {
-                console.warn("Usando respaldo local por error de red:", error);
-                if (statusEl) statusEl.innerHTML = `<i class="fas fa-wifi"></i> Modo offline`;
+                console.warn("Usando respaldo local:", error);
+                if (statusEl) statusEl.innerHTML = `<i class="fas fa-wifi"></i> ${t.offline}`;
             }
         }
 
         function pushDataToGoogleSheets(restaurantsArray) {
-            // Protección: no sobrescribir la nube con un arreglo vacío si ya hay datos
             if ((!restaurantsArray || restaurantsArray.length === 0) && cloudRestaurantsCache.length > 0) {
                 console.warn("Intento de enviar datos vacíos bloqueado por seguridad.");
                 return;
             }
 
+            const t = UI_TEXT[currentLang];
             cloudRestaurantsCache = [...restaurantsArray];
-            localStorage.setItem('sma_restaurants_data', JSON.stringify(cloudRestaurantsCache));
+            localStorage.setItem(getStorageKey(currentLang), JSON.stringify(cloudRestaurantsCache));
             renderRestaurants(currentFilter, document.getElementById('searchInput')?.value || '');
 
             const statusEl = document.getElementById('syncStatus');
-            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Guardando en Sheets...`;
+            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t.saving}`;
 
             const payload = cloudRestaurantsCache.map(item => ({
                 key: item.key,
                 name: item.name,
                 type: item.type,
+                type_en: item.type_en || item.type,
                 desc: item.desc,
+                desc_en: item.desc_en || item.desc,
                 phone: item.phone,
                 address: item.address,
                 maps: item.maps,
@@ -956,14 +1083,16 @@
                 opentable: item.opentable || '',
                 whatsapp: item.whatsapp || '',
                 instagram: item.instagram || '',
-                images: JSON.stringify(item.images)
+                images: JSON.stringify(normalizeImages(item.images))
             }));
 
+            const form = document.getElementById('sheetsSyncForm');
+            form.action = `${GOOGLE_SCRIPT_URL}?lang=${currentLang}`;
             document.getElementById('formPayloadInput').value = JSON.stringify(payload);
-            document.getElementById('sheetsSyncForm').submit();
+            form.submit();
 
             setTimeout(() => {
-                if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> Sincronizado`;
+                if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${t.synced}`;
             }, 1500);
         }
 
@@ -976,8 +1105,7 @@
 
         function filterRestaurants(type) {
             currentFilter = type;
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            applyLanguageUI();
             const query = document.getElementById('searchInput').value;
             renderRestaurants(type, query);
         }
@@ -992,95 +1120,79 @@
             const container = document.getElementById('restaurantsGridContainer');
             if (!container) return;
 
-            let filtered = filter === 'todos' ? cloudRestaurantsCache : cloudRestaurantsCache.filter(r => r.type === filter);
+            const t = UI_TEXT[currentLang];
+            let filtered = filter === 'todos'
+                ? cloudRestaurantsCache
+                : cloudRestaurantsCache.filter(r => r.type === filter);
 
             if (searchQuery && searchQuery.trim() !== '') {
                 const q = searchQuery.toLowerCase();
-                filtered = filtered.filter(r => 
-                    (r.name && r.name.toLowerCase().includes(q)) || 
-                    (r.type && r.type.toLowerCase().includes(q)) || 
-                    (r.desc && r.desc.toLowerCase().includes(q))
+                filtered = filtered.filter(r =>
+                    (r.name && r.name.toLowerCase().includes(q)) ||
+                    (r.type && r.type.toLowerCase().includes(q)) ||
+                    (r.type_en && r.type_en.toLowerCase().includes(q)) ||
+                    (r.desc && r.desc.toLowerCase().includes(q)) ||
+                    (r.desc_en && r.desc_en.toLowerCase().includes(q))
                 );
             }
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">No se encontraron restaurantes con esa búsqueda.</p>`;
+                container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">${t.empty}</p>`;
                 return;
             }
 
-            // Construimos todo el HTML de una sola vez (mucho más rápido que += en bucle)
             let html = '';
             for (let i = 0; i < filtered.length; i++) {
                 const r = filtered[i];
-                let imgList = r.images;
-                if (typeof imgList === 'string') {
-                    try { imgList = JSON.parse(imgList); } catch(e) { imgList = imgList.split(',').map(s => s.trim()); }
-                }
-                if (!Array.isArray(imgList) || imgList.length === 0) {
-                    imgList = ['https://images.unsplash.com/photo-1555396273-367ea4eb4db5'];
-                }
+                const imgList = normalizeImages(r.images);
+                const displayType = currentLang === 'en' ? (r.type_en || r.type) : r.type;
+                const displayDesc = currentLang === 'en' ? (r.desc_en || r.desc) : r.desc;
 
-                let slidesHtml = '';
-                for (let idx = 0; idx < imgList.length; idx++) {
-                    const cleanImg = String(imgList[idx]).trim();
-                    slidesHtml += `<div class="carousel-slide"><img src="${cleanImg}" alt="${r.name} foto ${idx+1}" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5'"></div>`;
-                }
+                const slidesHtml = imgList.map((cleanImg, idx) =>
+                    `<div class="carousel-slide"><img src="${cleanImg}" alt="${r.name} foto ${idx + 1}" loading="lazy" decoding="async" onerror="this.src='${FALLBACK_IMG}'"></div>`
+                ).join('');
 
-                const webButtonHtml = (r.web && r.web !== '#') ? `
-                    <a href="${r.web}" target="_blank" rel="noopener noreferrer" class="btn-action web">
-                        <i class="fas fa-globe"></i> Sitio Web
-                    </a>
-                ` : '';
+                const webButtonHtml = (r.web && r.web !== '#')
+                    ? `<a href="${r.web}" target="_blank" rel="noopener noreferrer" class="btn-action web"><i class="fas fa-globe"></i> ${t.web}</a>`
+                    : '';
 
-                const opentableButtonHtml = (r.opentable && r.opentable.trim() !== '') ? `
-                    <a href="${r.opentable}" target="_blank" rel="noopener noreferrer" class="btn-action opentable">
-                        <i class="fas fa-chair"></i> Reservar / OpenTable
-                    </a>
-                ` : '';
+                const opentableButtonHtml = (r.opentable && r.opentable.trim() !== '')
+                    ? `<a href="${r.opentable}" target="_blank" rel="noopener noreferrer" class="btn-action opentable"><i class="fas fa-chair"></i> ${t.reserve}</a>`
+                    : '';
 
-                const whatsappButtonHtml = (r.whatsapp && r.whatsapp.trim() !== '') ? `
-                    <a href="${r.whatsapp}" target="_blank" rel="noopener noreferrer" class="btn-action whatsapp">
-                        <i class="fab fa-whatsapp"></i> WhatsApp
-                    </a>
-                ` : '';
+                const whatsappButtonHtml = (r.whatsapp && r.whatsapp.trim() !== '')
+                    ? `<a href="${r.whatsapp}" target="_blank" rel="noopener noreferrer" class="btn-action whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>`
+                    : '';
 
-                const instagramButtonHtml = (r.instagram && r.instagram.trim() !== '') ? `
-                    <a href="${r.instagram}" target="_blank" rel="noopener noreferrer" class="btn-action instagram">
-                        <i class="fab fa-instagram"></i> Instagram
-                    </a>
-                ` : '';
+                const instagramButtonHtml = (r.instagram && r.instagram.trim() !== '')
+                    ? `<a href="${r.instagram}" target="_blank" rel="noopener noreferrer" class="btn-action instagram"><i class="fab fa-instagram"></i> Instagram</a>`
+                    : '';
 
                 html += `
                     <div class="restaurant-card" id="card-${r.key}">
                         <div class="carousel-container">
-                            <span class="type-badge">${r.type || ''}</span>
+                            <span class="type-badge">${displayType || ''}</span>
                             <div class="carousel-slides" id="slides-${r.key}">
                                 ${slidesHtml}
                             </div>
                             ${imgList.length > 1 ? `
-                                <button class="carousel-btn prev" onclick="moveSlide('${r.key}', -1)"><i class="fas fa-chevron-left"></i></button>
-                                <button class="carousel-btn next" onclick="moveSlide('${r.key}', 1)"><i class="fas fa-chevron-right"></i></button>
+                                <button type="button" class="carousel-btn prev" onclick="moveSlide('${r.key}', -1)"><i class="fas fa-chevron-left"></i></button>
+                                <button type="button" class="carousel-btn next" onclick="moveSlide('${r.key}', 1)"><i class="fas fa-chevron-right"></i></button>
                             ` : ''}
                         </div>
                         <div class="restaurant-body">
                             <div>
                                 <h3 class="restaurant-name">${r.name || ''}</h3>
-                                <p class="restaurant-desc">${r.desc || ''}</p>
+                                <p class="restaurant-desc">${displayDesc || ''}</p>
                                 <div class="restaurant-meta">
-                                    <div class="meta-item">
-                                        <i class="fas fa-phone-alt"></i> <span>${r.phone || ''}</span>
-                                    </div>
-                                    <a href="${r.maps || '#'}" target="_blank" rel="noopener noreferrer" class="meta-item">
-                                        <i class="fas fa-map-marker-alt"></i> <span>${r.address || ''}</span>
-                                    </a>
+                                    <div class="meta-item"><i class="fas fa-phone-alt"></i> <span>${r.phone || ''}</span></div>
+                                    <a href="${r.maps || '#'}" target="_blank" rel="noopener noreferrer" class="meta-item"><i class="fas fa-map-marker-alt"></i> <span>${r.address || ''}</span></a>
                                 </div>
                             </div>
                             <div>
                                 <div class="restaurant-actions">
                                     <div class="action-row">
-                                        <a href="${r.maps || '#'}" target="_blank" rel="noopener noreferrer" class="btn-action map">
-                                            <i class="fas fa-directions"></i> Mapa
-                                        </a>
+                                        <a href="${r.maps || '#'}" target="_blank" rel="noopener noreferrer" class="btn-action map"><i class="fas fa-directions"></i> ${t.map}</a>
                                         ${webButtonHtml}
                                     </div>
                                     ${opentableButtonHtml}
@@ -1091,8 +1203,8 @@
                                 </div>
                                 ${isLogged ? `
                                     <div style="display: flex; gap: 6px; margin-top: 10px;">
-                                        <button class="btn-admin" style="flex: 1;" onclick="openEditRestaurantModal('${r.key}')">✏️ Editar</button>
-                                        <button class="btn-admin" style="flex: 1; border-color: #c0392b; color: #c0392b;" onclick="deleteRestaurant('${r.key}')">🗑️ Eliminar</button>
+                                        <button type="button" class="btn-admin" style="flex: 1;" onclick="openEditRestaurantModal('${r.key}')">✏️ Editar</button>
+                                        <button type="button" class="btn-admin" style="flex: 1; border-color: #c0392b; color: #c0392b;" onclick="deleteRestaurant('${r.key}')">🗑️ Eliminar</button>
                                     </div>
                                 ` : ''}
                             </div>
@@ -1101,7 +1213,6 @@
                 `;
             }
 
-            // Una sola escritura al DOM → mucho más rápido
             container.innerHTML = html;
         }
 
@@ -1109,30 +1220,21 @@
         function moveSlide(key, direction) {
             if (!slideIndices[key]) slideIndices[key] = 0;
             const r = cloudRestaurantsCache.find(el => el.key === key);
-            if (!r || !r.images) return;
-            let imgList = r.images;
-            if (typeof imgList === 'string') {
-                try { imgList = JSON.parse(imgList); } catch(e) { imgList = imgList.split(',').map(s => s.trim()); }
-            }
+            if (!r) return;
+            const imgList = normalizeImages(r.images);
 
             slideIndices[key] += direction;
             if (slideIndices[key] >= imgList.length) slideIndices[key] = 0;
             if (slideIndices[key] < 0) slideIndices[key] = imgList.length - 1;
 
             const slider = document.getElementById(`slides-${key}`);
-            if (slider) {
-                slider.style.transform = `translateX(-${slideIndices[key] * 100}%)`;
-            }
+            if (slider) slider.style.transform = `translateX(-${slideIndices[key] * 100}%)`;
         }
 
         function convertImageFile(event, targetInputId) {
             const file = event.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(uploadEvent) {
-                document.getElementById(targetInputId).value = uploadEvent.target.result;
-            };
-            reader.readAsDataURL(file);
+            alert('Para evitar que la hoja se sature, pega una URL pública (Drive / CDN) en lugar de Base64.');
         }
 
         function openLoginModal() {
@@ -1174,7 +1276,9 @@
             document.getElementById('editRestKey').value = '';
             document.getElementById('editName').value = '';
             document.getElementById('editType').value = 'Internacional';
+            document.getElementById('editTypeEn').value = 'International';
             document.getElementById('editDesc').value = '';
+            document.getElementById('editDescEn').value = '';
             document.getElementById('editPhone').value = '';
             document.getElementById('editAddress').value = '';
             document.getElementById('editMaps').value = '';
@@ -1194,25 +1298,23 @@
             currentEditingKey = key;
             document.getElementById('editModalTitle').innerText = 'Editar Restaurante';
             document.getElementById('editRestKey').value = key;
-            document.getElementById('editName').value = r.name;
-            document.getElementById('editType').value = r.type;
-            document.getElementById('editDesc').value = r.desc;
-            document.getElementById('editPhone').value = r.phone;
-            document.getElementById('editAddress').value = r.address;
-            document.getElementById('editMaps').value = r.maps;
-            document.getElementById('editWeb').value = r.web;
+            document.getElementById('editName').value = r.name || '';
+            document.getElementById('editType').value = r.type || '';
+            document.getElementById('editTypeEn').value = r.type_en || r.type || '';
+            document.getElementById('editDesc').value = r.desc || '';
+            document.getElementById('editDescEn').value = r.desc_en || r.desc || '';
+            document.getElementById('editPhone').value = r.phone || '';
+            document.getElementById('editAddress').value = r.address || '';
+            document.getElementById('editMaps').value = r.maps || '';
+            document.getElementById('editWeb').value = r.web || '#';
             document.getElementById('editOpenTable').value = r.opentable || '';
             document.getElementById('editWhatsapp').value = r.whatsapp || '';
             document.getElementById('editInstagram').value = r.instagram || '';
-            
-            let imgList = r.images;
-            if (typeof imgList === 'string') {
-                try { imgList = JSON.parse(imgList); } catch(e) { imgList = imgList.split(',').map(s => s.trim()); }
-            }
 
-            document.getElementById('editImg1').value = (imgList && imgList[0]) ? imgList[0] : '';
-            document.getElementById('editImg2').value = (imgList && imgList[1]) ? imgList[1] : '';
-            document.getElementById('editImg3').value = (imgList && imgList[2]) ? imgList[2] : '';
+            const imgList = normalizeImages(r.images);
+            document.getElementById('editImg1').value = imgList[0] || '';
+            document.getElementById('editImg2').value = imgList[1] || '';
+            document.getElementById('editImg3').value = imgList[2] || '';
             document.getElementById('editModal').classList.add('active');
         }
 
@@ -1224,7 +1326,9 @@
                 key: currentEditingKey ? currentEditingKey : 'rest_' + Math.random().toString(36).substring(2, 9),
                 name: document.getElementById('editName').value,
                 type: document.getElementById('editType').value,
+                type_en: document.getElementById('editTypeEn').value || document.getElementById('editType').value,
                 desc: document.getElementById('editDesc').value,
+                desc_en: document.getElementById('editDescEn').value || document.getElementById('editDesc').value,
                 phone: document.getElementById('editPhone').value,
                 address: document.getElementById('editAddress').value,
                 maps: document.getElementById('editMaps').value,
@@ -1236,7 +1340,7 @@
                     document.getElementById('editImg1').value,
                     document.getElementById('editImg2').value,
                     document.getElementById('editImg3').value
-                ].filter(img => img && img.trim() !== '')
+                ].map(sanitizeImageUrl).filter(Boolean)
             };
 
             let updatedList = [...cloudRestaurantsCache];
@@ -1254,7 +1358,7 @@
 
         function deleteRestaurant(key) {
             if (confirm("¿Estás seguro de eliminar este restaurante?")) {
-                let updatedList = cloudRestaurantsCache.filter(r => r.key !== key);
+                const updatedList = cloudRestaurantsCache.filter(r => r.key !== key);
                 pushDataToGoogleSheets(updatedList);
             }
         }
@@ -1264,7 +1368,9 @@
                 key: el.key,
                 name: el.name,
                 type: el.type,
+                type_en: el.type_en || el.type,
                 desc: el.desc,
+                desc_en: el.desc_en || el.desc,
                 phone: el.phone,
                 address: el.address,
                 maps: el.maps,
@@ -1272,48 +1378,42 @@
                 opentable: el.opentable || '',
                 whatsapp: el.whatsapp || '',
                 instagram: el.instagram || '',
-                images: Array.isArray(el.images) ? JSON.stringify(el.images) : el.images
+                images: JSON.stringify(normalizeImages(el.images))
             }));
             const worksheet = XLSX.utils.json_to_sheet(flatData);
             const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, "Restaurantes");
-            XLSX.writeFile(workbook, "plantilla_restaurantes_vivesanmiguel.xlsx");
+            XLSX.utils.book_append_sheet(workbook, worksheet, currentLang === 'en' ? "Gastronomy" : "Restaurantes");
+            XLSX.writeFile(workbook, currentLang === 'en' ? "gastronomia_en_vivesanmiguel.xlsx" : "plantilla_restaurantes_vivesanmiguel.xlsx");
         }
 
         function handleRestaurantExcelUpload(e) {
             const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(evt) {
+            reader.onload = function (evt) {
                 try {
                     const dataArr = new Uint8Array(evt.target.result);
                     const workbook = XLSX.read(dataArr, { type: 'array' });
                     const sheet = workbook.Sheets[workbook.SheetNames[0]];
                     const json = XLSX.utils.sheet_to_json(sheet);
                     if (json.length > 0) {
-                        let updatedList = [...cloudRestaurantsCache];
-                        json.forEach((row, idx) => {
-                            if (idx < updatedList.length) {
-                                if (row.name) updatedList[idx].name = row.name;
-                                if (row.type) updatedList[idx].type = row.type;
-                                if (row.desc) updatedList[idx].desc = row.desc;
-                                if (row.phone) updatedList[idx].phone = row.phone;
-                                if (row.address) updatedList[idx].address = row.address;
-                                if (row.maps) updatedList[idx].maps = row.maps;
-                                if (row.web) updatedList[idx].web = row.web;
-                                if (row.opentable) updatedList[idx].opentable = row.opentable;
-                                if (row.whatsapp) updatedList[idx].whatsapp = row.whatsapp;
-                                if (row.instagram) updatedList[idx].instagram = row.instagram;
-                                if (row.images) {
-                                    try {
-                                        updatedList[idx].images = typeof row.images === 'string' ? JSON.parse(row.images) : row.images;
-                                    } catch(e) {
-                                        updatedList[idx].images = [row.images];
-                                    }
-                                }
-                            }
-                        });
-                        pushDataToGoogleSheets(updatedList);
+                        const mapped = json.map(row => ({
+                            key: row.key || 'rest_' + Math.random().toString(36).substring(2, 9),
+                            name: row.name || 'Restaurante SMA',
+                            type: row.type || 'Internacional',
+                            type_en: row.type_en || row.type || 'International',
+                            desc: row.desc || '',
+                            desc_en: row.desc_en || row.desc || '',
+                            phone: row.phone || '',
+                            address: row.address || '',
+                            maps: row.maps || '#',
+                            web: row.web || '#',
+                            opentable: row.opentable || '',
+                            whatsapp: row.whatsapp || '',
+                            instagram: row.instagram || '',
+                            images: normalizeImages(row.images)
+                        }));
+                        pushDataToGoogleSheets(mapped);
                         alert('¡Importación masiva completada y enviada a Google Sheets!');
                     }
                 } catch (err) {
@@ -1371,12 +1471,12 @@
                 this.color = 'rgba(166, 75, 42, 0.18)';
             }
             update() {
-                let dx = mouseX - this.x;
-                let dy = mouseY - this.y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-                let maxDistance = 150;
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const maxDistance = 150;
                 if (distance < maxDistance) {
-                    let force = (maxDistance - distance) / maxDistance;
+                    const force = (maxDistance - distance) / maxDistance;
                     this.x -= (dx / distance) * force * this.density * 0.4;
                     this.y -= (dy / distance) * force * this.density * 0.4;
                 } else {
@@ -1398,7 +1498,6 @@
 
         function initParticles() {
             particles = [];
-            // Menos partículas = página más ligera y fluida (especialmente en móviles)
             const count = Math.min(Math.floor((width * height) / 22000), 80);
             for (let i = 0; i < count; i++) particles.push(new Particle());
         }
