@@ -70,11 +70,18 @@ nav {
 .brand:hover { border-color: var(--cantera); transform: translateY(-2px); }
 .brand img { height: 34px; width: auto; object-fit: contain; }
 .brand span { font-size: 0.85rem; font-weight: 700; color: var(--stone); }
-.nav-actions { display: flex; align-items: center; gap: 12px; }
+.nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn-lang {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--cantera); background: var(--surface); border: 1px solid var(--cantera);
+  padding: 10px 16px; border-radius: 100px; cursor: pointer; transition: all 0.25s ease;
+}
+.btn-lang:hover, .btn-lang.is-en { background: var(--cantera); color: #fff; border-color: var(--cantera); }
 .nav-back {
   display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); text-decoration: none;
   padding: 10px 20px; border: 1px solid var(--stone); border-radius: 100px; transition: all 0.3s ease; background: var(--surface);
+  cursor: pointer;
 }
 .nav-back:hover { background: var(--stone); color: #fff; transform: translateY(-2px); }
 .nav-back svg { width: 14px; height: 14px; }
@@ -88,7 +95,6 @@ nav {
 .nav-social.ig:hover { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #bc1888); color: #fff; border-color: transparent; }
 .nav-social.tk:hover { background: #111; color: #fff; border-color: transparent; }
 
-/* Admin Control Bar */
 .admin-bar {
   display: none; justify-content: center; align-items: center; gap: 12px; margin-bottom: 30px;
   background: var(--surface); padding: 12px; border-radius: 14px; border: 1px solid var(--border);
@@ -253,7 +259,6 @@ nav {
 }
 .admin-trigger:hover { opacity: 1; color: var(--cantera); background: rgba(184, 107, 92, 0.05); }
 
-/* Modales */
 .modal-overlay {
   position: fixed; inset: 0; background: rgba(44, 36, 34, 0.5); backdrop-filter: blur(5px);
   display: flex; align-items: center; justify-content: center; padding: 1.5rem; z-index: 1000;
@@ -279,10 +284,7 @@ nav {
   font-family: 'Outfit', sans-serif; font-size: 0.9rem; background: var(--paper); color: var(--stone); outline: none;
 }
 .input-group input:focus, .input-group textarea:focus { border-color: var(--cantera); background: #ffffff; }
-
-.image-input-box {
-  display: flex; gap: 8px; align-items: center;
-}
+.image-input-box { display: flex; gap: 8px; align-items: center; }
 .image-input-box input[type="text"] { flex: 1; }
 .image-input-box input[type="file"] { display: none; }
 .btn-upload-file {
@@ -290,7 +292,6 @@ nav {
   padding: 0.8rem 1rem; border-radius: 10px; font-weight: 600; font-size: 0.8rem; cursor: pointer; white-space: nowrap; transition: all 0.3s;
 }
 .btn-upload-file:hover { background: var(--cantera); color: #fff; }
-
 .btn-modal-save {
   background: var(--cantera); color: #ffffff; border: none; width: 100%; padding: 0.9rem;
   border-radius: 30px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: background 0.3s ease; margin-top: 0.5rem;
@@ -310,57 +311,57 @@ nav {
       <span>Vive San Miguel</span>
     </a>
     <div class="nav-actions">
-      <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="nav-back">
+      <button type="button" class="btn-lang" id="langToggleBtn" onclick="toggleLanguage()" title="Cambiar idioma / Switch language">
+        <i class="fas fa-globe"></i> <span id="langLabel">ES / EN</span>
+      </button>
+      <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="nav-back" id="navBackBtn" onclick="goBackPrevious(event)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Inicio
+        <span id="backLabel">Regresar</span>
       </a>
       <div class="nav-socials">
-        <a href="https://www.instagram.com/sanmiigueldeallende/?igsh=MXd1dW5menJ0ajJ3dQ==" target="_blank" class="nav-social ig" title="Instagram">IG</a>
-        <a href="https://www.tiktok.com/@vivesanmiguel.com?is_from_webapp=1&sender_device=pc" target="_blank" class="nav-social tk" title="TikTok">TikTok</a>
+        <a href="https://www.instagram.com/sanmiigueldeallende/?igsh=MXd1dW5menJ0ajJ3dQ==" target="_blank" rel="noopener" class="nav-social ig" title="Instagram">IG</a>
+        <a href="https://www.tiktok.com/@vivesanmiguel.com?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" class="nav-social tk" title="TikTok">TikTok</a>
       </div>
     </div>
   </nav>
 
-  <!-- Admin Controls Bar -->
   <div class="admin-bar" id="adminControls">
-    <button class="btn-admin-action" onclick="openAddModal()"><i class="fas fa-plus"></i> Agregar Viñedo</button>
-    <button class="btn-admin-action" onclick="fetchDataFromCloud()"><i class="fas fa-sync"></i> Sincronizar Sheets</button>
+    <button type="button" class="btn-admin-action" onclick="openAddModal()"><i class="fas fa-plus"></i> Agregar Viñedo</button>
+    <button type="button" class="btn-admin-action" onclick="fetchDataFromCloud()"><i class="fas fa-sync"></i> Sincronizar Sheets</button>
     <span class="sync-status" id="syncStatus"><i class="fas fa-check-circle"></i> Sincronizado</span>
-    <button class="btn-admin-action" onclick="logoutAdmin()" style="border-color: #c0392b; color: #c0392b;">Cerrar Sesión</button>
+    <button type="button" class="btn-admin-action" onclick="logoutAdmin()" style="border-color: #c0392b; color: #c0392b;">Cerrar Sesión</button>
   </div>
 
   <header class="intro">
-    <div class="eyebrow">Ruta Enológica Oficial</div>
-    <h1>Viñedos de San Miguel de Allende</h1>
-    <p>Catálogo de vinícolas oficiales de la región con direcciones y contactos verificados. Arquitectura, gastronomía y enoturismo de clase mundial.</p>
+    <div class="eyebrow" id="eyebrowText">Ruta Enológica Oficial</div>
+    <h1 id="pageTitle">Viñedos de San Miguel de Allende</h1>
+    <p id="pageSubtitle">Catálogo de vinícolas oficiales de la región con direcciones y contactos verificados. Arquitectura, gastronomía y enoturismo de clase mundial.</p>
   </header>
 
-  <!-- Grid Dinámico -->
   <div class="grid" id="vineyardsGridContainer"></div>
 
   <div class="cta">
     <div>
-      <h3>¿Listo para descubrir más?</h3>
-      <p>Explora el catálogo completo de sitios de interés en San Miguel de Allende.</p>
+      <h3 id="ctaTitle">¿Listo para descubrir más?</h3>
+      <p id="ctaDesc">Explora el catálogo completo de sitios de interés en San Miguel de Allende.</p>
     </div>
-    <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-cta">
-      Ver catálogo
+    <a href="https://carloschaires.github.io/vivesanmigueL/sitiosdeinteres.html" class="btn-cta" id="ctaBtn">
+      <span>Ver catálogo</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
   </div>
 
   <footer class="credits">
-    <p>Datos de sitios oficiales · <a href="https://vivemigueldeallende.wordpress.com/" target="_blank">Vive San Miguel de Allende</a></p>
-    <button class="admin-trigger" onclick="openLoginModal()">🔒 Admin</button>
+    <p id="footerCredits">Datos de sitios oficiales · <a href="https://vivemigueldeallende.wordpress.com/" target="_blank" rel="noopener">Vive San Miguel de Allende</a></p>
+    <button type="button" class="admin-trigger" onclick="openLoginModal()">🔒 Admin</button>
   </footer>
 </div>
 
-<!-- Modal Login Admin -->
 <div class="modal-overlay" id="loginModal">
   <div class="modal-content">
     <div class="modal-top">
       <h3>Acceso Administrador</h3>
-      <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+      <button type="button" class="close-btn" onclick="closeLoginModal()">&times;</button>
     </div>
     <form onsubmit="handleLogin(event)">
       <div class="input-group">
@@ -377,12 +378,11 @@ nav {
   </div>
 </div>
 
-<!-- Modal Agregar / Editar Viñedo -->
 <div class="modal-overlay" id="editModal">
   <div class="modal-content">
     <div class="modal-top">
       <h3 id="editModalTitle">Gestionar Viñedo</h3>
-      <button class="close-btn" onclick="closeEditModal()">&times;</button>
+      <button type="button" class="close-btn" onclick="closeEditModal()">&times;</button>
     </div>
     <form onsubmit="saveVineyardForm(event)">
       <input type="hidden" id="editKey">
@@ -391,16 +391,24 @@ nav {
         <input type="text" id="editName" required placeholder="Ej. Viñedos San Lucas">
       </div>
       <div class="input-group">
-        <label>Insignia / Subtítulo</label>
+        <label>Insignia / Subtítulo (ES)</label>
         <input type="text" id="editBadge" required placeholder="Ej. Vinícola, Hotel & Lavanda">
+      </div>
+      <div class="input-group">
+        <label>Badge / Subtitle (EN)</label>
+        <input type="text" id="editBadgeEn" placeholder="Ej. Winery, Hotel & Lavender">
       </div>
       <div class="input-group">
         <label>Ubicación / Dirección</label>
         <input type="text" id="editLocation" required placeholder="Ej. Carr. San Miguel - Querétaro Km 6">
       </div>
       <div class="input-group">
-        <label>Descripción corta</label>
+        <label>Descripción corta (ES)</label>
         <textarea id="editDesc" rows="3" required placeholder="Detalles principales..."></textarea>
+      </div>
+      <div class="input-group">
+        <label>Short Description (EN)</label>
+        <textarea id="editDescEn" rows="3" placeholder="Short description in English..."></textarea>
       </div>
       <div class="input-group">
         <label>Teléfono</label>
@@ -414,28 +422,27 @@ nav {
         <label>Enlace Instagram (URL)</label>
         <input type="text" id="editIg" required placeholder="https://www.instagram.com/...">
       </div>
-      
-      <!-- Campos para 3 imágenes -->
+
       <div class="input-group">
-        <label>Foto 1 (Carrusel)</label>
+        <label>Foto 1 (URL)</label>
         <div class="image-input-box">
-          <input type="text" id="editImg1" placeholder="https://... o sube archivo" required>
+          <input type="text" id="editImg1" placeholder="https://..." required>
           <input type="file" id="fileImg1" accept="image/*" onchange="convertImageFile(event, 'editImg1')">
           <button type="button" class="btn-upload-file" onclick="document.getElementById('fileImg1').click()">📁 Subir</button>
         </div>
       </div>
       <div class="input-group">
-        <label>Foto 2 (Carrusel)</label>
+        <label>Foto 2 (URL)</label>
         <div class="image-input-box">
-          <input type="text" id="editImg2" placeholder="https://... o sube archivo" required>
+          <input type="text" id="editImg2" placeholder="https://..." required>
           <input type="file" id="fileImg2" accept="image/*" onchange="convertImageFile(event, 'editImg2')">
           <button type="button" class="btn-upload-file" onclick="document.getElementById('fileImg2').click()">📁 Subir</button>
         </div>
       </div>
       <div class="input-group">
-        <label>Foto 3 (Carrusel)</label>
+        <label>Foto 3 (URL)</label>
         <div class="image-input-box">
-          <input type="text" id="editImg3" placeholder="https://... o sube archivo" required>
+          <input type="text" id="editImg3" placeholder="https://..." required>
           <input type="file" id="fileImg3" accept="image/*" onchange="convertImageFile(event, 'editImg3')">
           <button type="button" class="btn-upload-file" onclick="document.getElementById('fileImg3').click()">📁 Subir</button>
         </div>
@@ -446,24 +453,61 @@ nav {
   </div>
 </div>
 
-<!-- FORMULARIO OCULTO PARA ENVÍO INVISIBLE A GOOGLE SHEETS (EVITA BLOQUEOS DE CORS) -->
 <iframe name="hidden_iframe_vineyards" id="hidden_iframe_vineyards" style="display:none;"></iframe>
-<form id="sheetsSyncFormVineyards" action="https://script.google.com/macros/s/AKfycbyuGOgTLPzNCNzBUIVvQ3Fv-cKmEFV3lLS-0PBLpPkZkWPiurN4gXnM4YiTnr6mkwL4/exec" method="POST" target="hidden_iframe_vineyards" style="display:none;">
+<form id="sheetsSyncFormVineyards" action="https://script.google.com/macros/s/AKfycbw6tC-fv7iEdozwL2B3P4O7wRIRLSKuU1mnviY-3IJlvdcmAaVijvZU30Is8ubSOFLe/exec?lang=es" method="POST" target="hidden_iframe_vineyards" style="display:none;">
   <input type="hidden" name="payload" id="formPayloadInputVineyards">
 </form>
 
 <script>
 const AUTH_USER = "vivesanmiguel";
 const AUTH_PASS = "c4rl0s1107";
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyuGOgTLPzNCNzBUIVvQ3Fv-cKmEFV3lLS-0PBLpPkZkWPiurN4gXnM4YiTnr6mkwL4/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6tC-fv7iEdozwL2B3P4O7wRIRLSKuU1mnviY-3IJlvdcmAaVijvZU30Is8ubSOFLe/exec";
+const FALLBACK_IMG = "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80";
+
+const UI_TEXT = {
+  es: {
+    docTitle: "Viñedos de San Miguel de Allende · Vive San Miguel",
+    langLabel: "ES → EN",
+    back: "Regresar",
+    eyebrow: "Ruta Enológica Oficial",
+    title: "Viñedos de San Miguel de Allende",
+    subtitle: "Catálogo de vinícolas oficiales de la región con direcciones y contactos verificados. Arquitectura, gastronomía y enoturismo de clase mundial.",
+    ctaTitle: "¿Listo para descubrir más?",
+    ctaDesc: "Explora el catálogo completo de sitios de interés en San Miguel de Allende.",
+    ctaBtn: "Ver catálogo",
+    website: "Sitio web",
+    syncing: "Sincronizando...",
+    saving: "Guardando...",
+    synced: "Sincronizado",
+    offline: "Sincronizado (Local)"
+  },
+  en: {
+    docTitle: "Vineyards of San Miguel de Allende · Vive San Miguel",
+    langLabel: "EN → ES",
+    back: "Back",
+    eyebrow: "Official Wine Route",
+    title: "Vineyards of San Miguel de Allende",
+    subtitle: "Directory of official wineries in the region with verified addresses and contacts. Architecture, gastronomy, and world-class wine tourism.",
+    ctaTitle: "Ready to discover more?",
+    ctaDesc: "Explore the full directory of places to visit in San Miguel de Allende.",
+    ctaBtn: "View directory",
+    website: "Website",
+    syncing: "Syncing...",
+    saving: "Saving...",
+    synced: "Synced",
+    offline: "Synced (Local)"
+  }
+};
 
 const defaultVineyards = [
   {
     key: "v1",
     name: "Viñedos San Lucas",
     badge: "Vinícola, Hotel & Lavanda",
+    badge_en: "Winery, Hotel & Lavender",
     location: "Carr. San Miguel de Allende – Querétaro, Km 6–7, Corralejo de Arriba, 37700 SMA",
     desc: "Desarrollo con viñedos, olivos, lavanda, hotel boutique, restaurante mediterráneo, spa y polo. A unos 20 minutos del centro.",
+    desc_en: "Estate featuring vineyards, olive groves, lavender fields, boutique hotel, Mediterranean restaurant, spa, and polo. About 20 minutes from downtown.",
     phone: "415 688 2210",
     phoneNum: "+524156882210",
     web: "https://www.vinedossanlucas.com/",
@@ -471,16 +515,17 @@ const defaultVineyards = [
     igHandle: "@vinedossanlucas",
     images: [
       "https://vivemigueldeallende.wordpress.com/wp-content/uploads/2025/03/vinedo-san-lucas-san-miguel-de-allende-59.jpg?w=960",
-      "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1000&q=80"
+      FALLBACK_IMG
     ]
   },
   {
     key: "v2",
     name: "Viñedo San Miguel",
     badge: "El más grande del estado",
+    badge_en: "Largest in the State",
     location: "Carretera Comonfort – San Miguel de Allende #1, 38206 Comonfort, Gto.",
     desc: "Bodega más cercana y de las más grandes de Guanajuato. Catas, recorridos, restaurante Trasiego e isla gourmet Viva la Vid.",
+    desc_en: "Closest and one of the largest wineries in Guanajuato. Tastings, tours, Trasiego restaurant, and Viva la Vid gourmet market.",
     phone: "477 289 1368",
     phoneNum: "+524772891368",
     web: "https://vinedosanmiguel.com.mx/",
@@ -488,218 +533,152 @@ const defaultVineyards = [
     igHandle: "@vinedosanmiguel",
     images: [
       "https://vivemigueldeallende.wordpress.com/wp-content/uploads/2025/03/vinedo-san-miguel-3.jpg?w=1024",
-      "https://images.unsplash.com/photo-1528823872057-9c018a7a7553?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80"
-    ]
-  },
-  {
-    key: "v3",
-    name: "Vinícola Toyan",
-    badge: "Orgánico & Cavas",
-    location: "Carr. San Miguel de Allende – Querétaro, Km 8.5, 37734 SMA",
-    desc: "Viñedo orgánico desde 1995. Cava subterránea profunda, recorridos, cocina campestre y desayunos con productos del huerto.",
-    phone: "415 152 7400",
-    phoneNum: "+524151527400",
-    web: "https://www.vinicolatoyan.com/",
-    ig: "https://www.instagram.com/vinedotoyan/",
-    igHandle: "@vinedotoyan",
-    images: [
-      "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1528823872057-9c018a7a7553?auto=format&fit=crop&w=1000&q=80"
-    ]
-  },
-  {
-    key: "v4",
-    name: "Viñedo Dos Búhos",
-    badge: "Boutique & Orgánico",
-    location: "Junto a Zirándaro, Carr. SMA – Buenavista, San Felipe Km 2.8, 37880 SMA",
-    desc: "Bodega familiar orgánica. Vinos artesanales, catas con quesos y mermeladas, y experiencias íntimas entre viñedos.",
-    phone: "415 124 7583",
-    phoneNum: "+524151247583",
-    web: "https://dosbuhos.com/",
-    ig: "https://www.instagram.com/dosbuhos/",
-    igHandle: "@dosbuhos",
-    images: [
-      "https://dosbuhos.com/wp-content/uploads/2023/07/dos-buhos-vinedo.jpg",
-      "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1000&q=80"
-    ]
-  },
-  {
-    key: "v5",
-    name: "Hacienda San José Lavista",
-    badge: "Vinícola boutique",
-    location: "Nuevo Libramiento San Miguel Km 10.2, Centro, 37700 SMA",
-    desc: "Vinícola boutique a minutos del centro. Catas, recorridos, restaurante y winebar en Calle Umarán 10.",
-    phone: "415 216 1333",
-    phoneNum: "+524152161333",
-    web: "https://haciendasanjoselavista.com/",
-    ig: "https://www.instagram.com/sanjoselavista/",
-    igHandle: "@sanjoselavista",
-    images: [
-      "https://sanjoselavista.com/wp-content/uploads/2021/05/hacienda-san-jose-lavista-vinedo.jpg",
-      "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1528823872057-9c018a7a7553?auto=format&fit=crop&w=1000&q=80"
-    ]
-  },
-  {
-    key: "v6",
-    name: "La Santísima Trinidad",
-    badge: "Vino, Olivo & Lago",
-    location: "Carr. San Miguel de Allende – Dolores Hidalgo, Km 81, 37814",
-    desc: "Viñedo con restaurante, muelle y vistas al lago. Cerca de Dolores Hidalgo y a unos 20 min de SMA.",
-    phone: "418 120 3089",
-    phoneNum: "+524181203089",
-    web: "https://lasantisimatrinidad.com.mx/",
-    ig: "https://www.instagram.com/lasantisimatrinidadsma/",
-    igHandle: "@lasantisimatrinidadsma",
-    images: [
-      "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWkUQuNU_QadpC_uvJsLIGh2psAgE6TYmo_LdMQUtCLo9pzHvwKakPpsOFw6ZTxvi-HtoKQ3Onf4cVUP57Y6TtdfEUtqnapVZCvXr_xukyJCY3SWKn8l2uDKhbH_Oi9HCNdrJ5QQGw=s680-w680-h510-rw",
-      "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1000&q=80"
-    ]
-  },
-  {
-    key: "v7",
-    name: "Viñedo Tres Raíces",
-    badge: "Vanguardia & Premiado",
-    location: "Carr. SMA – Dolores Hidalgo Km 73, Ejido Tequisquiapan, 37806 Dolores Hidalgo",
-    desc: "Arquitectura vanguardista, catas, restaurante Terruño, hotel boutique y vinos premiados internacionalmente.",
-    phone: "415 113 5250",
-    phoneNum: "+524151135250",
-    web: "https://vinedotresraices.com/",
-    ig: "https://www.instagram.com/vinedotresraices/",
-    igHandle: "@vinedotresraices",
-    images: [
-      "https://vinedotresraices.com/wp-content/uploads/2023/05/tres-raices-vinedo.jpg",
-      "https://images.unsplash.com/photo-1528823872057-9c018a7a7553?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80"
-    ]
-  },
-  {
-    key: "v8",
-    name: "Viñedos San Francisco",
-    badge: "Ecuestre & Hotel",
-    location: "Carr. San Miguel de Allende – Querétaro, Manzana Corralejo Km 7, 37700 SMA",
-    desc: "Hermano de San Lucas. Hotel boutique, experiencias ecuestres, restaurante y vistas a viñedos y montañas.",
-    phone: "415 688 2209",
-    phoneNum: "+524156882209",
-    web: "https://vinedossanfrancisco.com/",
-    ig: "https://www.instagram.com/vinedossanfrancisco/",
-    igHandle: "@vinedossanfrancisco",
-    images: [
-      "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWn-zHrxah037mdufUI3N7XPvXlOK_pZ3xC-aDk2W4cgHFqAkbirYI7TLtaqLga46siIOiriDq1SWy16OY5dpX-DcIr5KGKvgGQ5uh4bOuhLmwYsem88RMpOT1fIOIQh89hFsm0FzQ=s680-w680-h510-rw",
-      "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1000&q=80"
-    ]
-  },
-  {
-    key: "v9",
-    name: "Viñedo Los Arcángeles",
-    badge: "Boutique familiar",
-    location: "Carr. Dolores Hidalgo – San Diego de la Unión Km 13, 37823 Dolores Hidalgo",
-    desc: "Viñedo boutique familiar. Catas, picnics, restaurante y cabañas en el Valle de la Independencia.",
-    phone: "418 134 7118",
-    phoneNum: "+524181347118",
-    web: "https://www.vinedolosarcangeles.com/",
-    ig: "https://www.instagram.com/vinedoslosarcangeles/",
-    igHandle: "@vinedoslosarcangeles",
-    images: [
-      "https://vinedoslosar-cangeles.com/wp-content/uploads/2023/04/los-arcangeles-vinedo.jpg",
-      "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1528823872057-9c018a7a7553?auto=format&fit=crop&w=1000&q=80"
+      FALLBACK_IMG
     ]
   }
 ];
 
+let currentLang = localStorage.getItem('sma_lang') === 'en' ? 'en' : 'es';
 let vineyardsCache = [];
 
+function goBackPrevious(e) {
+  if (document.referrer && document.referrer.indexOf(window.location.hostname) !== -1 && window.history.length > 1) {
+    e.preventDefault();
+    window.history.back();
+  }
+}
+
+function getStorageKey(lang) {
+  return lang === 'en' ? 'sma_vineyards_data_en' : 'sma_vineyards_data';
+}
+
+function sanitizeImageUrl(url) {
+  if (!url) return null;
+  const s = String(url).trim();
+  if (!s || s.startsWith('data:image/')) return null;
+  return s;
+}
+
+function normalizeImages(raw) {
+  let imgs = raw;
+  if (typeof imgs === 'string') {
+    try { imgs = JSON.parse(imgs); } catch (e) { imgs = imgs.split(',').map(s => s.trim()); }
+  }
+  if (!Array.isArray(imgs)) imgs = [imgs];
+  const clean = imgs.map(sanitizeImageUrl).filter(Boolean);
+  return clean.length > 0 ? clean : [FALLBACK_IMG];
+}
+
+function applyLanguageUI() {
+  const t = UI_TEXT[currentLang];
+  document.documentElement.lang = currentLang;
+  document.title = t.docTitle;
+  const langBtn = document.getElementById('langToggleBtn');
+  document.getElementById('langLabel').textContent = t.langLabel;
+  langBtn.classList.toggle('is-en', currentLang === 'en');
+  document.getElementById('backLabel').textContent = t.back;
+  document.getElementById('eyebrowText').textContent = t.eyebrow;
+  document.getElementById('pageTitle').textContent = t.title;
+  document.getElementById('pageSubtitle').textContent = t.subtitle;
+  document.getElementById('ctaTitle').textContent = t.ctaTitle;
+  document.getElementById('ctaDesc').textContent = t.ctaDesc;
+  document.querySelector('#ctaBtn span').textContent = t.ctaBtn;
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === 'es' ? 'en' : 'es';
+  localStorage.setItem('sma_lang', currentLang);
+  applyLanguageUI();
+  initApp();
+}
+
 async function initApp() {
-  const local = localStorage.getItem('sma_vineyards_data');
+  applyLanguageUI();
+  const local = localStorage.getItem(getStorageKey(currentLang));
   if (local) {
-    try {
-      vineyardsCache = JSON.parse(local);
-    } catch(e) {}
+    try { vineyardsCache = JSON.parse(local); } catch (e) {}
   }
   if (!vineyardsCache || vineyardsCache.length === 0) {
     vineyardsCache = [...defaultVineyards];
   }
+  checkSession();
   renderVineyards();
   await fetchDataFromCloud();
 }
 
 async function fetchDataFromCloud() {
+  const t = UI_TEXT[currentLang];
   const statusEl = document.getElementById('syncStatus');
   try {
-    if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Sincronizando...`;
-    const response = await fetch(GOOGLE_SCRIPT_URL);
+    if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t.syncing}`;
+    const response = await fetch(`${GOOGLE_SCRIPT_URL}?lang=${currentLang}`, { cache: 'no-store' });
     const data = await response.json();
-    
-    if (Array.isArray(data) && data.length > 0) {
-      vineyardsCache = data.map(item => {
-        let imgs = item.images || item.fotos || [item.image, item.imagen];
-        if (typeof imgs === 'string') {
-          try { imgs = JSON.parse(imgs); } catch(e) { imgs = imgs.split(',').map(s => s.trim()); }
-        }
-        if (!Array.isArray(imgs)) imgs = ['https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80'];
-        imgs = imgs.filter(i => i && String(i).trim() !== '');
 
-        return {
-          key: item.key || 'v_' + Math.random().toString(36).substring(2, 7),
-          name: item.name || item.nombre || 'Sin Nombre',
-          badge: item.badge || item.insignia || 'Vinícola',
-          location: item.location || item.direccion || '',
-          desc: item.desc || item.descripcion || '',
-          phone: item.phone || item.telefono || '',
-          phoneNum: item.phoneNum || ('+52' + String(item.phone || '').replace(/[^0-9]/g, '')),
-          web: item.web || '#',
-          ig: item.ig || '#',
-          igHandle: item.igHandle || '@vinedo',
-          images: imgs
-        };
-      });
-      localStorage.setItem('sma_vineyards_data', JSON.stringify(vineyardsCache));
+    if (Array.isArray(data) && data.length > 0) {
+      vineyardsCache = data.map(item => ({
+        key: item.key || 'v_' + Math.random().toString(36).substring(2, 7),
+        name: item.name || item.nombre || 'Vinícola',
+        badge: item.badge || item.insignia || 'Vinícola',
+        badge_en: item.badge_en || item.badge || 'Winery',
+        location: item.location || item.direccion || '',
+        desc: item.desc || item.descripcion || '',
+        desc_en: item.desc_en || item.desc || '',
+        phone: item.phone || item.telefono || '',
+        phoneNum: item.phoneNum || ('+52' + String(item.phone || '').replace(/[^0-9]/g, '')),
+        web: item.web || '#',
+        ig: item.ig || '#',
+        igHandle: item.igHandle || '@vinedo',
+        images: normalizeImages(item.images || item.fotos || [item.image, item.imagen])
+      }));
+      localStorage.setItem(getStorageKey(currentLang), JSON.stringify(vineyardsCache));
     }
     renderVineyards();
-    if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> Sincronizado`;
+    if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${t.synced}`;
   } catch (error) {
     console.warn("Usando respaldo local por error de red:", error);
     renderVineyards();
-    if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> Sincronizado (Local)`;
+    if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${t.offline}`;
   }
 }
 
 function pushDataToCloud(newArray) {
   if ((!newArray || newArray.length === 0) && vineyardsCache.length > 0) return;
 
+  const t = UI_TEXT[currentLang];
   vineyardsCache = [...newArray];
-  localStorage.setItem('sma_vineyards_data', JSON.stringify(vineyardsCache));
+  localStorage.setItem(getStorageKey(currentLang), JSON.stringify(vineyardsCache));
   renderVineyards();
 
   const statusEl = document.getElementById('syncStatus');
-  if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Guardando...`;
+  if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t.saving}`;
 
-  const payload = vineyardsCache.map(item => ({
-    key: item.key,
-    name: item.name,
-    badge: item.badge,
-    location: item.location,
-    desc: item.desc,
-    phone: item.phone,
-    phoneNum: item.phoneNum,
-    web: item.web,
-    ig: item.ig,
-    igHandle: item.igHandle,
-    image: Array.isArray(item.images) ? item.images[0] : '',
-    images: JSON.stringify(item.images)
-  }));
+  const payload = vineyardsCache.map(item => {
+    const imgs = normalizeImages(item.images);
+    return {
+      key: item.key,
+      name: item.name,
+      badge: item.badge,
+      badge_en: item.badge_en || item.badge,
+      location: item.location,
+      desc: item.desc,
+      desc_en: item.desc_en || item.desc,
+      phone: item.phone,
+      phoneNum: item.phoneNum,
+      web: item.web,
+      ig: item.ig,
+      igHandle: item.igHandle,
+      image: imgs[0] || '',
+      images: JSON.stringify(imgs)
+    };
+  });
 
+  const form = document.getElementById('sheetsSyncFormVineyards');
+  form.action = `${GOOGLE_SCRIPT_URL}?lang=${currentLang}`;
   document.getElementById('formPayloadInputVineyards').value = JSON.stringify(payload);
-  document.getElementById('sheetsSyncFormVineyards').submit();
+  form.submit();
 
   setTimeout(() => {
-    if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> Sincronizado`;
+    if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${t.synced}`;
   }, 1500);
 }
 
@@ -707,73 +686,56 @@ const slideIndices = {};
 function moveSlide(key, direction) {
   if (!slideIndices[key]) slideIndices[key] = 0;
   const v = vineyardsCache.find(el => el.key === key);
-  if (!v || !v.images) return;
-  let imgList = v.images;
-  if (typeof imgList === 'string') {
-    try { imgList = JSON.parse(imgList); } catch(e) { imgList = imgList.split(',').map(s => s.trim()); }
-  }
+  if (!v) return;
+  const imgList = normalizeImages(v.images);
 
   slideIndices[key] += direction;
   if (slideIndices[key] >= imgList.length) slideIndices[key] = 0;
   if (slideIndices[key] < 0) slideIndices[key] = imgList.length - 1;
 
   const slider = document.getElementById(`slides-${key}`);
-  if (slider) {
-    slider.style.transform = `translateX(-${slideIndices[key] * 100}%)`;
-  }
+  if (slider) slider.style.transform = `translateX(-${slideIndices[key] * 100}%)`;
 }
 
 function convertImageFile(event, targetInputId) {
   const file = event.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(uploadEvent) {
-    document.getElementById(targetInputId).value = uploadEvent.target.result;
-  };
-  reader.readAsDataURL(file);
+  alert('Para mantener rápida la sincronización con Google Sheets, pega una URL pública (Drive / CDN).');
 }
 
 function renderVineyards() {
   const container = document.getElementById('vineyardsGridContainer');
   if (!container) return;
   const isLogged = localStorage.getItem('sma_admin_logged') === 'true';
+  const t = UI_TEXT[currentLang];
 
   container.innerHTML = '';
   vineyardsCache.forEach(v => {
     const cleanPhone = v.phoneNum || ('+52' + String(v.phone || '').replace(/[^0-9]/g, ''));
-    const igHandleMatch = v.ig ? v.ig.split('/').filter(Boolean).pop() : 'viniedo';
+    const igHandleMatch = v.ig ? v.ig.split('/').filter(Boolean).pop() : 'vinedo';
     const igDisplay = v.igHandle || ('@' + igHandleMatch);
+    const imgList = normalizeImages(v.images);
+    const displayBadge = currentLang === 'en' ? (v.badge_en || v.badge) : v.badge;
+    const displayDesc = currentLang === 'en' ? (v.desc_en || v.desc) : v.desc;
 
-    let imgList = v.images;
-    if (typeof imgList === 'string') {
-      try { imgList = JSON.parse(imgList); } catch(e) { imgList = imgList.split(',').map(s => s.trim()); }
-    }
-    if (!Array.isArray(imgList) || imgList.length === 0) {
-      imgList = ['https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80'];
-    }
-
-    let slidesHtml = '';
-    imgList.forEach((img, idx) => {
-      const cleanImg = String(img).trim();
-      slidesHtml += `<div class="carousel-slide"><img src="${cleanImg}" alt="${v.name} foto ${idx+1}" onerror="this.src='https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80'"></div>`;
-    });
+    const slidesHtml = imgList.map((img, idx) =>
+      `<div class="carousel-slide"><img src="${img}" alt="${v.name} foto ${idx+1}" onerror="this.src='${FALLBACK_IMG}'"></div>`
+    ).join('');
 
     container.innerHTML += `
       <article class="card">
         <div class="card-media">
-          <span class="badge">${v.badge}</span>
-          <div class="carousel-slides" id="slides-${v.key}">
-            ${slidesHtml}
-          </div>
+          <span class="badge">${displayBadge}</span>
+          <div class="carousel-slides" id="slides-${v.key}">${slidesHtml}</div>
           ${imgList.length > 1 ? `
-            <button class="carousel-btn prev" onclick="moveSlide('${v.key}', -1)"><i class="fas fa-chevron-left"></i></button>
-            <button class="carousel-btn next" onclick="moveSlide('${v.key}', 1)"><i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="carousel-btn prev" onclick="moveSlide('${v.key}', -1)"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="carousel-btn next" onclick="moveSlide('${v.key}', 1)"><i class="fas fa-chevron-right"></i></button>
           ` : ''}
         </div>
         <div class="card-body">
           <h2>${v.name}</h2>
           <p class="location">${v.location}</p>
-          <p class="desc">${v.desc}</p>
+          <p class="desc">${displayDesc}</p>
           <div class="contacts">
             <a href="tel:${cleanPhone}" class="pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -781,13 +743,13 @@ function renderVineyards() {
             </a>
           </div>
           <div class="links">
-            <a href="${v.web}" target="_blank" rel="noopener" class="btn-web">Sitio web</a>
+            <a href="${v.web}" target="_blank" rel="noopener" class="btn-web">${t.website}</a>
             <a href="${v.ig}" target="_blank" rel="noopener" class="btn-ig">${igDisplay}</a>
           </div>
           ${isLogged ? `
             <div style="display: flex; gap: 8px; margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--border);">
-              <button class="btn-admin-action" style="flex: 1;" onclick="openEditModal('${v.key}')">✏️ Editar</button>
-              <button class="btn-admin-action" style="flex: 1; border-color: #c0392b; color: #c0392b;" onclick="deleteVineyard('${v.key}')">🗑️ Eliminar</button>
+              <button type="button" class="btn-admin-action" style="flex: 1;" onclick="openEditModal('${v.key}')">✏️ Editar</button>
+              <button type="button" class="btn-admin-action" style="flex: 1; border-color: #c0392b; color: #c0392b;" onclick="deleteVineyard('${v.key}')">🗑️ Eliminar</button>
             </div>
           ` : ''}
         </div>
@@ -840,8 +802,10 @@ function openAddModal() {
   document.getElementById('editKey').value = '';
   document.getElementById('editName').value = '';
   document.getElementById('editBadge').value = '';
+  document.getElementById('editBadgeEn').value = '';
   document.getElementById('editLocation').value = '';
   document.getElementById('editDesc').value = '';
+  document.getElementById('editDescEn').value = '';
   document.getElementById('editPhone').value = '';
   document.getElementById('editWeb').value = '';
   document.getElementById('editIg').value = '';
@@ -858,20 +822,18 @@ function openEditModal(key) {
   document.getElementById('editKey').value = v.key;
   document.getElementById('editName').value = v.name;
   document.getElementById('editBadge').value = v.badge;
+  document.getElementById('editBadgeEn').value = v.badge_en || v.badge || '';
   document.getElementById('editLocation').value = v.location;
   document.getElementById('editDesc').value = v.desc;
+  document.getElementById('editDescEn').value = v.desc_en || v.desc || '';
   document.getElementById('editPhone').value = v.phone;
   document.getElementById('editWeb').value = v.web;
   document.getElementById('editIg').value = v.ig;
-  
-  let imgList = v.images;
-  if (typeof imgList === 'string') {
-    try { imgList = JSON.parse(imgList); } catch(e) { imgList = imgList.split(',').map(s => s.trim()); }
-  }
-  document.getElementById('editImg1').value = (imgList && imgList[0]) ? imgList[0] : '';
-  document.getElementById('editImg2').value = (imgList && imgList[1]) ? imgList[1] : '';
-  document.getElementById('editImg3').value = (imgList && imgList[2]) ? imgList[2] : '';
-  
+
+  const imgList = normalizeImages(v.images);
+  document.getElementById('editImg1').value = imgList[0] || '';
+  document.getElementById('editImg2').value = imgList[1] || '';
+  document.getElementById('editImg3').value = imgList[2] || '';
   document.getElementById('editModal').classList.add('active');
 }
 
@@ -885,8 +847,10 @@ function saveVineyardForm(e) {
     key: key ? key : 'v_' + Math.random().toString(36).substring(2, 7),
     name: document.getElementById('editName').value,
     badge: document.getElementById('editBadge').value,
+    badge_en: document.getElementById('editBadgeEn').value || document.getElementById('editBadge').value,
     location: document.getElementById('editLocation').value,
     desc: document.getElementById('editDesc').value,
+    desc_en: document.getElementById('editDescEn').value || document.getElementById('editDesc').value,
     phone: document.getElementById('editPhone').value,
     phoneNum: '+52' + document.getElementById('editPhone').value.replace(/[^0-9]/g, ''),
     web: document.getElementById('editWeb').value,
@@ -896,7 +860,7 @@ function saveVineyardForm(e) {
       document.getElementById('editImg1').value,
       document.getElementById('editImg2').value,
       document.getElementById('editImg3').value
-    ].filter(img => img && img.trim() !== '')
+    ].map(sanitizeImageUrl).filter(Boolean)
   };
 
   let updatedList = [...vineyardsCache];
@@ -914,7 +878,7 @@ function saveVineyardForm(e) {
 
 function deleteVineyard(key) {
   if (confirm("¿Estás seguro de eliminar este viñedo?")) {
-    let updatedList = vineyardsCache.filter(i => i.key !== key);
+    const updatedList = vineyardsCache.filter(i => i.key !== key);
     pushDataToCloud(updatedList);
   }
 }
