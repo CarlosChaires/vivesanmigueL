@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vive San Miguel | Romance, Bodas y Cenas Románticas</title>
-    
+
     <!-- PWA Manifest & Theme -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#A64B2A">
@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <style>
@@ -33,11 +34,7 @@
             --shadow-hover: 0 20px 40px rgba(166, 75, 42, 0.1);
         }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -48,1380 +45,528 @@
             overflow-x: hidden;
         }
 
-        #immersive-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 0;
-        }
-
+        #immersive-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
         #cursor-glow {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 400px;
-            height: 400px;
+            position: fixed; top: 0; left: 0; width: 400px; height: 400px;
             background: radial-gradient(circle, rgba(166, 75, 42, 0.08) 0%, rgba(212, 163, 148, 0.04) 50%, transparent 80%);
-            border-radius: 50%;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            z-index: 1;
-            filter: blur(35px);
-            transition: width 0.3s ease, height 0.3s ease;
+            border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); z-index: 1; filter: blur(35px);
         }
 
-        .container {
-            position: relative;
-            z-index: 2;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
+        .container { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; }
 
-        /* --- Header --- */
         header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4rem;
-            padding: 1.2rem 2rem;
-            border-bottom: 1px solid var(--border-color);
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
+            display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+            margin-bottom: 3rem; padding: 1.1rem 1.8rem; border-bottom: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px); border-radius: 20px;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            text-decoration: none;
-        }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .brand-logo { height: 48px; width: auto; object-fit: contain; }
+        .brand-name { font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
 
-        .brand-logo {
-            height: 52px;
-            width: auto;
-            object-fit: contain;
-        }
+        .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-        .brand-name {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-main);
-            letter-spacing: -0.3px;
+        .btn-lang {
+            font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700;
+            color: var(--accent-terracotta); background: var(--surface-color); border: 1.5px solid var(--accent-terracotta);
+            padding: 9px 18px; border-radius: 30px; cursor: pointer; transition: all 0.25s ease;
+            display: inline-flex; align-items: center; gap: 7px;
         }
+        .btn-lang:hover, .btn-lang.is-en { background: var(--accent-terracotta); color: #fff; }
 
-        .btn-nav-home {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
-            color: var(--text-main);
-            text-decoration: none;
-            padding: 10px 24px;
-            border: 1px solid var(--border-color);
-            background: var(--surface-color);
-            border-radius: 30px;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow-soft);
+        .btn-nav-back {
+            font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;
+            color: var(--text-main); text-decoration: none; padding: 9px 20px;
+            border: 1px solid var(--border-color); background: var(--surface-color); border-radius: 30px;
+            transition: all 0.3s ease; box-shadow: var(--shadow-soft); display: inline-flex; align-items: center; gap: 7px;
+            cursor: pointer;
         }
+        .btn-nav-back:hover { background-color: var(--text-main); color: #ffffff; border-color: var(--text-main); }
 
-        .btn-nav-home:hover {
-            background-color: var(--accent-terracotta);
-            color: #ffffff;
-            border-color: var(--accent-terracotta);
-        }
-
-        /* --- Admin Bar --- */
         .admin-bar {
-            display: none;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 3rem;
-            background: var(--surface-color);
-            padding: 12px;
-            border-radius: 14px;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-soft);
-            flex-wrap: wrap;
-            align-items: center;
+            display: none; gap: 10px; justify-content: center; margin-bottom: 2.5rem;
+            background: var(--surface-color); padding: 12px; border-radius: 14px; border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft); flex-wrap: wrap; align-items: center;
         }
-
-        .admin-bar.active {
-            display: flex;
-        }
+        .admin-bar.active { display: flex; }
 
         .btn-admin {
-            background: rgba(166, 75, 42, 0.05);
-            color: var(--accent-terracotta);
-            border: 1px solid rgba(166, 75, 42, 0.15);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.75rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
+            background: rgba(166, 75, 42, 0.06); color: var(--accent-terracotta);
+            border: 1px solid rgba(166, 75, 42, 0.16); padding: 6px 16px; border-radius: 20px;
+            font-weight: 600; font-size: 0.75rem; cursor: pointer; transition: all 0.3s ease;
         }
+        .btn-admin:hover { background: var(--accent-terracotta); color: #ffffff; }
+        .sync-status { font-size: 0.75rem; font-weight: 600; color: var(--google-sheets-green); display: flex; align-items: center; gap: 6px; }
 
-        .btn-admin:hover {
-            background: var(--accent-terracotta);
-            color: #ffffff;
-        }
+        .section-header { margin-bottom: 2.2rem; text-align: center; }
+        .section-header h1 { font-size: clamp(2.1rem, 4vw, 2.8rem); font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem; }
+        .section-header p { color: var(--text-muted); font-size: 1rem; }
 
-        .sync-status {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--google-sheets-green);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-left: 10px;
-        }
-
-        /* --- Títulos, Buscador y Filtros --- */
-        .section-header {
-            margin-bottom: 2.5rem;
-            text-align: center;
-        }
-
-        .section-header h1 {
-            font-size: clamp(2.2rem, 4vw, 2.8rem);
-            font-weight: 700;
-            color: var(--text-main);
-            letter-spacing: -0.5px;
-            margin-bottom: 0.5rem;
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-            font-size: 1rem;
-            font-weight: 400;
-        }
-
-        .search-bar-wrap {
-            max-width: 600px;
-            margin: 0 auto 2rem auto;
-            position: relative;
-        }
-
+        .search-bar-wrap { max-width: 600px; margin: 0 auto 1.8rem auto; position: relative; }
         .search-bar-wrap input {
-            width: 100%;
-            padding: 14px 20px 14px 45px;
-            border: 1px solid var(--border-color);
-            border-radius: 30px;
-            background: var(--surface-color);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.95rem;
-            color: var(--text-main);
-            outline: none;
-            box-shadow: var(--shadow-soft);
-            transition: border-color 0.3s ease;
+            width: 100%; padding: 14px 20px 14px 45px; border: 1px solid var(--border-color);
+            border-radius: 30px; background: var(--surface-color); font-family: inherit; font-size: 0.95rem;
+            color: var(--text-main); outline: none; box-shadow: var(--shadow-soft);
         }
+        .search-bar-wrap input:focus { border-color: var(--accent-terracotta); }
+        .search-bar-wrap i { position: absolute; top: 50%; left: 18px; transform: translateY(-50%); color: var(--text-muted); }
 
-        .search-bar-wrap input:focus {
-            border-color: var(--accent-terracotta);
-        }
-
-        .search-bar-wrap i {
-            position: absolute;
-            top: 50%;
-            left: 18px;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        .filter-container {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 3.5rem;
-        }
-
+        .filter-container { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 3rem; }
         .filter-btn {
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow-soft);
+            background: var(--surface-color); border: 1px solid var(--border-color); padding: 8px 20px;
+            border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer;
+            transition: all 0.3s ease; box-shadow: var(--shadow-soft);
         }
+        .filter-btn.active, .filter-btn:hover { background: var(--accent-terracotta); color: #ffffff; border-color: var(--accent-terracotta); }
 
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--accent-terracotta);
-            color: #ffffff;
-            border-color: var(--accent-terracotta);
-        }
-
-        /* --- Grid de Romance --- */
-        .romance-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2.2rem;
-            margin-bottom: 5rem;
-        }
-
+        .romance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 4.5rem; }
         .romance-card {
-            background: var(--surface-card);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-soft);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            background: var(--surface-card); border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft); display: flex; flex-direction: column; justify-content: space-between;
             transition: all 0.4s ease;
         }
+        .romance-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
 
-        .romance-card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-hover);
-            border-color: rgba(166, 75, 42, 0.25);
-        }
-
-        .carousel-container {
-            position: relative;
-            height: 220px;
-            background: #F4EBE6;
-            overflow: hidden;
-        }
-
-        .carousel-slides {
-            display: flex;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.5s ease;
-        }
-
-        .carousel-slide {
-            min-width: 100%;
-            height: 100%;
-        }
-
-        .carousel-slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .carousel-container { position: relative; height: 220px; background: #F4EBE6; overflow: hidden; }
+        .carousel-slides { display: flex; width: 100%; height: 100%; transition: transform 0.5s ease; }
+        .carousel-slide { min-width: 100%; height: 100%; }
+        .carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
 
         .carousel-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.4);
-            color: #ffffff;
-            border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: background 0.3s ease;
-            z-index: 5;
+            position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0, 0, 0, 0.4);
+            color: #fff; border: none; width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5;
         }
-
-        .carousel-btn:hover {
-            background: rgba(0, 0, 0, 0.7);
-        }
-
         .carousel-btn.prev { left: 8px; }
         .carousel-btn.next { right: 8px; }
 
         .price-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(6px);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--accent-terracotta);
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            z-index: 5;
+            position: absolute; top: 12px; right: 12px; background: rgba(255, 255, 255, 0.92);
+            padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; color: var(--accent-terracotta); z-index: 5;
         }
-
         .type-badge {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(45, 36, 34, 0.85);
-            backdrop-filter: blur(6px);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: #ffffff;
-            z-index: 5;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            position: absolute; top: 12px; left: 12px; background: rgba(45, 36, 34, 0.85);
+            padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; color: #fff; z-index: 5; text-transform: uppercase;
         }
 
-        .romance-body {
-            padding: 1.8rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            flex-grow: 1;
-        }
+        .romance-body { padding: 1.7rem; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; }
+        .romance-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .romance-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.1rem; }
 
-        .romance-name {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 0.4rem;
-        }
+        .romance-meta { border-top: 1px solid var(--border-color); padding-top: 0.9rem; margin-bottom: 1.1rem; display: flex; flex-direction: column; gap: 7px; }
+        .meta-item { font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: flex-start; gap: 8px; text-decoration: none; }
+        .meta-item i { color: var(--accent-terracotta); width: 16px; text-align: center; margin-top: 3px; }
 
-        .romance-desc {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            font-weight: 400;
-            line-height: 1.5;
-            margin-bottom: 1.2rem;
-        }
-
-        .romance-meta {
-            border-top: 1px solid var(--border-color);
-            padding-top: 1rem;
-            margin-bottom: 1.2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .meta-item {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .meta-item i {
-            color: var(--accent-terracotta);
-            width: 16px;
-            text-align: center;
-            margin-top: 3px;
-        }
-
-        .meta-item:hover {
-            color: var(--accent-terracotta);
-        }
-
-        .romance-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .action-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
+        .romance-actions { display: flex; flex-direction: column; gap: 8px; }
+        .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
         .btn-action {
-            flex: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 10px;
-            border-radius: 25px;
-            font-weight: 600;
-            font-size: 0.8rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            min-width: 90px;
+            flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 10px; border-radius: 25px; font-weight: 600; font-size: 0.8rem; text-decoration: none; min-width: 86px;
         }
+        .btn-action.map { background: rgba(166, 75, 42, 0.08); color: var(--accent-terracotta); border: 1px solid rgba(166, 75, 42, 0.2); }
+        .btn-action.web { background: var(--text-main); color: #fff; }
+        .btn-action.instagram { background: rgba(225, 48, 108, 0.1); color: var(--instagram-pink); border: 1px solid rgba(225, 48, 108, 0.25); }
+        .btn-action.facebook { background: rgba(24, 119, 242, 0.1); color: var(--facebook-blue); border: 1px solid rgba(24, 119, 242, 0.25); }
+        .btn-action.whatsapp { width: 100%; background-color: var(--whatsapp-green); color: #fff; }
 
-        .btn-action.map {
-            background: rgba(166, 75, 42, 0.08);
-            color: var(--accent-terracotta);
-            border: 1px solid rgba(166, 75, 42, 0.2);
-        }
-
-        .btn-action.map:hover {
-            background: var(--accent-terracotta);
-            color: #ffffff;
-        }
-
-        .btn-action.web {
-            background: var(--text-main);
-            color: #ffffff;
-        }
-
-        .btn-action.web:hover {
-            background: var(--accent-terracotta-dark);
-        }
-
-        .btn-action.instagram {
-            background: rgba(225, 48, 108, 0.1);
-            color: var(--instagram-pink);
-            border: 1px solid rgba(225, 48, 108, 0.25);
-        }
-
-        .btn-action.instagram:hover {
-            background: var(--instagram-pink);
-            color: #ffffff;
-        }
-
-        .btn-action.facebook {
-            background: rgba(24, 119, 242, 0.1);
-            color: var(--facebook-blue);
-            border: 1px solid rgba(24, 119, 242, 0.25);
-        }
-
-        .btn-action.facebook:hover {
-            background: var(--facebook-blue);
-            color: #ffffff;
-        }
-
-        .btn-action.whatsapp {
-            width: 100%;
-            background-color: var(--whatsapp-green);
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
-        }
-
-        .btn-action.whatsapp:hover {
-            background-color: var(--whatsapp-dark);
-            transform: translateY(-1px);
-        }
-
-        /* --- Footer --- */
         footer {
-            border-top: 1px solid var(--border-color);
-            padding: 2.5rem 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            color: var(--text-muted);
+            border-top: 1px solid var(--border-color); padding: 2.2rem 0;
+            display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--text-muted);
         }
+        .admin-trigger { background: transparent; border: none; color: var(--text-muted); font-size: 0.75rem; cursor: pointer; padding: 6px 14px; border-radius: 20px; }
 
-        .admin-trigger {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            cursor: pointer;
-            padding: 6px 14px;
-            border-radius: 20px;
-            transition: all 0.3s ease;
-            opacity: 0.7;
-        }
-
-        .admin-trigger:hover {
-            opacity: 1;
-            color: var(--accent-terracotta);
-            background: rgba(166, 75, 42, 0.05);
-        }
-
-        /* --- Modales --- */
         .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(45, 36, 34, 0.4);
-            backdrop-filter: blur(5px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            z-index: 1000;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.3s ease;
+            position: fixed; inset: 0; background: rgba(45, 36, 34, 0.45); backdrop-filter: blur(5px);
+            display: flex; align-items: center; justify-content: center; padding: 1.5rem; z-index: 1000;
+            opacity: 0; pointer-events: none; transition: all 0.3s ease;
         }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-content {
-            background: #ffffff;
-            width: 100%;
-            max-width: 480px;
-            border-radius: 20px;
-            padding: 2.5rem;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            transform: translateY(15px);
-            transition: all 0.3s ease;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        .modal-overlay.active .modal-content {
-            transform: translateY(0);
-        }
-
-        .modal-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .modal-top h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
-        }
-
-        .close-btn {
-            background: none;
-            border: none;
-            font-size: 1.3rem;
-            cursor: pointer;
-            color: var(--text-muted);
-        }
-
-        .input-group {
-            margin-bottom: 1.2rem;
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.4rem;
-            color: var(--text-muted);
-        }
-
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-content { background: #fff; width: 100%; max-width: 480px; border-radius: 20px; padding: 2.2rem; max-height: 90vh; overflow-y: auto; }
+        .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.4rem; }
+        .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-muted); }
+        .input-group { margin-bottom: 1rem; }
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem; color: var(--text-muted); }
         .input-group input, .input-group textarea {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.9rem;
-            background: var(--bg-color);
-            color: var(--text-main);
-            outline: none;
+            width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 10px;
+            font-family: inherit; font-size: 0.9rem; background: var(--bg-color); color: var(--text-main);
         }
+        .btn-modal-save { background: var(--accent-terracotta); color: #fff; border: none; width: 100%; padding: 0.9rem; border-radius: 30px; font-weight: 600; cursor: pointer; margin-top: 0.4rem; }
+        .error-message { color: #c0392b; font-size: 0.85rem; margin-top: 0.4rem; display: none; }
 
-        .input-group input:focus, .input-group textarea:focus {
-            border-color: var(--accent-terracotta);
-            background: #ffffff;
-        }
-
-        .image-input-box {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .image-input-box input[type="text"] {
-            flex: 1;
-        }
-
-        .image-input-box input[type="file"] {
-            display: none;
-        }
-
-        .btn-upload-file {
-            background: rgba(166, 75, 42, 0.1);
-            color: var(--accent-terracotta);
-            border: 1px solid rgba(166, 75, 42, 0.2);
-            padding: 0.8rem 1rem;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 0.8rem;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.3s ease;
-        }
-
-        .btn-upload-file:hover {
-            background: var(--accent-terracotta);
-            color: #fff;
-        }
-
-        .btn-modal-save {
-            background: var(--accent-terracotta);
-            color: #ffffff;
-            border: none;
-            width: 100%;
-            padding: 0.9rem;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: background 0.3s ease;
-            margin-top: 0.5rem;
-        }
-
-        .btn-modal-save:hover {
-            background: var(--accent-terracotta-dark);
-        }
-
-        .error-message {
-            color: #c0392b;
-            font-size: 0.85rem;
-            margin-top: 0.5rem;
-            display: none;
-        }
-
-        @media (max-width: 1024px) {
-            .romance-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 640px) {
-            .romance-grid {
-                grid-template-columns: 1fr;
-            }
-            footer {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-        }
+        @media (max-width: 1024px) { .romance-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .romance-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 1rem; text-align: center; } }
     </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
     <canvas id="immersive-canvas"></canvas>
     <div id="cursor-glow"></div>
 
     <div class="container">
-
-        <!-- Header -->
         <header>
             <a href="https://carloschaires.github.io/vivesanmigueL/" class="brand">
                 <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" class="brand-logo" onerror="this.style.display='none'">
                 <span class="brand-name">Vive San Miguel</span>
             </a>
-            <a href="https://carloschaires.github.io/vivesanmigueL/" class="btn-nav-home">Inicio</a>
+            <div class="header-actions">
+                <button type="button" class="btn-lang" id="langToggleBtn" onclick="toggleLanguage()">
+                    <i class="fas fa-globe"></i> <span id="langLabel">ES → EN</span>
+                </button>
+                <a href="https://carloschaires.github.io/vivesanmigueL/" class="btn-nav-back" id="backBtn" onclick="goBackPrevious(event)">
+                    <i class="fas fa-arrow-left"></i> <span id="backLabel">Regresar</span>
+                </a>
+            </div>
         </header>
 
-        <!-- Admin Bar -->
         <div class="admin-bar" id="adminControls">
-            <button class="btn-admin" onclick="openAddModal()" style="background: rgba(46, 204, 113, 0.15); color: #27ae60; border-color: rgba(46, 204, 113, 0.3);">➕ Agregar Registro</button>
-            <button class="btn-admin" onclick="fetchDataFromCloud()" style="background: rgba(52, 168, 83, 0.1); color: #34A853; border-color: rgba(52, 168, 83, 0.3);">🔄 Sincronizar Google Sheets</button>
-            <button class="btn-admin" onclick="downloadRomanceTemplate()">📥 Descargar Plantilla</button>
-            <button class="btn-admin" onclick="document.getElementById('excelFileInput').click()">📂 Subir Masivo Excel</button>
+            <button type="button" class="btn-admin" onclick="openAddModal()" style="background: rgba(46, 204, 113, 0.15); color: #27ae60;">➕ Agregar Registro</button>
+            <button type="button" class="btn-admin" onclick="fetchDataFromCloud()">🔄 Sincronizar Sheets</button>
+            <button type="button" class="btn-admin" onclick="downloadRomanceTemplate()">📥 Descargar Plantilla</button>
+            <button type="button" class="btn-admin" onclick="document.getElementById('excelFileInput').click()">📂 Subir Masivo Excel</button>
             <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" style="display:none" onchange="handleRomanceExcelUpload(event)">
             <span class="sync-status" id="syncStatus"><i class="fas fa-check-circle"></i> Sincronizado</span>
-            <button class="btn-admin" onclick="logoutAdmin()" style="border-color: #c0392b; color: #c0392b;">Cerrar Sesión</button>
+            <button type="button" class="btn-admin" onclick="logoutAdmin()" style="border-color: #c0392b; color: #c0392b;">Cerrar Sesión</button>
         </div>
 
-        <!-- Título de la Sección -->
         <div class="section-header">
-            <h1>Romance y Bodas en San Miguel</h1>
-            <p>Encuentra wedding planners expertas, recintos espectaculares para bodas y experiencias o cenas románticas inolvidables.</p>
+            <h1 id="pageTitle">Romance y Bodas en San Miguel</h1>
+            <p id="pageSubtitle">Encuentra wedding planners expertas, recintos espectaculares para bodas y experiencias o cenas románticas inolvidables.</p>
         </div>
 
-        <!-- Barra de Búsqueda -->
         <div class="search-bar-wrap">
             <i class="fas fa-search"></i>
             <input type="text" id="searchInput" placeholder="Busca planeadoras, recintos o cenas románticas..." oninput="handleSearch()">
         </div>
 
-        <!-- Filtros por Categoría de Romance -->
         <div class="filter-container" id="filterContainer">
-            <button class="filter-btn active" onclick="filterRomance('todos')">Todos</button>
-            <button class="filter-btn" onclick="filterRomance('Wedding Planners')">Wedding Planners</button>
-            <button class="filter-btn" onclick="filterRomance('Recintos y Haciendas')">Recintos y Haciendas</button>
-            <button class="filter-btn" onclick="filterRomance('Cenas y Experiencias')">Cenas y Experiencias</button>
+            <button type="button" class="filter-btn active" data-filter="todos" onclick="filterRomance('todos', this)">Todos</button>
+            <button type="button" class="filter-btn" data-filter="Wedding planner" onclick="filterRomance('Wedding planner', this)">Wedding Planners</button>
+            <button type="button" class="filter-btn" data-filter="Recintos y Haciendas" onclick="filterRomance('Recintos y Haciendas', this)">Recintos y Haciendas</button>
+            <button type="button" class="filter-btn" data-filter="Cenas y Experiencias" onclick="filterRomance('Cenas y Experiencias', this)">Cenas y Experiencias</button>
         </div>
 
-        <!-- Grid de Romance -->
         <div class="romance-grid" id="romanceGridContainer"></div>
 
-        <!-- Footer -->
         <footer>
-            <span>Vive San Miguel — Tu Guía de Confianza</span>
-            <button class="admin-trigger" onclick="openLoginModal()">🔒 Admin</button>
+            <span id="footerText">Vive San Miguel — Tu Guía de Confianza</span>
+            <button type="button" class="admin-trigger" onclick="openLoginModal()">🔒 Admin</button>
         </footer>
-
     </div>
 
-    <!-- Modales -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-content">
             <div class="modal-top">
                 <h3>Acceso Restringido</h3>
-                <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+                <button type="button" class="close-btn" onclick="closeLoginModal()">&times;</button>
             </div>
             <form onsubmit="handleLogin(event)">
-                <div class="input-group">
-                    <label>Usuario</label>
-                    <input type="text" id="usernameInput" required placeholder="Usuario">
-                </div>
-                <div class="input-group">
-                    <label>Contraseña</label>
-                    <input type="password" id="passwordInput" required placeholder="Contraseña">
-                </div>
-                <div class="error-message" id="loginError">Credenciales incorrectas. Intente nuevamente.</div>
+                <div class="input-group"><label>Usuario</label><input type="text" id="usernameInput" required></div>
+                <div class="input-group"><label>Contraseña</label><input type="password" id="passwordInput" required></div>
+                <div class="error-message" id="loginError">Credenciales incorrectas.</div>
                 <button type="submit" class="btn-modal-save">Ingresar</button>
             </form>
         </div>
     </div>
 
-    <!-- Modal de Edición / Creación -->
     <div class="modal-overlay" id="editModal">
         <div class="modal-content">
             <div class="modal-top">
-                <h3 id="editModalTitle">Agregar / Editar Apartado de Romance</h3>
-                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+                <h3 id="editModalTitle">Agregar / Editar Romance</h3>
+                <button type="button" class="close-btn" onclick="closeEditModal()">&times;</button>
             </div>
             <form onsubmit="saveDataForm(event)">
                 <input type="hidden" id="editRomanceKey">
-                <div class="input-group">
-                    <label>Nombre del Lugar o Proveedor</label>
-                    <input type="text" id="editName" required>
-                </div>
-                <div class="input-group">
-                    <label>Categoría</label>
-                    <input type="text" id="editType" required placeholder="Ej. Wedding Planners, Recintos y Haciendas...">
-                </div>
-                <div class="input-group">
-                    <label>Descripción</label>
-                    <textarea id="editDesc" rows="3" required placeholder="Detalles de los servicios..."></textarea>
-                </div>
-                <div class="input-group">
-                    <label>Rango de Precio / Inversión</label>
-                    <input type="text" id="editPrice" required placeholder="Ej. $$$ (Cotización personalizada)">
-                </div>
-                <div class="input-group">
-                    <label>Teléfono</label>
-                    <input type="text" id="editPhone" required>
-                </div>
-                <div class="input-group">
-                    <label>Dirección Escrita</label>
-                    <input type="text" id="editAddress" required placeholder="Ej. Calzada de la Estación 59, Zona Centro">
-                </div>
-                <div class="input-group">
-                    <label>Enlace Google Maps (URL)</label>
-                    <input type="text" id="editMaps" required>
-                </div>
-                <div class="input-group">
-                    <label>Sitio Web (URL)</label>
-                    <input type="text" id="editWeb" required placeholder="Si no tiene, poner #">
-                </div>
-                <div class="input-group">
-                    <label>Enlace Instagram (URL)</label>
-                    <input type="text" id="editInstagram" required placeholder="https://instagram.com/... (Si no tiene, poner #)">
-                </div>
-                <div class="input-group">
-                    <label>Enlace Facebook (URL)</label>
-                    <input type="text" id="editFacebook" required placeholder="https://facebook.com/... (Si no tiene, poner #)">
-                </div>
-                <div class="input-group">
-                    <label>Foto 1 (URL o Archivo)</label>
-                    <div class="image-input-box">
-                        <input type="text" id="editImg1" placeholder="https://..." required>
-                        <input type="file" id="fileImg1" accept="image/*" onchange="convertImageFile(event, 'editImg1')">
-                        <button type="button" class="btn-upload-file" onclick="document.getElementById('fileImg1').click()">📁 Subir</button>
-                    </div>
-                </div>
-                <div class="input-group">
-                    <label>Foto 2 (URL o Archivo)</label>
-                    <div class="image-input-box">
-                        <input type="text" id="editImg2" placeholder="https://..." required>
-                        <input type="file" id="fileImg2" accept="image/*" onchange="convertImageFile(event, 'editImg2')">
-                        <button type="button" class="btn-upload-file" onclick="document.getElementById('fileImg2').click()">📁 Subir</button>
-                    </div>
-                </div>
-                <div class="input-group">
-                    <label>Foto 3 (URL o Archivo)</label>
-                    <div class="image-input-box">
-                        <input type="text" id="editImg3" placeholder="https://..." required>
-                        <input type="file" id="fileImg3" accept="image/*" onchange="convertImageFile(event, 'editImg3')">
-                        <button type="button" class="btn-upload-file" onclick="document.getElementById('fileImg3').click()">📁 Subir</button>
-                    </div>
-                </div>
-                <button type="submit" class="btn-modal-save" id="modalSaveBtn">Guardar Cambios</button>
+                <div class="input-group"><label>Nombre</label><input type="text" id="editName" required></div>
+                <div class="input-group"><label>Categoría</label><input type="text" id="editType" required></div>
+                <div class="input-group"><label>Descripción</label><textarea id="editDesc" rows="3" required></textarea></div>
+                <div class="input-group"><label>Precio / Inversión</label><input type="text" id="editPrice" required></div>
+                <div class="input-group"><label>Teléfono</label><input type="text" id="editPhone" required></div>
+                <div class="input-group"><label>Dirección</label><input type="text" id="editAddress" required></div>
+                <div class="input-group"><label>Google Maps URL</label><input type="text" id="editMaps" required></div>
+                <div class="input-group"><label>Sitio Web URL</label><input type="text" id="editWeb" required value="#"></div>
+                <div class="input-group"><label>Instagram URL</label><input type="text" id="editInstagram" required value="#"></div>
+                <div class="input-group"><label>Facebook URL</label><input type="text" id="editFacebook" required value="#"></div>
+                <div class="input-group"><label>Foto 1 URL</label><input type="text" id="editImg1"></div>
+                <div class="input-group"><label>Foto 2 URL</label><input type="text" id="editImg2"></div>
+                <div class="input-group"><label>Foto 3 URL</label><input type="text" id="editImg3"></div>
+                <button type="submit" class="btn-modal-save">Guardar Cambios</button>
             </form>
         </div>
     </div>
 
-    <!-- FORMULARIO OCULTO PARA ENVÍO INVISIBLE A GOOGLE SHEETS -->
     <iframe name="hidden_iframe_romance" id="hidden_iframe_romance" style="display:none;"></iframe>
-    <form id="sheetsSyncFormRomance" action="https://script.google.com/macros/s/AKfycbxLZkNdRD-nO1MNtY1MxW7ATvZoojsS_OAjkA0LJTQvHVSYaSGO74fyss8fYrUD4j-_NQ/exec" method="POST" target="hidden_iframe_romance" style="display:none;">
+    <form id="sheetsSyncFormRomance" action="https://script.google.com/macros/s/AKfycbyK_FnlKeHGLxJ4rbCU9V_-z0c6LtmMS4gNQoVwO3GpoLjK3xkwbhqG4itGoOC_rXulkg/exec?lang=es" method="POST" target="hidden_iframe_romance" style="display:none;">
         <input type="hidden" name="payload" id="formPayloadInputRomance">
     </form>
 
     <script>
         const AUTH_USER = "vivesanmiguel";
         const AUTH_PASS = "c4rl0s1107";
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxLZkNdRD-nO1MNtY1MxW7ATvZoojsS_OAjkA0LJTQvHVSYaSGO74fyss8fYrUD4j-_NQ/exec";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyK_FnlKeHGLxJ4rbCU9V_-z0c6LtmMS4gNQoVwO3GpoLjK3xkwbhqG4itGoOC_rXulkg/exec";
+        const FALLBACK_IMG = "https://images.unsplash.com/photo-1519741497674-611481863552";
 
+        const UI_TEXT = {
+            es: {
+                docTitle: "Vive San Miguel | Romance, Bodas y Cenas Románticas",
+                langLabel: "ES → EN", back: "Regresar",
+                title: "Romance y Bodas en San Miguel",
+                subtitle: "Encuentra wedding planners expertas, recintos espectaculares para bodas y experiencias o cenas románticas inolvidables.",
+                searchPlaceholder: "Busca planeadoras, recintos o cenas románticas...",
+                filters: { todos: "Todos", "Wedding planner": "Wedding Planners", "Recintos y Haciendas": "Recintos y Haciendas", "Cenas y Experiencias": "Cenas y Experiencias" },
+                map: "Mapa", wa: "Contactar por WhatsApp",
+                footer: "Vive San Miguel — Tu Guía de Confianza",
+                empty: "No se encontraron registros de romance con los filtros aplicados.",
+                synced: "Sincronizado", updating: "Actualizando...", saving: "Guardando en Sheets..."
+            },
+            en: {
+                docTitle: "Vive San Miguel | Romance, Weddings & Romantic Dinners",
+                langLabel: "EN → ES", back: "Back",
+                title: "Romance & Weddings in San Miguel",
+                subtitle: "Find expert wedding planners, stunning wedding venues, and unforgettable romantic experiences or dinners.",
+                searchPlaceholder: "Search planners, venues, or romantic dinners...",
+                filters: { todos: "All", "Wedding planner": "Wedding Planners", "Recintos y Haciendas": "Venues & Haciendas", "Cenas y Experiencias": "Dinners & Experiences" },
+                map: "Map", wa: "Contact via WhatsApp",
+                footer: "Vive San Miguel — Your Trusted Guide",
+                empty: "No romance listings found for the selected filters.",
+                synced: "Synced", updating: "Updating...", saving: "Saving to Sheets..."
+            }
+        };
+
+        let currentLang = localStorage.getItem("sma_lang") === "en" ? "en" : "es";
         let cloudDataCache = [];
         let currentEditingKey = null;
-        let currentFilter = 'todos';
+        let currentFilter = "todos";
+        const slideIndices = {};
 
-        // Carga INSTANTÁNEA desde caché local + sincronización en segundo plano
-        function initApp() {
-            const localData = localStorage.getItem('sma_romance_data');
-            if (localData) {
-                try {
-                    cloudDataCache = JSON.parse(localData);
-                    renderRomance(currentFilter, '');
-                } catch(e) {
-                    cloudDataCache = [];
-                    const container = document.getElementById('romanceGridContainer');
-                    if (container) {
-                        container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">Cargando registros...</p>`;
-                    }
-                }
-            } else {
-                const container = document.getElementById('romanceGridContainer');
-                if (container) {
-                    container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">Cargando registros...</p>`;
-                }
+        function goBackPrevious(e) {
+            if (document.referrer && document.referrer.indexOf(window.location.hostname) !== -1 && window.history.length > 1) {
+                e.preventDefault();
+                window.history.back();
             }
-            // Sincronización en segundo plano (no bloquea la interfaz)
+        }
+
+        function getStorageKey(lang) { return lang === "en" ? "sma_romance_data_en" : "sma_romance_data"; }
+
+        function applyLanguageUI() {
+            const t = UI_TEXT[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = t.docTitle;
+            document.getElementById("langLabel").textContent = t.langLabel;
+            document.getElementById("langToggleBtn").classList.toggle("is-en", currentLang === "en");
+            document.getElementById("backLabel").textContent = t.back;
+            document.getElementById("pageTitle").textContent = t.title;
+            document.getElementById("pageSubtitle").textContent = t.subtitle;
+            document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+            document.getElementById("footerText").textContent = t.footer;
+            document.querySelectorAll("#filterContainer .filter-btn").forEach(btn => {
+                const key = btn.getAttribute("data-filter");
+                if (t.filters[key]) btn.textContent = t.filters[key];
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === "es" ? "en" : "es";
+            localStorage.setItem("sma_lang", currentLang);
+            applyLanguageUI();
+            initApp();
+        }
+
+        function initApp() {
+            applyLanguageUI();
+            const localData = localStorage.getItem(getStorageKey(currentLang));
+            if (localData) { try { cloudDataCache = JSON.parse(localData); } catch (e) { cloudDataCache = []; } }
+            renderRomance(currentFilter, document.getElementById("searchInput")?.value || "");
             fetchDataFromCloud();
         }
 
         async function fetchDataFromCloud() {
-            const statusEl = document.getElementById('syncStatus');
-            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Actualizando...`;
-
+            const t = UI_TEXT[currentLang];
+            const statusEl = document.getElementById("syncStatus");
+            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t.updating}`;
             try {
-                const response = await fetch(GOOGLE_SCRIPT_URL, { cache: 'no-store' });
+                const response = await fetch(`${GOOGLE_SCRIPT_URL}?lang=${currentLang}`, { cache: "no-store" });
                 const cloudData = await response.json();
-                
                 if (Array.isArray(cloudData) && cloudData.length > 0) {
-                    const newCache = cloudData.map(item => {
+                    cloudDataCache = cloudData.map(item => {
                         let imgs = item.images || item.fotos || [item.foto_1, item.foto_2, item.foto_3];
-                        if (typeof imgs === 'string') {
-                            try { imgs = JSON.parse(imgs); } catch(e) { imgs = imgs.split(',').map(s => s.trim()); }
-                        }
-                        if (!Array.isArray(imgs)) imgs = ['https://images.unsplash.com/photo-1519741497674-611481863552'];
-                        imgs = imgs.filter(i => i && String(i).trim() !== '');
-
+                        if (typeof imgs === "string") { try { imgs = JSON.parse(imgs); } catch (e) { imgs = imgs.split(",").map(s => s.trim()); } }
+                        if (!Array.isArray(imgs)) imgs = [FALLBACK_IMG];
+                        imgs = imgs.filter(i => i && String(i).trim() !== "" && !String(i).startsWith("data:image/"));
+                        if (!imgs.length) imgs = [FALLBACK_IMG];
                         return {
-                            key: item.key || 'rom_' + Math.random().toString(36).substring(2, 7),
-                            name: item.name || item.nombre || 'Sin Nombre',
-                            type: item.type || item.categoria || 'Wedding Planners',
-                            desc: item.desc || item.descripcion || '',
-                            price: item.price || item.precio || '$$$',
-                            phone: item.phone || item.telefono || '',
-                            address: item.address || item.direccion || '',
-                            maps: item.maps || item.direccion_maps || '#',
-                            web: item.web || item.sitio_web || '#',
-                            instagram: item.instagram || item.ig || '#',
-                            facebook: item.facebook || item.fb || '#',
+                            key: item.key || "rom_" + Math.random().toString(36).slice(2, 7),
+                            name: item.name || item.nombre || "",
+                            type: item.type || item.categoria || "Wedding planner",
+                            desc: item.desc || item.descripcion || "",
+                            price: item.price || item.precio || "",
+                            phone: item.phone || item.telefono || "",
+                            address: item.address || item.direccion || "",
+                            maps: item.maps || "#",
+                            web: item.web || "#",
+                            instagram: item.instagram || "#",
+                            facebook: item.facebook || "#",
                             images: imgs
                         };
                     });
-
-                    // Solo re-renderiza si los datos realmente cambiaron
-                    const oldJson = JSON.stringify(cloudDataCache);
-                    const newJson = JSON.stringify(newCache);
-                    if (oldJson !== newJson) {
-                        cloudDataCache = newCache;
-                        localStorage.setItem('sma_romance_data', newJson);
-                        renderRomance(currentFilter, document.getElementById('searchInput')?.value || '');
-                    }
+                    localStorage.setItem(getStorageKey(currentLang), JSON.stringify(cloudDataCache));
+                    renderRomance(currentFilter, document.getElementById("searchInput")?.value || "");
                 }
-                if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> Sincronizado`;
-            } catch (error) {
-                console.warn("Usando respaldo local por error de red:", error);
-                if (statusEl) statusEl.innerHTML = `<i class="fas fa-wifi"></i> Modo offline`;
+                if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${t.synced}`;
+            } catch (e) {
+                if (statusEl) statusEl.innerHTML = `<i class="fas fa-wifi"></i> Offline`;
             }
         }
 
         function pushDataToGoogleSheets(dataArray) {
-            // Protección: no sobrescribir la nube con un arreglo vacío si ya hay datos
-            if ((!dataArray || dataArray.length === 0) && cloudDataCache.length > 0) {
-                console.warn("Intento de enviar datos vacíos bloqueado por seguridad.");
-                return;
-            }
-
+            if ((!dataArray || !dataArray.length) && cloudDataCache.length) return;
+            const t = UI_TEXT[currentLang];
             cloudDataCache = [...dataArray];
-            localStorage.setItem('sma_romance_data', JSON.stringify(cloudDataCache));
-            renderRomance(currentFilter, document.getElementById('searchInput')?.value || '');
-
-            const statusEl = document.getElementById('syncStatus');
-            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Guardando en Sheets...`;
-
-            const payload = cloudDataCache.map(item => ({
-                key: item.key,
-                name: item.name,
-                type: item.type,
-                desc: item.desc,
-                price: item.price,
-                phone: item.phone,
-                address: item.address,
-                maps: item.maps,
-                web: item.web,
-                instagram: item.instagram,
-                facebook: item.facebook,
+            localStorage.setItem(getStorageKey(currentLang), JSON.stringify(cloudDataCache));
+            renderRomance(currentFilter, document.getElementById("searchInput")?.value || "");
+            const statusEl = document.getElementById("syncStatus");
+            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t.saving}`;
+            const form = document.getElementById("sheetsSyncFormRomance");
+            form.action = `${GOOGLE_SCRIPT_URL}?lang=${currentLang}`;
+            document.getElementById("formPayloadInputRomance").value = JSON.stringify(cloudDataCache.map(item => ({
+                ...item,
                 images: Array.isArray(item.images) ? JSON.stringify(item.images) : item.images
-            }));
-
-            document.getElementById('formPayloadInputRomance').value = JSON.stringify(payload);
-            document.getElementById('sheetsSyncFormRomance').submit();
-
-            setTimeout(() => {
-                if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> Sincronizado`;
-            }, 1500);
+            })));
+            form.submit();
+            setTimeout(() => { if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${t.synced}`; }, 1500);
         }
 
-        function checkSession() {
-            const isLogged = localStorage.getItem('sma_admin_logged') === 'true';
-            const controls = document.getElementById('adminControls');
-            if (isLogged) controls.classList.add('active');
-            else controls.classList.remove('active');
-        }
-
-        function filterRomance(category) {
+        function checkSession() { document.getElementById("adminControls").classList.toggle("active", localStorage.getItem("sma_admin_logged") === "true"); }
+        function filterRomance(category, btnEl) {
             currentFilter = category;
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            renderRomance(category, document.getElementById('searchInput').value);
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            renderRomance(category, document.getElementById("searchInput").value);
         }
+        function handleSearch() { renderRomance(currentFilter, document.getElementById("searchInput").value); }
 
-        function handleSearch() {
-            renderRomance(currentFilter, document.getElementById('searchInput').value);
-        }
-
-        function renderRomance(filter = 'todos', searchQuery = '') {
-            const isLogged = localStorage.getItem('sma_admin_logged') === 'true';
-            const container = document.getElementById('romanceGridContainer');
-            if (!container) return;
-
-            let filtered = filter === 'todos' ? cloudDataCache : cloudDataCache.filter(r => r.type === filter);
-
-            if (searchQuery && searchQuery.trim() !== '') {
+        function renderRomance(filter = "todos", searchQuery = "") {
+            const t = UI_TEXT[currentLang];
+            const isLogged = localStorage.getItem("sma_admin_logged") === "true";
+            const container = document.getElementById("romanceGridContainer");
+            let filtered = filter === "todos" ? cloudDataCache : cloudDataCache.filter(r => (r.type || "").toLowerCase() === filter.toLowerCase());
+            if (searchQuery && searchQuery.trim() !== "") {
                 const q = searchQuery.toLowerCase();
-                filtered = filtered.filter(r => 
-                    (r.name && r.name.toLowerCase().includes(q)) || 
-                    (r.type && r.type.toLowerCase().includes(q)) || 
-                    (r.desc && r.desc.toLowerCase().includes(q))
-                );
+                filtered = filtered.filter(r => [r.name, r.type, r.desc, r.address].some(v => (v || "").toLowerCase().includes(q)));
             }
+            if (!filtered.length) { container.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:3rem;">${t.empty}</p>`; return; }
 
-            if (filtered.length === 0) {
-                container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">No se encontraron registros de romance con los filtros aplicados.</p>`;
-                return;
-            }
-
-            // Construimos todo el HTML de una sola vez (mucho más rápido que += en bucle)
-            let html = '';
-            for (let i = 0; i < filtered.length; i++) {
-                const r = filtered[i];
-                let imgList = r.images;
-                if (typeof imgList === 'string') {
-                    try { imgList = JSON.parse(imgList); } catch(e) { imgList = imgList.split(',').map(s => s.trim()); }
-                }
-                if (!Array.isArray(imgList) || imgList.length === 0) {
-                    imgList = ['https://images.unsplash.com/photo-1519741497674-611481863552'];
-                }
-
-                let slidesHtml = '';
-                for (let idx = 0; idx < imgList.length; idx++) {
-                    const cleanImg = String(imgList[idx]).trim();
-                    slidesHtml += `<div class="carousel-slide"><img src="${cleanImg}" alt="${r.name} foto ${idx+1}" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552'"></div>`;
-                }
-
-                const cleanPhone = String(r.phone || '').replace(/[^0-9+]/g, '');
-                const cleanWa = cleanPhone.replace('+', '');
-
-                const webButtonHtml = (r.web && r.web !== '#') ? `
-                    <a href="${r.web}" target="_blank" rel="noopener noreferrer" class="btn-action web">
-                        <i class="fas fa-globe"></i> Web
-                    </a>
-                ` : '';
-
-                const igButtonHtml = (r.instagram && r.instagram !== '#') ? `
-                    <a href="${r.instagram}" target="_blank" rel="noopener noreferrer" class="btn-action instagram">
-                        <i class="fab fa-instagram"></i> IG
-                    </a>
-                ` : '';
-
-                const fbButtonHtml = (r.facebook && r.facebook !== '#') ? `
-                    <a href="${r.facebook}" target="_blank" rel="noopener noreferrer" class="btn-action facebook">
-                        <i class="fab fa-facebook-f"></i> FB
-                    </a>
-                ` : '';
-
-                html += `
+            container.innerHTML = filtered.map(r => {
+                const imgList = Array.isArray(r.images) && r.images.length ? r.images : [FALLBACK_IMG];
+                const cleanWa = String(r.phone || "").replace(/[^0-9]/g, "");
+                return `
                     <div class="romance-card" id="card-${r.key}">
                         <div class="carousel-container">
-                            <span class="type-badge">${r.type || ''}</span>
-                            <span class="price-badge">${r.price || ''}</span>
-                            <div class="carousel-slides" id="slides-${r.key}">
-                                ${slidesHtml}
-                            </div>
-                            ${imgList.length > 1 ? `
-                                <button class="carousel-btn prev" onclick="moveSlide('${r.key}', -1)"><i class="fas fa-chevron-left"></i></button>
-                                <button class="carousel-btn next" onclick="moveSlide('${r.key}', 1)"><i class="fas fa-chevron-right"></i></button>
-                            ` : ''}
+                            <span class="type-badge">${r.type || ""}</span>
+                            <span class="price-badge">${r.price || ""}</span>
+                            <div class="carousel-slides" id="slides-${r.key}">${imgList.map((img, idx) => `<div class="carousel-slide"><img src="${img}" alt="${r.name} ${idx + 1}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"></div>`).join("")}</div>
+                            ${imgList.length > 1 ? `<button type="button" class="carousel-btn prev" onclick="moveSlide('${r.key}',-1)"><i class="fas fa-chevron-left"></i></button><button type="button" class="carousel-btn next" onclick="moveSlide('${r.key}',1)"><i class="fas fa-chevron-right"></i></button>` : ""}
                         </div>
                         <div class="romance-body">
                             <div>
-                                <h3 class="romance-name">${r.name || ''}</h3>
-                                <p class="romance-desc">${r.desc || ''}</p>
+                                <h3 class="romance-name">${r.name || ""}</h3>
+                                <p class="romance-desc">${r.desc || ""}</p>
                                 <div class="romance-meta">
-                                    <div class="meta-item">
-                                        <i class="fas fa-phone-alt"></i> <span>${r.phone || ''}</span>
-                                    </div>
-                                    <a href="${r.maps || '#'}" target="_blank" rel="noopener noreferrer" class="meta-item">
-                                        <i class="fas fa-map-marker-alt"></i> <span>${r.address || ''}</span>
-                                    </a>
+                                    <div class="meta-item"><i class="fas fa-phone-alt"></i><span>${r.phone || ""}</span></div>
+                                    <a href="${r.maps || "#"}" target="_blank" rel="noopener noreferrer" class="meta-item"><i class="fas fa-map-marker-alt"></i><span>${r.address || ""}</span></a>
                                 </div>
                             </div>
                             <div>
                                 <div class="romance-actions">
                                     <div class="action-row">
-                                        <a href="${r.maps || '#'}" target="_blank" rel="noopener noreferrer" class="btn-action map">
-                                            <i class="fas fa-directions"></i> Mapa
-                                        </a>
-                                        ${webButtonHtml}
-                                        ${igButtonHtml}
-                                        ${fbButtonHtml}
+                                        <a href="${r.maps || "#"}" target="_blank" rel="noopener noreferrer" class="btn-action map"><i class="fas fa-directions"></i> ${t.map}</a>
+                                        ${r.web && r.web !== "#" ? `<a href="${r.web}" target="_blank" rel="noopener noreferrer" class="btn-action web"><i class="fas fa-globe"></i> Web</a>` : ""}
+                                        ${r.instagram && r.instagram !== "#" ? `<a href="${r.instagram}" target="_blank" rel="noopener noreferrer" class="btn-action instagram"><i class="fab fa-instagram"></i> IG</a>` : ""}
+                                        ${r.facebook && r.facebook !== "#" ? `<a href="${r.facebook}" target="_blank" rel="noopener noreferrer" class="btn-action facebook"><i class="fab fa-facebook-f"></i> FB</a>` : ""}
                                     </div>
-                                    <a href="https://wa.me/${cleanWa}?text=Hola,%20me%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20sobre:%20${encodeURIComponent(r.name || '')}" target="_blank" rel="noopener noreferrer" class="btn-action whatsapp">
-                                        <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
-                                    </a>
+                                    <a href="https://wa.me/${cleanWa}?text=${encodeURIComponent(r.name || "")}" target="_blank" rel="noopener noreferrer" class="btn-action whatsapp"><i class="fab fa-whatsapp"></i> ${t.wa}</a>
                                 </div>
-                                ${isLogged ? `
-                                    <div style="display: flex; gap: 6px; margin-top: 10px;">
-                                        <button class="btn-admin" style="flex: 1;" onclick="openEditModal('${r.key}')">✏️ Editar</button>
-                                        <button class="btn-admin" style="flex: 1; border-color: #c0392b; color: #c0392b;" onclick="deleteItem('${r.key}')">🗑️ Eliminar</button>
-                                    </div>
-                                ` : ''}
+                                ${isLogged ? `<div style="display:flex;gap:6px;margin-top:10px;"><button type="button" class="btn-admin" style="flex:1;" onclick="openEditModal('${r.key}')">✏️ Editar</button><button type="button" class="btn-admin" style="flex:1;border-color:#c0392b;color:#c0392b;" onclick="deleteItem('${r.key}')">🗑️ Eliminar</button></div>` : ""}
                             </div>
                         </div>
-                    </div>
-                `;
-            }
-
-            // Una sola escritura al DOM → mucho más rápido
-            container.innerHTML = html;
+                    </div>`;
+            }).join("");
         }
 
-        const slideIndices = {};
         function moveSlide(key, direction) {
-            if (!slideIndices[key]) slideIndices[key] = 0;
             const r = cloudDataCache.find(el => el.key === key);
-            if (!r || !r.images) return;
-            let imgList = r.images;
-            if (typeof imgList === 'string') {
-                try { imgList = JSON.parse(imgList); } catch(e) { imgList = imgList.split(',').map(s => s.trim()); }
-            }
-
-            slideIndices[key] += direction;
-            if (slideIndices[key] >= imgList.length) slideIndices[key] = 0;
-            if (slideIndices[key] < 0) slideIndices[key] = imgList.length - 1;
-
+            if (!r || !Array.isArray(r.images)) return;
+            slideIndices[key] = ((slideIndices[key] || 0) + direction + r.images.length) % r.images.length;
             const slider = document.getElementById(`slides-${key}`);
-            if (slider) {
-                slider.style.transform = `translateX(-${slideIndices[key] * 100}%)`;
-            }
-        }
-
-        function convertImageFile(event, targetInputId) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(uploadEvent) {
-                document.getElementById(targetInputId).value = uploadEvent.target.result;
-            };
-            reader.readAsDataURL(file);
+            if (slider) slider.style.transform = `translateX(-${slideIndices[key] * 100}%)`;
         }
 
         function openLoginModal() {
-            if (localStorage.getItem('sma_admin_logged') === 'true') {
-                if (confirm("¿Desea cerrar la sesión de administración?")) logoutAdmin();
-                return;
-            }
-            document.getElementById('usernameInput').value = '';
-            document.getElementById('passwordInput').value = '';
-            document.getElementById('loginError').style.display = 'none';
-            document.getElementById('loginModal').classList.add('active');
+            if (localStorage.getItem("sma_admin_logged") === "true") { if (confirm("¿Cerrar sesión?")) logoutAdmin(); return; }
+            document.getElementById("loginError").style.display = "none";
+            document.getElementById("loginModal").classList.add("active");
         }
-
-        function closeLoginModal() { document.getElementById('loginModal').classList.remove('active'); }
-
+        function closeLoginModal() { document.getElementById("loginModal").classList.remove("active"); }
         function handleLogin(e) {
             e.preventDefault();
-            if (document.getElementById('usernameInput').value === AUTH_USER && document.getElementById('passwordInput').value === AUTH_PASS) {
-                localStorage.setItem('sma_admin_logged', 'true');
-                closeLoginModal();
-                checkSession();
-                renderRomance(currentFilter, document.getElementById('searchInput').value);
-                alert('¡Sesión iniciada con éxito!');
-            } else {
-                document.getElementById('loginError').style.display = 'block';
-            }
+            if (document.getElementById("usernameInput").value === AUTH_USER && document.getElementById("passwordInput").value === AUTH_PASS) {
+                localStorage.setItem("sma_admin_logged", "true"); closeLoginModal(); checkSession(); renderRomance(currentFilter, document.getElementById("searchInput").value);
+            } else { document.getElementById("loginError").style.display = "block"; }
         }
-
-        function logoutAdmin() {
-            localStorage.removeItem('sma_admin_logged');
-            checkSession();
-            renderRomance(currentFilter, document.getElementById('searchInput').value);
-            alert('Sesión cerrada.');
-        }
+        function logoutAdmin() { localStorage.removeItem("sma_admin_logged"); checkSession(); renderRomance(currentFilter, document.getElementById("searchInput").value); }
 
         function openAddModal() {
-            currentEditingKey = null;
-            document.getElementById('editModalTitle').innerText = 'Agregar Nuevo Registro de Romance';
-            document.getElementById('editRomanceKey').value = '';
-            document.getElementById('editName').value = '';
-            document.getElementById('editType').value = '';
-            document.getElementById('editDesc').value = '';
-            document.getElementById('editPrice').value = '';
-            document.getElementById('editPhone').value = '';
-            document.getElementById('editAddress').value = '';
-            document.getElementById('editMaps').value = '';
-            document.getElementById('editWeb').value = '#';
-            document.getElementById('editInstagram').value = '#';
-            document.getElementById('editFacebook').value = '#';
-            document.getElementById('editImg1').value = '';
-            document.getElementById('editImg2').value = '';
-            document.getElementById('editImg3').value = '';
-            document.getElementById('editModal').classList.add('active');
+            currentEditingKey = null; document.getElementById("editRomanceKey").value = "";
+            ["editName","editType","editDesc","editPrice","editPhone","editAddress","editMaps","editImg1","editImg2","editImg3"].forEach(id => document.getElementById(id).value = "");
+            document.getElementById("editWeb").value = "#"; document.getElementById("editInstagram").value = "#"; document.getElementById("editFacebook").value = "#";
+            document.getElementById("editModal").classList.add("active");
         }
-
         function openEditModal(key) {
-            const r = cloudDataCache.find(el => el.key === key);
-            if (!r) return;
-            currentEditingKey = key;
-            document.getElementById('editModalTitle').innerText = 'Editar Registro de Romance';
-            document.getElementById('editRomanceKey').value = key;
-            document.getElementById('editName').value = r.name;
-            document.getElementById('editType').value = r.type;
-            document.getElementById('editDesc').value = r.desc;
-            document.getElementById('editPrice').value = r.price;
-            document.getElementById('editPhone').value = r.phone;
-            document.getElementById('editAddress').value = r.address;
-            document.getElementById('editMaps').value = r.maps;
-            document.getElementById('editWeb').value = r.web || '#';
-            document.getElementById('editInstagram').value = r.instagram || '#';
-            document.getElementById('editFacebook').value = r.facebook || '#';
-            
-            let imgList = r.images;
-            if (typeof imgList === 'string') {
-                try { imgList = JSON.parse(imgList); } catch(e) { imgList = imgList.split(',').map(s => s.trim()); }
-            }
-            document.getElementById('editImg1').value = (imgList && imgList[0]) ? imgList[0] : '';
-            document.getElementById('editImg2').value = (imgList && imgList[1]) ? imgList[1] : '';
-            document.getElementById('editImg3').value = (imgList && imgList[2]) ? imgList[2] : '';
-            document.getElementById('editModal').classList.add('active');
+            const r = cloudDataCache.find(el => el.key === key); if (!r) return;
+            currentEditingKey = key; document.getElementById("editRomanceKey").value = key;
+            document.getElementById("editName").value = r.name; document.getElementById("editType").value = r.type;
+            document.getElementById("editDesc").value = r.desc; document.getElementById("editPrice").value = r.price;
+            document.getElementById("editPhone").value = r.phone; document.getElementById("editAddress").value = r.address;
+            document.getElementById("editMaps").value = r.maps; document.getElementById("editWeb").value = r.web || "#";
+            document.getElementById("editInstagram").value = r.instagram || "#"; document.getElementById("editFacebook").value = r.facebook || "#";
+            document.getElementById("editImg1").value = r.images?.[0] || ""; document.getElementById("editImg2").value = r.images?.[1] || ""; document.getElementById("editImg3").value = r.images?.[2] || "";
+            document.getElementById("editModal").classList.add("active");
         }
-
-        function closeEditModal() { document.getElementById('editModal').classList.remove('active'); }
+        function closeEditModal() { document.getElementById("editModal").classList.remove("active"); }
 
         function saveDataForm(e) {
             e.preventDefault();
             const itemObj = {
-                key: currentEditingKey ? currentEditingKey : 'rom_' + Math.random().toString(36).substring(2, 9),
-                name: document.getElementById('editName').value,
-                type: document.getElementById('editType').value,
-                desc: document.getElementById('editDesc').value,
-                price: document.getElementById('editPrice').value,
-                phone: document.getElementById('editPhone').value,
-                address: document.getElementById('editAddress').value,
-                maps: document.getElementById('editMaps').value,
-                web: document.getElementById('editWeb').value || '#',
-                instagram: document.getElementById('editInstagram').value || '#',
-                facebook: document.getElementById('editFacebook').value || '#',
-                images: [
-                    document.getElementById('editImg1').value,
-                    document.getElementById('editImg2').value,
-                    document.getElementById('editImg3').value
-                ].filter(img => img && img.trim() !== '')
+                key: currentEditingKey || "rom_" + Math.random().toString(36).slice(2, 7),
+                name: document.getElementById("editName").value, type: document.getElementById("editType").value,
+                desc: document.getElementById("editDesc").value, price: document.getElementById("editPrice").value,
+                phone: document.getElementById("editPhone").value, address: document.getElementById("editAddress").value,
+                maps: document.getElementById("editMaps").value, web: document.getElementById("editWeb").value || "#",
+                instagram: document.getElementById("editInstagram").value || "#", facebook: document.getElementById("editFacebook").value || "#",
+                images: [document.getElementById("editImg1").value, document.getElementById("editImg2").value, document.getElementById("editImg3").value].filter(Boolean)
             };
-
-            let updatedList = [...cloudDataCache];
-            if (currentEditingKey) {
-                const index = updatedList.findIndex(el => el.key === currentEditingKey);
-                if (index !== -1) updatedList[index] = itemObj;
-            } else {
-                updatedList.unshift(itemObj);
-            }
-
-            pushDataToGoogleSheets(updatedList);
-            closeEditModal();
-            alert('¡Guardado y sincronizado con Google Sheets exitosamente!');
+            const updatedList = [...cloudDataCache];
+            if (currentEditingKey) { const idx = updatedList.findIndex(el => el.key === currentEditingKey); if (idx !== -1) updatedList[idx] = itemObj; }
+            else { updatedList.unshift(itemObj); }
+            pushDataToGoogleSheets(updatedList); closeEditModal();
         }
-
-        function deleteItem(key) {
-            if (confirm("¿Estás seguro de eliminar este registro?")) {
-                let updatedList = cloudDataCache.filter(item => item.key !== key);
-                pushDataToGoogleSheets(updatedList);
-            }
-        }
+        function deleteItem(key) { if (confirm("¿Eliminar este registro?")) pushDataToGoogleSheets(cloudDataCache.filter(item => item.key !== key)); }
 
         function downloadRomanceTemplate() {
-            const flatData = cloudDataCache.map(el => ({
-                key: el.key,
-                name: el.name,
-                type: el.type,
-                desc: el.desc,
-                price: el.price,
-                phone: el.phone,
-                address: el.address,
-                maps: el.maps,
-                web: el.web,
-                instagram: el.instagram,
-                facebook: el.facebook,
-                images: Array.isArray(el.images) ? JSON.stringify(el.images) : el.images
-            }));
-            const worksheet = XLSX.utils.json_to_sheet(flatData);
-            const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, "Romance");
-            XLSX.writeFile(workbook, "plantilla_romance_vivesanmiguel.xlsx");
+            const ws = XLSX.utils.json_to_sheet(cloudDataCache.map(el => ({ ...el, images: Array.isArray(el.images) ? JSON.stringify(el.images) : el.images })));
+            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, currentLang === "en" ? "Romance_EN" : "Hoja 1");
+            XLSX.writeFile(wb, `plantilla_romance_${currentLang}.xlsx`);
         }
-
         function handleRomanceExcelUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
+            const file = e.target.files[0]; if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(evt) {
-                try {
-                    const dataArr = new Uint8Array(evt.target.result);
-                    const workbook = XLSX.read(dataArr, { type: 'array' });
-                    const sheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const json = XLSX.utils.sheet_to_json(sheet);
-                    if (json.length > 0) {
-                        let updatedList = [...cloudDataCache];
-                        json.forEach((row, idx) => {
-                            if (idx < updatedList.length) {
-                                if (row.name) updatedList[idx].name = row.name;
-                                if (row.type) updatedList[idx].type = row.type;
-                                if (row.desc) updatedList[idx].desc = row.desc;
-                                if (row.price) updatedList[idx].price = row.price;
-                                if (row.phone) updatedList[idx].phone = row.phone;
-                                if (row.address) updatedList[idx].address = row.address;
-                                if (row.maps) updatedList[idx].maps = row.maps;
-                                if (row.web) updatedList[idx].web = row.web;
-                                if (row.instagram) updatedList[idx].instagram = row.instagram;
-                                if (row.facebook) updatedList[idx].facebook = row.facebook;
-                                if (row.images) {
-                                    try {
-                                        updatedList[idx].images = typeof row.images === 'string' ? JSON.parse(row.images) : row.images;
-                                    } catch(e) {
-                                        updatedList[idx].images = [row.images];
-                                    }
-                                }
-                            }
-                        });
-                        pushDataToGoogleSheets(updatedList);
-                        alert('¡Importación masiva completada y enviada a Google Sheets!');
-                    }
-                } catch (err) {
-                    alert('Error al procesar el archivo Excel.');
-                }
+            reader.onload = evt => {
+                const wb = XLSX.read(new Uint8Array(evt.target.result), { type: "array" });
+                const json = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+                if (json.length) pushDataToGoogleSheets(json.map(r => ({ ...r, images: typeof r.images === "string" ? JSON.parse(r.images || "[]") : (r.images || []) })));
             };
             reader.readAsArrayBuffer(file);
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            checkSession();
-            initApp();
-        });
-
-        // Partículas y cursor
-        const cursorGlow = document.getElementById('cursor-glow');
-        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-        let glowX = mouseX, glowY = mouseY;
-
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
-
-        function animateGlow() {
-            glowX += (mouseX - glowX) * 0.1;
-            glowY += (mouseY - glowY) * 0.1;
-            cursorGlow.style.left = glowX + 'px';
-            cursorGlow.style.top = glowY + 'px';
-            requestAnimationFrame(animateGlow);
-        }
-        animateGlow();
-
-        const canvas = document.getElementById('immersive-canvas');
-        const ctx = canvas.getContext('2d');
-        let width, height, particles = [];
-
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.size = Math.random() * 2 + 0.5;
-                this.baseX = this.x;
-                this.baseY = this.y;
-                this.density = (Math.random() * 20) + 5;
-                this.vx = Math.random() * 0.4 - 0.2;
-                this.vy = Math.random() * 0.4 - 0.2;
-                this.color = 'rgba(166, 75, 42, 0.18)';
-            }
-            update() {
-                let dx = mouseX - this.x;
-                let dy = mouseY - this.y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-                let maxDistance = 150;
-                if (distance < maxDistance) {
-                    let force = (maxDistance - distance) / maxDistance;
-                    this.x -= (dx / distance) * force * this.density * 0.4;
-                    this.y -= (dy / distance) * force * this.density * 0.4;
-                } else {
-                    if (this.x !== this.baseX) this.x -= (this.x - this.baseX) / 25;
-                    if (this.y !== this.baseY) this.y -= (this.y - this.baseY) / 25;
-                }
-                this.baseX += this.vx;
-                this.baseY += this.vy;
-                if (this.baseX < 0 || this.baseX > width) this.baseX = Math.random() * width;
-                if (this.baseY < 0 || this.baseY > height) this.baseY = Math.random() * height;
-            }
-            draw() {
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            // Menos partículas = página más ligera y fluida (especialmente en móviles)
-            const count = Math.min(Math.floor((width * height) / 22000), 80);
-            for (let i = 0; i < count; i++) particles.push(new Particle());
-        }
-        initParticles();
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, width, height);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-            }
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
+        document.addEventListener("DOMContentLoaded", () => { checkSession(); initApp(); });
     </script>
 </body>
 </html>
