@@ -90,6 +90,71 @@
             background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(10px);
             border-radius: 20px;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-back-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--accent-terracotta);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-back-arrow:hover {
+            background: var(--accent-terracotta);
+            color: #ffffff;
+            border-color: var(--accent-terracotta);
+            transform: translateX(-2px);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .lang-switcher {
+            display: inline-flex;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 3px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-terracotta);
+            color: #ffffff;
         }
 
         .brand {
@@ -698,48 +763,59 @@
     <div class="container">
 
         <header>
-            <a href="https://carloschaires.github.io/vivesanmigueL/" class="brand">
-                <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" class="brand-logo" onerror="this.style.display='none'">
-                <span class="brand-name">Vive San Miguel</span>
-            </a>
-            <a href="https://carloschaires.github.io/vivesanmigueL/" class="btn-nav-home">Inicio</a>
+            <div class="header-left">
+                <button type="button" class="btn-back-arrow" onclick="goBack()" data-i18n-aria="backAria" title="Regresar">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <a href="https://carloschaires.github.io/vivesanmigueL/" class="brand">
+                    <img src="https://lh3.googleusercontent.com/d/1xW3HCK3utNSpM81IAiX-i1UzezDr-cXz" alt="Logo Vive San Miguel" class="brand-logo" onerror="this.style.display='none'">
+                    <span class="brand-name">Vive San Miguel</span>
+                </a>
+            </div>
+            <div class="header-actions">
+                <div class="lang-switcher" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn active" id="btn-es" onclick="setLanguage('es')">ES</button>
+                    <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+                </div>
+                <a href="https://carloschaires.github.io/vivesanmigueL/" class="btn-nav-home" data-i18n="navHome">Inicio</a>
+            </div>
         </header>
 
         <div class="admin-bar" id="adminControls">
-            <button class="btn-admin" onclick="openAddHotelModal()" style="background: rgba(46, 204, 113, 0.15); color: #27ae60; border-color: rgba(46, 204, 113, 0.3);">➕ Agregar Hospedaje</button>
-            <button class="btn-admin" onclick="syncWithGoogleSheets()" style="background: rgba(52, 168, 83, 0.1); color: #34A853; border-color: rgba(52, 168, 83, 0.3);">🔄 Sincronizar Google Sheets</button>
-            <button class="btn-admin" onclick="downloadHotelsTemplate()">📥 Descargar Plantilla</button>
-            <button class="btn-admin" onclick="document.getElementById('excelFileInput').click()">📂 Subir Masivo Excel</button>
+            <button class="btn-admin" onclick="openAddHotelModal()" style="background: rgba(46, 204, 113, 0.15); color: #27ae60; border-color: rgba(46, 204, 113, 0.3);" data-i18n="adminAdd">➕ Agregar Hospedaje</button>
+            <button class="btn-admin" onclick="syncWithGoogleSheets()" style="background: rgba(52, 168, 83, 0.1); color: #34A853; border-color: rgba(52, 168, 83, 0.3);" data-i18n="adminSync">🔄 Sincronizar Google Sheets</button>
+            <button class="btn-admin" onclick="downloadHotelsTemplate()" data-i18n="adminTemplate">📥 Descargar Plantilla</button>
+            <button class="btn-admin" onclick="document.getElementById('excelFileInput').click()" data-i18n="adminUpload">📂 Subir Masivo Excel</button>
             <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" style="display:none" onchange="handleHotelsExcelUpload(event)">
-            <span class="sync-status" id="syncStatus"><i class="fas fa-check-circle"></i> Sincronizado</span>
-            <button class="btn-admin" onclick="logoutAdmin()" style="border-color: #c0392b; color: #c0392b;">Cerrar Sesión</button>
+            <span class="sync-status" id="syncStatus"><i class="fas fa-check-circle"></i> <span data-i18n="synced">Sincronizado</span></span>
+            <button class="btn-admin" onclick="logoutAdmin()" style="border-color: #c0392b; color: #c0392b;" data-i18n="adminLogout">Cerrar Sesión</button>
         </div>
 
         <div class="section-header">
-            <h1>Hospedaje, Hoteles y Glamping</h1>
-            <p>Encuentra estancias excepcionales, haciendas coloniales, hoteles boutique y experiencias únicas de glamping bajo las estrellas.</p>
+            <h1 data-i18n="pageH1">Hospedaje, Hoteles y Glamping</h1>
+            <p data-i18n="pageSubtitle">Encuentra estancias excepcionales, haciendas coloniales, hoteles boutique y experiencias únicas de glamping bajo las estrellas.</p>
         </div>
 
         <div class="controls-wrapper">
             <div class="search-bar-wrap">
                 <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="Busca por nombre, tipo o características..." oninput="handleSearch()">
+                <input type="text" id="searchInput" placeholder="Busca por nombre, tipo o características..." data-i18n-placeholder="searchPlaceholder" oninput="handleSearch()">
             </div>
             <div class="price-filter-wrap" id="priceFilters">
-                <button class="filter-btn active" onclick="setPriceFilter('all')">Todos</button>
-                <button class="filter-btn" onclick="setPriceFilter('$')">$ (Económico)</button>
-                <button class="filter-btn" onclick="setPriceFilter('$$')">$$ (Moderado)</button>
-                <button class="filter-btn" onclick="setPriceFilter('$$$')">$$$ (Alto)</button>
-                <button class="filter-btn" onclick="setPriceFilter('$$$$')">$$$$ (Lujo)</button>
-                <button class="filter-btn" onclick="setPriceFilter('$$$$$')">$$$$$ (Exclusivo)</button>
+                <button class="filter-btn active" onclick="setPriceFilter('all', this)" data-i18n="filterAll">Todos</button>
+                <button class="filter-btn" onclick="setPriceFilter('$', this)">$ (<span data-i18n="priceBudget">Económico</span>)</button>
+                <button class="filter-btn" onclick="setPriceFilter('$$', this)">$$ (<span data-i18n="priceModerate">Moderado</span>)</button>
+                <button class="filter-btn" onclick="setPriceFilter('$$$', this)">$$$ (<span data-i18n="priceHigh">Alto</span>)</button>
+                <button class="filter-btn" onclick="setPriceFilter('$$$$', this)">$$$$ (<span data-i18n="priceLuxury">Lujo</span>)</button>
+                <button class="filter-btn" onclick="setPriceFilter('$$$$$', this)">$$$$$ (<span data-i18n="priceExclusive">Exclusivo</span>)</button>
             </div>
         </div>
 
         <div class="hotels-grid" id="hotelsGridContainer"></div>
 
         <footer>
-            <span>Vive San Miguel — Tu Guía de Confianza</span>
-            <button class="admin-trigger" onclick="openLoginModal()">🔒 Admin</button>
+            <span data-i18n="footerTagline">Vive San Miguel — Tu Guía de Confianza</span>
+            <button class="admin-trigger" onclick="openLoginModal()" data-i18n="adminBtn">🔒 Admin</button>
         </footer>
 
     </div>
@@ -748,20 +824,20 @@
     <div class="modal-overlay" id="loginModal">
         <div class="modal-content">
             <div class="modal-top">
-                <h3>Acceso Restringido</h3>
+                <h3 data-i18n="loginTitle">Acceso Restringido</h3>
                 <button class="close-btn" onclick="closeLoginModal()">&times;</button>
             </div>
             <form onsubmit="handleLogin(event)">
                 <div class="input-group">
-                    <label>Usuario</label>
+                    <label data-i18n="userLabel">Usuario</label>
                     <input type="text" id="usernameInput" required placeholder="Usuario">
                 </div>
                 <div class="input-group">
-                    <label>Contraseña</label>
+                    <label data-i18n="passLabel">Contraseña</label>
                     <input type="password" id="passwordInput" required placeholder="Contraseña">
                 </div>
-                <div class="error-message" id="loginError">Credenciales incorrectas. Intente nuevamente.</div>
-                <button type="submit" class="btn-modal-save">Ingresar</button>
+                <div class="error-message" id="loginError" data-i18n="loginError">Credenciales incorrectas. Intente nuevamente.</div>
+                <button type="submit" class="btn-modal-save" data-i18n="loginBtn">Ingresar</button>
             </form>
         </div>
     </div>
@@ -775,16 +851,24 @@
             <form onsubmit="saveHotelForm(event)">
                 <input type="hidden" id="editHotelKey">
                 <div class="input-group">
-                    <label>Nombre del Lugar</label>
+                    <label>Nombre del Lugar / Name</label>
                     <input type="text" id="editName" required>
                 </div>
                 <div class="input-group">
-                    <label>Tipo de Hospedaje</label>
+                    <label>Tipo de Hospedaje (ES)</label>
                     <input type="text" id="editType" required placeholder="Ej. Glamping, Hotel Boutique, Lujo...">
                 </div>
                 <div class="input-group">
-                    <label>Descripción</label>
+                    <label>Tipo de Hospedaje (EN - opcional)</label>
+                    <input type="text" id="editTypeEn" placeholder="Ej. Glamping, Boutique Hotel, Luxury...">
+                </div>
+                <div class="input-group">
+                    <label>Descripción (ES)</label>
                     <textarea id="editDesc" rows="3" required placeholder="Breve descripción del lugar..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Descripción (EN - opcional)</label>
+                    <textarea id="editDescEn" rows="3" placeholder="Short description in English..."></textarea>
                 </div>
                 <div class="input-group">
                     <label>Rango de Precio</label>
@@ -856,20 +940,141 @@
         const AUTH_PASS = "c4rl0s1107";
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyiOPIfRtyrjaUPPYO1LmWXkXL25IKj5fttNyx9m_XJEobWe2wn8CqJLTIYPRAybhro-w/exec";
 
-        let cloudHotelsCache = [];
+        const i18n = {
+            es: {
+                pageTitle: "Vive San Miguel | Hospedaje, Hoteles y Glamping",
+                backAria: "Regresar a la página anterior",
+                navHome: "Inicio",
+                pageH1: "Hospedaje, Hoteles y Glamping",
+                pageSubtitle: "Encuentra estancias excepcionales, haciendas coloniales, hoteles boutique y experiencias únicas de glamping bajo las estrellas.",
+                searchPlaceholder: "Busca por nombre, tipo o características...",
+                filterAll: "Todos",
+                priceBudget: "Económico",
+                priceModerate: "Moderado",
+                priceHigh: "Alto",
+                priceLuxury: "Lujo",
+                priceExclusive: "Exclusivo",
+                loading: "Cargando hospedajes...",
+                updating: "Actualizando...",
+                syncing: "Sincronizando...",
+                synced: "Sincronizado",
+                offline: "Modo offline",
+                empty: "No hay registros cargados. Sube tu Excel masivo desde el panel de administración o agrega un hospedaje.",
+                mapBtn: "Mapa",
+                webBtn: "Sitio Web",
+                bookBtn: "Reservar",
+                waBtn: "WhatsApp",
+                editBtn: "✏️ Editar",
+                deleteBtn: "🗑️ Eliminar",
+                footerTagline: "Vive San Miguel — Tu Guía de Confianza",
+                adminBtn: "🔒 Admin",
+                loginTitle: "Acceso Restringido",
+                userLabel: "Usuario",
+                passLabel: "Contraseña",
+                loginError: "Credenciales incorrectas. Intente nuevamente.",
+                loginBtn: "Ingresar",
+                adminAdd: "➕ Agregar Hospedaje",
+                adminSync: "🔄 Sincronizar Google Sheets",
+                adminTemplate: "📥 Descargar Plantilla",
+                adminUpload: "📂 Subir Masivo Excel",
+                adminLogout: "Cerrar Sesión",
+                addModalTitle: "Agregar Nuevo Hospedaje",
+                editModalTitle: "Editar Hospedaje",
+                photoAlt: "foto"
+            },
+            en: {
+                pageTitle: "Vive San Miguel | Lodging, Hotels & Glamping",
+                backAria: "Go back to the previous page",
+                navHome: "Home",
+                pageH1: "Lodging, Hotels & Glamping",
+                pageSubtitle: "Discover exceptional stays, colonial haciendas, boutique hotels, and unique glamping experiences under the stars.",
+                searchPlaceholder: "Search by name, type, or features...",
+                filterAll: "All",
+                priceBudget: "Budget",
+                priceModerate: "Moderate",
+                priceHigh: "Upscale",
+                priceLuxury: "Luxury",
+                priceExclusive: "Exclusive",
+                loading: "Loading stays...",
+                updating: "Updating...",
+                syncing: "Syncing...",
+                synced: "Synced",
+                offline: "Offline mode",
+                empty: "No listings available. Upload your bulk Excel from the admin panel or add a stay.",
+                mapBtn: "Map",
+                webBtn: "Website",
+                bookBtn: "Book Now",
+                waBtn: "WhatsApp",
+                editBtn: "✏️ Edit",
+                deleteBtn: "🗑️ Delete",
+                footerTagline: "Vive San Miguel — Your Trusted Guide",
+                adminBtn: "🔒 Admin",
+                loginTitle: "Restricted Access",
+                userLabel: "Username",
+                passLabel: "Password",
+                loginError: "Invalid credentials. Please try again.",
+                loginBtn: "Sign In",
+                adminAdd: "➕ Add Stay",
+                adminSync: "🔄 Sync Google Sheets",
+                adminTemplate: "📥 Download Template",
+                adminUpload: "📂 Bulk Excel Upload",
+                adminLogout: "Log Out",
+                addModalTitle: "Add New Stay",
+                editModalTitle: "Edit Stay",
+                photoAlt: "photo"
+            }
+        };
 
+        let currentLang = 'es';
+        let cloudHotelsCache = [];
         let currentPriceFilter = 'all';
         let currentEditingKey = null;
 
-        function setPriceFilter(price) {
+        function goBack() {
+            if (window.history.length > 1 && document.referrer) {
+                window.history.back();
+            } else {
+                window.location.href = 'https://carloschaires.github.io/vivesanmigueL/';
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = (lang === 'en') ? 'en' : 'es';
+            const dict = i18n[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = dict.pageTitle;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.setAttribute('placeholder', dict[key]);
+            });
+
+            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (dict[key]) el.setAttribute('aria-label', dict[key]);
+            });
+
+            document.getElementById('btn-es').classList.toggle('active', currentLang === 'es');
+            document.getElementById('btn-en').classList.toggle('active', currentLang === 'en');
+
+            try { localStorage.setItem('vsm_lang', currentLang); } catch (e) {}
+
+            renderHotels(document.getElementById('searchInput')?.value || '');
+        }
+
+        function setPriceFilter(price, btnEl) {
             currentPriceFilter = price;
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
             renderHotels(document.getElementById('searchInput').value);
         }
 
         async function initApp() {
-            // 1. Carga INSTANTÁNEA desde caché local (no espera nada)
             const localData = localStorage.getItem('sma_hotels_data');
             if (localData) {
                 try {
@@ -880,21 +1085,18 @@
                     renderHotels('');
                 }
             } else {
-                // Si no hay caché, mostramos mensaje mientras llega la sincronización
                 const container = document.getElementById('hotelsGridContainer');
                 if (container) {
-                    container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">Cargando hospedajes...</p>`;
+                    container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">${i18n[currentLang].loading}</p>`;
                 }
             }
 
-            // 2. Sincronización en segundo plano (NO bloquea la interfaz)
-            // No usamos await → la página ya se ve completa mientras se actualiza
             backgroundSync();
         }
 
         async function backgroundSync() {
             const statusEl = document.getElementById('syncStatus');
-            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Actualizando...`;
+            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>${i18n[currentLang].updating}</span>`;
 
             try {
                 const response = await fetch(GOOGLE_SCRIPT_URL, { cache: 'no-store' });
@@ -912,7 +1114,9 @@
                             key: item.key || 'hotel_' + Math.random().toString(36).substring(2, 7),
                             name: item.name || item.nombre || 'Hotel SMA',
                             type: item.type || item.categoria || 'Lujo',
+                            type_en: item.type_en || item.categoria_en || '',
                             desc: item.desc || item.descripcion || '',
+                            desc_en: item.desc_en || item.descripcion_en || '',
                             price: item.price || item.precio || '$$$',
                             phone: item.phone || item.telefono || '',
                             address: item.address || item.direccion || '',
@@ -924,7 +1128,6 @@
                         };
                     });
 
-                    // Solo actualizamos la vista si realmente cambió algo
                     const oldJson = JSON.stringify(cloudHotelsCache);
                     const newJson = JSON.stringify(newCache);
                     if (oldJson !== newJson) {
@@ -933,24 +1136,23 @@
                         renderHotels(document.getElementById('searchInput')?.value || '');
                     }
                 }
-                if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> Sincronizado`;
+                if (statusEl) statusEl.innerHTML = `<i class="fas fa-check-circle"></i> <span>${i18n[currentLang].synced}</span>`;
             } catch (err) {
                 console.log("Modo offline o error al conectar con Google Sheets.");
-                if (statusEl) statusEl.innerHTML = `<i class="fas fa-wifi"></i> Modo offline`;
+                if (statusEl) statusEl.innerHTML = `<i class="fas fa-wifi"></i> <span>${i18n[currentLang].offline}</span>`;
             }
         }
 
         function syncWithGoogleSheets() {
             const statusEl = document.getElementById('syncStatus');
-            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Sincronizando...`;
+            if (statusEl) statusEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>${i18n[currentLang].syncing}</span>`;
             
             backgroundSync().then(() => {
-                alert('¡Sincronización con Google Sheets completada!');
+                alert(currentLang === 'en' ? 'Google Sheets sync completed!' : '¡Sincronización con Google Sheets completada!');
             });
         }
 
         function pushDataToGoogleSheets(hotelsArray) {
-            // Protección crítica: No permitir sobrescribir la nube con un arreglo vacío si ya hay caché
             if ((!hotelsArray || hotelsArray.length === 0) && cloudHotelsCache.length > 0) {
                 console.warn("Intento de enviar datos vacíos bloqueado por seguridad.");
                 return;
@@ -964,7 +1166,9 @@
                 key: item.key,
                 name: item.name,
                 type: item.type,
+                type_en: item.type_en || '',
                 desc: item.desc,
+                desc_en: item.desc_en || '',
                 price: item.price,
                 phone: item.phone,
                 address: item.address,
@@ -991,6 +1195,7 @@
         }
 
         function renderHotels(searchQuery = '') {
+            const dict = i18n[currentLang];
             const isLogged = localStorage.getItem('sma_admin_logged') === 'true';
             const container = document.getElementById('hotelsGridContainer');
             if (!container) return;
@@ -1006,19 +1211,23 @@
                 filtered = filtered.filter(h => 
                     (h.name && h.name.toLowerCase().includes(q)) || 
                     (h.type && h.type.toLowerCase().includes(q)) || 
-                    (h.desc && h.desc.toLowerCase().includes(q))
+                    (h.type_en && h.type_en.toLowerCase().includes(q)) ||
+                    (h.desc && h.desc.toLowerCase().includes(q)) ||
+                    (h.desc_en && h.desc_en.toLowerCase().includes(q))
                 );
             }
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">No hay registros cargados. Sube tu Excel masivo desde el panel de administración o agrega un hospedaje.</p>`;
+                container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">${dict.empty}</p>`;
                 return;
             }
 
-            // Construimos todo el HTML de una sola vez (mucho más rápido que += en bucle)
             let html = '';
             for (let i = 0; i < filtered.length; i++) {
                 const h = filtered[i];
+                const displayType = (currentLang === 'en' && h.type_en) ? h.type_en : (h.type || '');
+                const displayDesc = (currentLang === 'en' && h.desc_en) ? h.desc_en : (h.desc || '');
+
                 let imgList = h.images;
                 if (typeof imgList === 'string') {
                     try { imgList = JSON.parse(imgList); } catch(e) { imgList = imgList.split(',').map(s => s.trim()); }
@@ -1030,31 +1239,31 @@
                 let slidesHtml = '';
                 for (let idx = 0; idx < imgList.length; idx++) {
                     const cleanImg = String(imgList[idx]).trim();
-                    slidesHtml += `<div class="carousel-slide"><img src="${cleanImg}" alt="${h.name} foto ${idx+1}" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945'"></div>`;
+                    slidesHtml += `<div class="carousel-slide"><img src="${cleanImg}" alt="${h.name} ${dict.photoAlt} ${idx+1}" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945'"></div>`;
                 }
 
                 const webButtonHtml = (h.web && h.web !== '#') ? `
                     <a href="${h.web}" target="_blank" rel="noopener noreferrer" class="btn-action web">
-                        <i class="fas fa-globe"></i> Sitio Web
+                        <i class="fas fa-globe"></i> ${dict.webBtn}
                     </a>
                 ` : '';
 
                 const bookingButtonHtml = (h.booking && h.booking.trim() !== '') ? `
                     <a href="${h.booking}" target="_blank" rel="noopener noreferrer" class="btn-action booking">
-                        <i class="fas fa-bed"></i> Reservar
+                        <i class="fas fa-bed"></i> ${dict.bookBtn}
                     </a>
                 ` : '';
 
                 const whatsappButtonHtml = (h.whatsapp && h.whatsapp.trim() !== '') ? `
                     <a href="${h.whatsapp}" target="_blank" rel="noopener noreferrer" class="btn-action whatsapp">
-                        <i class="fab fa-whatsapp"></i> WhatsApp
+                        <i class="fab fa-whatsapp"></i> ${dict.waBtn}
                     </a>
                 ` : '';
 
                 html += `
                     <div class="hotel-card" id="card-${h.key}">
                         <div class="carousel-container">
-                            <span class="type-badge">${h.type || ''}</span>
+                            <span class="type-badge">${displayType}</span>
                             <span class="price-badge">${h.price || ''}</span>
                             <div class="carousel-slides" id="slides-${h.key}">
                                 ${slidesHtml}
@@ -1067,7 +1276,7 @@
                         <div class="hotel-body">
                             <div>
                                 <h3 class="hotel-name">${h.name || ''}</h3>
-                                <p class="hotel-desc">${h.desc || ''}</p>
+                                <p class="hotel-desc">${displayDesc}</p>
                                 <div class="hotel-meta">
                                     <div class="meta-item">
                                         <i class="fas fa-phone-alt"></i> <span>${h.phone || ''}</span>
@@ -1081,7 +1290,7 @@
                                 <div class="hotel-actions">
                                     <div class="action-row">
                                         <a href="${h.maps || '#'}" target="_blank" rel="noopener noreferrer" class="btn-action map">
-                                            <i class="fas fa-directions"></i> Mapa
+                                            <i class="fas fa-directions"></i> ${dict.mapBtn}
                                         </a>
                                         ${webButtonHtml}
                                     </div>
@@ -1092,8 +1301,8 @@
                                 </div>
                                 ${isLogged ? `
                                     <div style="display: flex; gap: 6px; margin-top: 10px;">
-                                        <button class="btn-admin" style="flex: 1;" onclick="openEditHotelModal('${h.key}')">✏️ Editar</button>
-                                        <button class="btn-admin" style="flex: 1; border-color: #c0392b; color: #c0392b;" onclick="deleteHotel('${h.key}')">🗑️ Eliminar</button>
+                                        <button class="btn-admin" style="flex: 1;" onclick="openEditHotelModal('${h.key}')">${dict.editBtn}</button>
+                                        <button class="btn-admin" style="flex: 1; border-color: #c0392b; color: #c0392b;" onclick="deleteHotel('${h.key}')">${dict.deleteBtn}</button>
                                     </div>
                                 ` : ''}
                             </div>
@@ -1102,7 +1311,6 @@
                 `;
             }
 
-            // Una sola escritura al DOM → mucho más rápido
             container.innerHTML = html;
         }
 
@@ -1138,7 +1346,7 @@
 
         function openLoginModal() {
             if (localStorage.getItem('sma_admin_logged') === 'true') {
-                if (confirm("¿Desea cerrar la sesión de administración?")) logoutAdmin();
+                if (confirm(currentLang === 'en' ? "Do you want to log out of admin session?" : "¿Desea cerrar la sesión de administración?")) logoutAdmin();
                 return;
             }
             document.getElementById('usernameInput').value = '';
@@ -1156,7 +1364,7 @@
                 closeLoginModal();
                 checkSession();
                 renderHotels(document.getElementById('searchInput').value);
-                alert('¡Sesión iniciada con éxito!');
+                alert(currentLang === 'en' ? 'Signed in successfully!' : '¡Sesión iniciada con éxito!');
             } else {
                 document.getElementById('loginError').style.display = 'block';
             }
@@ -1166,16 +1374,18 @@
             localStorage.removeItem('sma_admin_logged');
             checkSession();
             renderHotels(document.getElementById('searchInput').value);
-            alert('Sesión cerrada.');
+            alert(currentLang === 'en' ? 'Signed out.' : 'Sesión cerrada.');
         }
 
         function openAddHotelModal() {
             currentEditingKey = null;
-            document.getElementById('editModalTitle').innerText = 'Agregar Nuevo Hospedaje';
+            document.getElementById('editModalTitle').innerText = i18n[currentLang].addModalTitle;
             document.getElementById('editHotelKey').value = '';
             document.getElementById('editName').value = '';
             document.getElementById('editType').value = '';
+            document.getElementById('editTypeEn').value = '';
             document.getElementById('editDesc').value = '';
+            document.getElementById('editDescEn').value = '';
             document.getElementById('editPrice').value = '$$$';
             document.getElementById('editPhone').value = '';
             document.getElementById('editAddress').value = '';
@@ -1193,11 +1403,13 @@
             const h = cloudHotelsCache.find(el => el.key === key);
             if (!h) return;
             currentEditingKey = key;
-            document.getElementById('editModalTitle').innerText = 'Editar Hospedaje';
+            document.getElementById('editModalTitle').innerText = i18n[currentLang].editModalTitle;
             document.getElementById('editHotelKey').value = key;
             document.getElementById('editName').value = h.name;
             document.getElementById('editType').value = h.type;
+            document.getElementById('editTypeEn').value = h.type_en || '';
             document.getElementById('editDesc').value = h.desc;
+            document.getElementById('editDescEn').value = h.desc_en || '';
             document.getElementById('editPrice').value = h.price;
             document.getElementById('editPhone').value = h.phone;
             document.getElementById('editAddress').value = h.address;
@@ -1225,7 +1437,9 @@
                 key: currentEditingKey ? currentEditingKey : 'hotel_' + Math.random().toString(36).substring(2, 9),
                 name: document.getElementById('editName').value,
                 type: document.getElementById('editType').value,
+                type_en: document.getElementById('editTypeEn').value,
                 desc: document.getElementById('editDesc').value,
+                desc_en: document.getElementById('editDescEn').value,
                 price: document.getElementById('editPrice').value,
                 phone: document.getElementById('editPhone').value,
                 address: document.getElementById('editAddress').value,
@@ -1250,11 +1464,12 @@
 
             pushDataToGoogleSheets(updatedList);
             closeEditModal();
-            alert('¡Guardado y sincronizado con Google Sheets exitosamente!');
+            alert(currentLang === 'en' ? 'Saved and synced with Google Sheets!' : '¡Guardado y sincronizado con Google Sheets exitosamente!');
         }
 
         function deleteHotel(key) {
-            if (confirm("¿Estás seguro de eliminar este hospedaje?")) {
+            const msg = currentLang === 'en' ? 'Are you sure you want to delete this listing?' : '¿Estás seguro de eliminar este hospedaje?';
+            if (confirm(msg)) {
                 let updatedList = cloudHotelsCache.filter(h => h.key !== key);
                 pushDataToGoogleSheets(updatedList);
             }
@@ -1265,7 +1480,9 @@
                 key: el.key,
                 name: el.name,
                 type: el.type,
+                type_en: el.type_en || '',
                 desc: el.desc,
+                desc_en: el.desc_en || '',
                 price: el.price,
                 phone: el.phone,
                 address: el.address,
@@ -1296,7 +1513,9 @@
                             key: row.key || 'hotel_' + Math.random().toString(36).substring(2, 9),
                             name: row.name || row.nombre || '',
                             type: row.type || row.categoria || '',
+                            type_en: row.type_en || row.categoria_en || '',
                             desc: row.desc || row.descripcion || '',
+                            desc_en: row.desc_en || row.descripcion_en || '',
                             price: row.price || row.precio || '$$$',
                             phone: row.phone || row.telefono || '',
                             address: row.address || row.direccion || '',
@@ -1307,17 +1526,22 @@
                             images: row.images ? (typeof row.images === 'string' ? JSON.parse(row.images) : row.images) : ['https://images.unsplash.com/photo-1566073771259-6a8506099945']
                         }));
                         pushDataToGoogleSheets(updatedList);
-                        alert('¡Importación masiva completada y enviada a Google Sheets!');
+                        alert(currentLang === 'en' ? 'Bulk import completed and sent to Google Sheets!' : '¡Importación masiva completada y enviada a Google Sheets!');
                     }
                 } catch (err) {
-                    alert('Error al procesar el archivo Excel.');
+                    alert(currentLang === 'en' ? 'Error processing Excel file.' : 'Error al procesar el archivo Excel.');
                 }
             };
             reader.readAsArrayBuffer(file);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            let savedLang = 'es';
+            try {
+                savedLang = localStorage.getItem('vsm_lang') || (navigator.language && navigator.language.toLowerCase().startsWith('en') ? 'en' : 'es');
+            } catch (e) {}
             checkSession();
+            setLanguage(savedLang);
             initApp();
         });
 
@@ -1390,7 +1614,6 @@
 
         function initParticles() {
             particles = [];
-            // Menos partículas = página más ligera y fluida (especialmente en móviles)
             const count = Math.min(Math.floor((width * height) / 22000), 80);
             for (let i = 0; i < count; i++) particles.push(new Particle());
         }
